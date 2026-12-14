@@ -1,0 +1,97 @@
+// @part Jardim: sementes, jarros, irrigação, crescimento e produção de Berries
+const GARDEN_MAX_JARS=6,GARDEN_JAR_COST_STEP=5000,GARDEN_WATER_DECAY_MS=14000,GARDEN_WATER_ENERGY_COST=3;
+const GARDEN_SEED_TO_BERRY={bs1:"ba1",bs2:"ba2",bs3:"ba3",bs4:"ba4",bs5:"ba5",bs6:"ba6",bs7:"bd1",bs8:"bd2",bs9:"bd3",bs10:"bd4",bs11:"bd5",bs12:"bd6"};
+const GARDEN_BERRY_CHANCE={ba1:.12,ba2:.10,ba3:.08,ba4:.06,ba5:.045,ba6:.035,bd1:.025,bd2:.018,bd3:.012,bd4:.008,bd5:.005,bd6:.003};
+function gardenEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function gardenEnsureState(){
+  if(!S.garden||typeof S.garden!=="object")S.garden={jarCount:1,jars:[],lastTick:Date.now()};
+  S.garden.jarCount=Math.max(1,Math.min(GARDEN_MAX_JARS,Math.floor(Number(S.garden.jarCount)||1)));
+  if(!Array.isArray(S.garden.jars))S.garden.jars=[];
+  while(S.garden.jars.length<S.garden.jarCount)S.garden.jars.push(null);
+  if(S.garden.jars.length>GARDEN_MAX_JARS)S.garden.jars.length=GARDEN_MAX_JARS;
+  if(!Number.isFinite(Number(S.garden.lastTick)))S.garden.lastTick=Date.now();
+  if(!S.garden.basket||typeof S.garden.basket!=="object"||Array.isArray(S.garden.basket))S.garden.basket={};
+  return S.garden;
+}
+function gardenJarCost(){const g=gardenEnsureState();return g.jarCount*GARDEN_JAR_COST_STEP}
+function gardenFormatTime(ms){const sec=Math.max(0,Math.ceil(ms/1000));return sec>=60?`${Math.floor(sec/60)}m ${sec%60}s`:`${sec}s`}
+function gardenBerryPluralName(name){return name.endsWith("Berry")?`${name.slice(0,-5)}Berries`:`${name}s`}
+function gardenAvailableSeeds(){return Object.entries(GARDEN_SEED_TO_BERRY).filter(([seed])=>S.inv[seed]>0)}
+function gardenSeedOptions(){return gardenAvailableSeeds().map(([seed,berry])=>`<option value="${seed}">${gardenEscape(IT[berry]?.[0]||berry)} Seed · ×${S.inv[seed]}</option>`).join("")}
+function gardenSelectedSeed(){return $("GARDEN_SEED_PICKER")?.value||""}
+function gardenWater(jarIndex){
+  const g=gardenEnsureState(),jar=g.jars[jarIndex];if(!jar||gardenJarDead(jar))return;
+  if((Number(jar.water)||0)>90)return toast("O nível de irrigação já está acima de 90.");
+  if((Number(S.en)||0)<GARDEN_WATER_ENERGY_COST)return toast("Você precisa de 3 ⚡ de energia para irrigar.");
+  gardenProcess(Date.now());S.en=Math.max(0,(Number(S.en)||0)-GARDEN_WATER_ENERGY_COST);
+  jar.water=Math.min(100,Math.max(0,Number(jar.water)||0)+10);jar.lastWaterTick=Date.now();saveNow();render();
+}
+function gardenHarvestBasket(berryId){
+  const g=gardenEnsureState();gardenProcess(Date.now());
+  const amount=Math.max(0,Math.floor(Number(g.basket[berryId])||0));
+  if(!IT[berryId]||!amount)return toast("Ainda não há Berries para colher.");
+  S.inv[berryId]=(S.inv[berryId]||0)+amount;delete g.basket[berryId];
+  const berryName=IT[berryId][0];
+  toast(`🍓 Você colheu ${amount}× ${amount===1?berryName:gardenBerryPluralName(berryName)}!`);saveNow();render();
+}
+function gardenBasketHtml(g){
+  const buttons=Object.entries(g.basket||{}).filter(([id,n])=>IT[id]&&Math.floor(Number(n)||0)>0).map(([id,n])=>{const qty=Math.floor(Number(n)),name=IT[id][0];return`<button class="b ok-b garden-basket-button" onclick="gardenHarvestBasket('${id}')">🍓 Coletar ${qty} ${gardenEscape(qty===1?name:gardenBerryPluralName(name))}</button>`}).join("");
+  return`<section class="garden-basket" aria-labelledby="GARDEN_BASKET_TITLE"><h3 id="GARDEN_BASKET_TITLE">🧺 Cesto de Berries</h3>${buttons||'<p class="mut">O cesto está vazio. As berries produzidas pelos jarros aparecem aqui.</p>'}</section>`;
+}
+function gardenPlantSelected(){
+  const g=gardenEnsureState(),jarIndex=g.jars.findIndex(jar=>!jar);
+  if(jarIndex<0)return toast("Todos os jarros ativos já estão plantados.");
+  gardenPlant(jarIndex,gardenSelectedSeed());
+}
+function gardenJarDead(jar){return !!jar&&(jar.seedReady===false||(Number(jar.lifespan)>0&&Number(jar.lifeUsed)>=Number(jar.lifespan)))}
+function gardenRandomLifespan(){return 75+Math.floor(Math.random()*46)}
+function gardenPlant(jarIndex,chosenSeed){
+  const g=gardenEnsureState();if(!Number.isInteger(jarIndex)||jarIndex<0||jarIndex>=g.jarCount||g.jars[jarIndex])return;
+  const seedId=chosenSeed||gardenSelectedSeed(),berryId=GARDEN_SEED_TO_BERRY[seedId];
+  if(!berryId||!(S.inv[seedId]>0))return toast("Escolha uma semente disponível.");
+  const now=Date.now(),growMs=(60+Math.floor(Math.random()*241))*1000;
+  S.inv[seedId]--;g.jars[jarIndex]={seedId,berryId,plantedAt:now,readyAt:now+growMs,water:0,lastWaterTick:now,lastProduceAt:now,produced:0,pendingBerries:0,berriesSinceSeed:0,seedReady:true,lifespan:gardenRandomLifespan(),lifeUsed:0};
+  toast(`🌱 ${IT[berryId]?.[0]||"Berry"} plantada no jarro ${jarIndex+1}!`);saveNow();render();
+}
+function gardenReplant(jarIndex){
+  const g=gardenEnsureState(),old=g.jars[jarIndex];if(!old||old.seedReady!==false)return;
+  const seedId=gardenSelectedSeed(),berryId=GARDEN_SEED_TO_BERRY[seedId];
+  if(!berryId||!(S.inv[seedId]>0))return toast("Escolha uma semente disponível para replantar.");
+  const now=Date.now(),growMs=(60+Math.floor(Math.random()*241))*1000;
+  S.inv[seedId]--;g.jars[jarIndex]={seedId,berryId,plantedAt:now,readyAt:now+growMs,water:0,lastWaterTick:now,lastProduceAt:now,produced:0,pendingBerries:0,berriesSinceSeed:0,seedReady:true,lifespan:gardenRandomLifespan(),lifeUsed:0};
+  toast(`🌱 Nova semente plantada no jarro ${jarIndex+1}!`);saveNow();render();
+}
+function gardenBuyJar(){
+  const g=gardenEnsureState(),cost=gardenJarCost();
+  if(g.jarCount>=GARDEN_MAX_JARS)return toast("Você já possui os 6 jarros disponíveis.");
+  if(S.co<cost)return toast(`Você precisa de 🪙 ${cost.toLocaleString("pt-BR")} para comprar este jarro.`);
+  S.co-=cost;S.st.sp=(S.st.sp||0)+cost;g.jarCount++;g.jars.push(null);toast(`🏺 Jarro ${g.jarCount} comprado!`);saveNow();render();
+}
+function gardenProcess(now=Date.now()){
+  const g=gardenEnsureState();let changed=false;
+  g.jars.forEach(jar=>{
+    if(!jar)return;if(!Number.isFinite(Number(jar.lifespan))||jar.lifespan<1){jar.lifespan=gardenRandomLifespan();jar.lifeUsed=0;changed=true}if(!Number.isFinite(Number(jar.lifeUsed))||jar.lifeUsed<0)jar.lifeUsed=0;{const p=Math.floor(Number(jar.pendingBerries)||0);if(p>0){g.basket[jar.berryId]=(Number(g.basket[jar.berryId])||0)+p;changed=true}jar.pendingBerries=0}if(!Number.isFinite(Number(jar.water)))jar.water=0;if(!Number.isFinite(Number(jar.lastWaterTick)))jar.lastWaterTick=jar.plantedAt||now;
+    const waterTicks=Math.floor(Math.max(0,now-jar.lastWaterTick)/GARDEN_WATER_DECAY_MS);
+    if(waterTicks>0){const before=jar.water;jar.water=Math.max(0,jar.water-waterTicks);jar.lastWaterTick+=waterTicks*GARDEN_WATER_DECAY_MS;if(jar.water!==before)changed=true}
+    if(now<(jar.readyAt||now))return;if(!jar.ready){jar.ready=1;jar.lastProduceAt=jar.lastProduceAt||jar.readyAt||now;changed=true}
+    if(!Number.isFinite(Number(jar.lastProduceAt)))jar.lastProduceAt=now;if(jar.berriesSinceSeed===undefined)jar.berriesSinceSeed=0;if(!Number.isFinite(Number(jar.pendingBerries))||Number(jar.pendingBerries)<0)jar.pendingBerries=0;if(jar.seedReady===undefined)jar.seedReady=true;
+    const seconds=Math.min(604800,Math.floor(Math.max(0,now-jar.lastProduceAt)/1000));if(seconds<=0)return;
+    const chance=Math.min(1,(GARDEN_BERRY_CHANCE[jar.berryId]||.01)*2);
+    if(jar.water>0&&jar.seedReady)for(let i=0;i<seconds;i++)if(Math.random()<chance){g.basket[jar.berryId]=(Number(g.basket[jar.berryId])||0)+1;jar.produced=(jar.produced||0)+1;jar.berriesSinceSeed++;jar.lifeUsed++;changed=true;if(jar.lifeUsed>=jar.lifespan){jar.seedReady=false;break}}
+    jar.lastProduceAt+=seconds*1000;
+  });
+  g.jars.forEach((jar,i)=>{if(jar&&gardenJarDead(jar)){g.jars[i]=null;changed=true}});
+  g.lastTick=now;return changed;
+}
+function gardenJarView(jar,index){
+  if(!jar)return `<div class="garden-jar garden-empty"><div class="garden-jar-icon">🏺</div><h3>Jarro ${index+1}</h3><p>Jarro vazio. Use o seletor acima e confirme o plantio.</p></div>`;
+  const berryName=IT[jar.berryId]?.[0]||"Berry",ready=!!jar.ready||Date.now()>=(jar.readyAt||0),pendingBerries=Math.max(0,Math.floor(Number(jar.pendingBerries)||0)),harvestBerryName=pendingBerries===1?berryName:gardenBerryPluralName(berryName),water=Math.max(0,Number(jar.water)||0),canWater=water<=90,lifeSpan=Math.max(1,Number(jar.lifespan)||1),lifePct=Math.round(Math.max(0,Math.min(100,(lifeSpan-(Number(jar.lifeUsed)||0))/lifeSpan*100))),dead=gardenJarDead(jar);
+  return `<div class="garden-jar ${ready?"garden-ready":"garden-growing"}"><div class="garden-jar-top"><div class="garden-jar-icon">🏺</div><div><h3>Jarro ${index+1}</h3><b>${gardenEscape(berryName)}</b><small class="garden-plant-state ${ready?"mature":"growing"}">${dead?"🍂 FIM DA VIDA ÚTIL":ready?"🌿 PLANTA MADURA":"🌱 EM CRESCIMENTO"}</small></div></div>${berrySpriteHtml(jar.berryId,"garden-berry-sprite")}<div class="garden-progress"><div class="garden-waterbar"><i style="width:${Math.max(0,Math.min(100,jar.water||0))}%"></i></div><b>${Math.floor(jar.water||0)}/100</b></div><div class="garden-lifebar" role="progressbar" aria-label="Vida útil da planta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lifePct}"><i style="width:${lifePct}%"></i></div>${dead?"":`<button class="b garden-water-button" onclick="gardenWater(${index})"${canWater?"":" disabled"}>💧 Irrigar +10</button>`}</div>`;
+}
+function renderGarden(){
+  const root=$("GARDEN");if(!root)return;const selected=gardenSelectedSeed(),g=gardenEnsureState();gardenProcess(Date.now());
+  const basketHtml=gardenBasketHtml(g);
+  const free=g.jarCount<GARDEN_MAX_JARS,cost=gardenJarCost(),seeds=gardenAvailableSeeds(),hasPlantingSlot=g.jars.some(jar=>!jar),plantDisabled=hasPlantingSlot&&seeds.length?"":" disabled",plantStatus=!hasPlantingSlot?'<small class="mut">Limite de jarros ativos atingido.</small>':seeds.length?'':'<small class="mut">Você não possui sementes disponíveis.</small>';
+  root.innerHTML=`<header class="garden-heading"><h2>🌱 Jardim</h2><p>Plante sementes, irrigue e colha berries para seus pokémons!</p></header><div class="garden-plant-panel${hasPlantingSlot?"":" garden-plant-panel-disabled"}" aria-disabled="${!hasPlantingSlot}"><b>🌱 Nova plantação</b><select id="GARDEN_SEED_PICKER" aria-label="Semente para o novo jarro"${plantDisabled}><option value="">— Escolha uma semente —</option>${gardenSeedOptions()}</select><button class="b ok-b" onclick="gardenPlantSelected()"${plantDisabled}>🏺 Confirmar e criar jarro</button>${plantStatus}</div><div class="garden-summary"><b>🏺 Jarros: ${g.jarCount}/${GARDEN_MAX_JARS}</b>${free?`<button class="b ok-b" onclick="gardenBuyJar()"${S.co<cost?" disabled":""}>Comprar jarro · 🪙 ${cost.toLocaleString("pt-BR")}</button>`:`<span class="mut">Limite máximo alcançado</span>`}<small>Cada novo jarro custa 🪙 ${GARDEN_JAR_COST_STEP.toLocaleString("pt-BR")} a mais que o anterior.</small></div><p class="garden-irrigation-note">Cada irrigação custa 3⚡ do treinador.</p>${basketHtml}<div class="garden-grid">${g.jars.map((jar,i)=>jar?gardenJarView(jar,i):"").join("")}</div>`;
+  const picker=$("GARDEN_SEED_PICKER");if(picker&&[...picker.options].some(option=>option.value===selected))picker.value=selected;
+}

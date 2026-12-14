@@ -57,18 +57,11 @@ jobs:
         with:
         
           enablement: true
-          
-      - name: Extract site archive
-      
+      - name: Verify site directory
         run: |
-        
-          mkdir -p site
-          
-          unzip -q pkmn-adopt-site.zip -d site
-          
           test -f site/index.html
-          
           touch site/.nojekyll
+
           
       - name: Upload Pages artifact
       

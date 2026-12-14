@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pokémon Explorers v123</title>
+  <link rel="icon" href="data:,">  <link rel="stylesheet" crossorigin href="assets/index-e8AQBauu.css?v=beta-no-pika-bolt-20261213c"><link rel="stylesheet" href="assets/pokemon-enhancements.css?v=beta-blue-water-party-sprite-20261213g">
+<link rel="stylesheet" href="assets/explore-map.css?v=beta-fighter-stats-center-20261213a">
+<link rel="stylesheet" href="assets/pokemon-themed-skins.css?v=beta-pokemon-themes-20261207b">
+</head>
+<body>
+<header class="hud">
+  <div class="hud-stats">
+    <button class="pill trainer-name" id="CN" type="button" title="Abrir perfil do treinador"><b id="TN"></b> <span id="AB"></span></button>
+    <span class="pill" title="Nível do Treinador">🏅 <b id="TLV">Nv 1</b> <small id="TLX" class="mut" style="font-weight:700"></small></span>
+    <span class="pill energy" title="Energia do Treinador">⚡ <b id="EN">100/100</b>  <small id="ENT" class="mut" style="font-weight:700"></small></span>
+    <span class="pill coin">🪙 <b id="CO">0</b></span>
+    <button class="pill" data-t="MO" type="button" title="Abrir Bag">🎒 Bag</button>
+    <button class="pill" data-t="TR" type="button" title="Abrir Treinador">👤 Treinador</button>
+  </div>
+  <div id="TEQ_TOP" class="trainer-equipment-top" aria-label="Equipamento do Treinador"></div>
+</header>
+
+<nav>
+  <button data-t="L" class="on">🥚 Laboratório</button>
+  <button data-t="P">🐦‍🔥 Party <span id="pc"></span></button>
+  <button data-t="B">📦 Box</button>
+  <button data-t="DG">🗺️ Dungeons</button>
+  <button data-t="EXP">🧭 Explorar</button>
+  <button data-t="TSN">🔄 Trocas <span id="tsc"></span></button>
+  <button data-t="LGX">🌟 Troca Lendária</button>
+  <button data-t="TC">📡 Transfer Center</button>
+  <button data-t="BR">🧬 Breeding</button>
+  <button data-t="GARDEN">🌱 Jardim</button>
+  <button data-t="SH">🏪 Loja</button>
+  <button data-t="AP">🎲 Games</button>
+  <button data-t="DU">⚔️ Duelos</button>
+  <button data-t="PR">💎 Premium</button>
+  <button data-t="INN">🏨 Pousada</button>
+  <button data-t="CLD">🧙 Caldeirão</button>
+  <button data-t="A" id="AT" hidden>🛡️ Admin</button>
+  <button data-t="TG">🌿 Tall Grass</button>
+</nav>
+
+<section id="L" class="sec on">
+  <p class="hint">Novos ovos em <b id="TT"></b>. Adote para sua Party antes que troquem.</p>
+  <div class="bar" style="margin-bottom:10px"><i id="TB"></i></div>
+  <div class="ap lab-action-row" style="margin-bottom:12px">
+    <button class="b" id="RST_BTN" onclick="resetLab()">🔄 Renovar (🪙 100)</button>
+    <span id="LB_UPG" class="ap"></span>
+    <span id="LB_IT" class="ap"></span>
+    <span id="BU" class="mut rarity-boost-alert"></span>
+  </div>
+  <div class="grid" id="lab"></div>
+  <div id="LB_CHANCES" class="lab-chance-legend" aria-live="polite"></div>
+</section>
+<section id="EXP" class="sec" aria-labelledby="EXP_TITLE">
+  <header class="explore-heading"><h2 id="EXP_TITLE">🧭 Explorar</h2><p>Explore ambientes, encontre berries, moedas e Pokémon selvagens. É necessário ter ao menos um Pokémon na Party.</p></header>
+  <div class="explore-grid">
+    <article class="explore-card explore-pixelated-card"><img class="explore-pixelated" src="assets/explore/centro-pokemon.png" alt="Interior de um Centro Pokémon" loading="lazy"><div class="explore-alert"><h3>🏥 Centro Pokémon</h3><p>Use o Centro Pokémon para recuperar pokémons feridos e exaustos.</p></div></article>
+    <article class="explore-card"><img src="assets/explore/beach.webp" alt="Praia ensolarada em uma região Pokémon" loading="lazy"><div class="explore-alert"><h3>🏖️ Praia</h3><p>Areia dourada, coqueiros e águas tranquilas banhadas pelo sol.</p><div class="ty"><span class="tg" style="background:#2563eb">Água</span><span class="tg" style="background:#949468">Normal</span><span class="tg" style="background:#6366f1">Voador</span></div></div></article>
+    <article class="explore-card"><img src="assets/explore/open-sea.webp" alt="Mar aberto com ondas e ilhas ao horizonte" loading="lazy"><div class="explore-alert"><h3>🌊 Mar aberto</h3><p>Ondas profundas e um horizonte amplo, onde correntes e ventos se encontram.</p><div class="ty"><span class="tg" style="background:#2563eb">Água</span><span class="tg" style="background:#eab308">Elétrico</span><span class="tg" style="background:#06b6d4">Gelo</span></div></div></article>
+    <article class="explore-card explore-photo-card"><img src="assets/explore/undersea.webp" alt="Recife de coral colorido visto sob a superfície do mar" loading="lazy"><div class="explore-alert"><h3>🪸 Fundo do mar</h3><p>Recifes de coral, águas profundas e vida marinha entre as formações subaquáticas.</p><div class="ty"><span class="tg" style="background:#2563eb">Água</span><span class="tg" style="background:#9333ea">Veneno</span><span class="tg" style="background:#a16207">Pedra</span></div><small class="explore-credit">Foto: Jim E. Maragos / U.S. Fish and Wildlife Service · domínio público · <a href="https://commons.wikimedia.org/wiki/File:Colorful_underwater_landscape_of_a_coral_reef.jpg" target="_blank" rel="noopener noreferrer">Fonte</a></small></div></article>
+    <article class="explore-card"><img src="assets/explore/forest.webp" alt="Floresta verde e exuberante" loading="lazy"><div class="explore-alert"><h3>🌳 Floresta</h3><p>Trilhas sob copas densas, clareiras verdes e uma rica vegetação.</p><div class="ty"><span class="tg" style="background:#16a34a">Planta</span><span class="tg" style="background:#65a30d">Inseto</span><span class="tg" style="background:#9333ea">Veneno</span><span class="tg" style="background:#e879f9">Fada</span></div></div></article>
+    <article class="explore-card explore-photo-card"><img src="assets/explore/swamp.webp" alt="Brejo verde de águas calmas cercado por vegetação" loading="lazy"><div class="explore-alert"><h3>🐸 Pântano</h3><p>Águas rasas e tranquilas entre plantas aquáticas e vegetação úmida.</p><div class="ty"><span class="tg" style="background:#2563eb">Água</span><span class="tg" style="background:#16a34a">Planta</span><span class="tg" style="background:#9333ea">Veneno</span><span class="tg" style="background:#65a30d">Inseto</span></div><small class="explore-credit">Foto: Gentry George / U.S. Fish and Wildlife Service · domínio público · <a href="https://commons.wikimedia.org/wiki/File:Beautiful_landscape_of_green_swamp_with_calm_waters.jpg" target="_blank" rel="noopener noreferrer">Fonte</a></small></div></article>
+    <article class="explore-card"><img src="assets/explore/plains.webp" alt="Planície ampla coberta por capim e flores" loading="lazy"><div class="explore-alert"><h3>🌾 Planície</h3><p>Campos abertos de capim alto, flores silvestres e céu amplo.</p><div class="ty"><span class="tg" style="background:#949468">Normal</span><span class="tg" style="background:#ca8a04">Terra</span><span class="tg" style="background:#ea580c">Fogo</span></div></div></article>
+    <article class="explore-card"><img src="assets/explore/mountains.webp" alt="Montanhas rochosas elevando-se acima das nuvens" loading="lazy"><div class="explore-alert"><h3>⛰️ Montanhas</h3><p>Picos rochosos, encostas íngremes e caminhos acima das nuvens.</p><div class="ty"><span class="tg" style="background:#a16207">Pedra</span><span class="tg" style="background:#ca8a04">Terra</span><span class="tg" style="background:#4f46e5">Dragão</span><span class="tg" style="background:#6366f1">Voador</span></div></div></article>
+    <article class="explore-card"><img src="assets/explore/cave.webp" alt="Interior de caverna com cristais e formações rochosas" loading="lazy"><div class="explore-alert"><h3>🕯️ Caverna</h3><p>Galerias subterrâneas, formações rochosas e cristais brilhantes.</p><div class="ty"><span class="tg" style="background:#a16207">Pedra</span><span class="tg" style="background:#ca8a04">Terra</span><span class="tg" style="background:#581c87">Fantasma</span></div></div></article>
+    <article class="explore-card"><img src="assets/explore/volcano.webp" alt="Vulcão ativo iluminando uma paisagem vulcânica" loading="lazy"><div class="explore-alert"><h3>🌋 Vulcão</h3><p>Terreno vulcânico, rochas quentes e o brilho intenso da lava ao longe.</p><div class="ty"><span class="tg" style="background:#ea580c">Fogo</span><span class="tg" style="background:#a16207">Pedra</span><span class="tg" style="background:#ca8a04">Terra</span></div></div></article>
+    <article class="explore-card"><img src="assets/explore/urban.webp" alt="Cidade Pokémon iluminada entre edifícios e ruas" loading="lazy"><div class="explore-alert"><h3>🌆 Urbano</h3><p>Ruas movimentadas, edifícios modernos e luzes de uma cidade vibrante.</p><div class="ty"><span class="tg" style="background:#eab308">Elétrico</span><span class="tg" style="background:#64748b">Aço</span><span class="tg" style="background:#949468">Normal</span></div></div></article>
+    <article class="explore-card"><img src="assets/explore/snowfield.webp" alt="Campo nevado cercado por montanhas geladas" loading="lazy"><div class="explore-alert"><h3>❄️ Neve</h3><p>Campos cobertos de neve fresca e montanhas sob um céu de inverno.</p><div class="ty"><span class="tg" style="background:#06b6d4">Gelo</span><span class="tg" style="background:#2563eb">Água</span><span class="tg" style="background:#6366f1">Voador</span></div></div></article>
+    <article class="explore-card"><img src="assets/explore/ice-cave.webp" alt="Caverna de gelo com paredes azuis cristalinas" loading="lazy"><div class="explore-alert"><h3>🧊 Caverna de gelo</h3><p>Corredores glaciais de cristais azuis e superfícies congeladas.</p><div class="ty"><span class="tg" style="background:#06b6d4">Gelo</span><span class="tg" style="background:#2563eb">Água</span><span class="tg" style="background:#581c87">Fantasma</span></div></div></article>
+    <article class="explore-card"><img src="assets/explore/haunted-mansion.jpg" alt="Casa assombrada iluminada por janelas azuis e vermelhas, cercada por árvores e névoa" loading="lazy"><div class="explore-alert"><h3>🏚️ Mansão Assombrada</h3><p>Corredores envoltos em névoa, sombras antigas e ruídos misteriosos atraem Pokémon noturnos.</p><div class="ty"><span class="tg" style="background:#581c87">Fantasma</span><span class="tg" style="background:#ec4899">Psíquico</span><span class="tg" style="background:#374151">Sombrio</span></div><small class="explore-credit">Foto: Shubham Dhage / Unsplash · <a href="https://unsplash.com/photos/spooky-house-illuminated-at-night-DRvPHzCIQt8" target="_blank" rel="noopener noreferrer">Fonte</a></small></div></article>
+  </div>
+</section>
+<section id="TG" class="sec"></section>
+
+<section id="P" class="sec">
+  <p class="hint">Toque para aquecer ovos ou treinar Pokémon (gasta 1 ⚡ de energia). A Party também ganha +1 interação automática por minuto.</p>
+  <div class="ap" style="margin-bottom:12px">
+    <button class="b sec-b" id="ORD_BTN" onclick="toggleReorder()">↕️ Reordenar</button>
+    <span id="ORD_MSG" class="mut"></span>
+  </div>
+  <div class="grid" id="party"></div>
+</section>
+
+<section id="B" class="sec">
+  <div id="BOX_CAPACITY" class="ap" style="justify-content:space-between;margin-bottom:10px"></div>
+  <div class="box-tools">
+    <input id="BXQ" placeholder="🔍 Nome ou # Pokédex" oninput="renderBox()">
+    <select id="BXF" onchange="renderBox()">
+      <option value="all">Raridade: Todas</option>
+      <option value="common">Comum</option>
+      <option value="uncommon">Incomum</option>
+      <option value="rare">Raro</option>
+      <option value="epic">Épico</option>
+      <option value="legend">Lendário</option>
+      <option value="mega">Mega</option>
+      <option value="shiny">✨ Shiny</option>
+      <option value="fey">💢 Fey</option>
+    </select>
+    <select id="BXS" onchange="renderBox()">
+      <option value="dex">Ordem: # Pokédex</option>
+      <option value="level">Ordem: Maior Nível</option>
+      <option value="shiny">Ordem: Shiny</option>
+      <option value="fey">Ordem: Fey</option>
+      <option value="alpha">Ordem: A–Z</option>
+      <option value="rarity">Ordem: Raridade</option>
+    </select>
+    <label class="dupe-filter">
+      <input type="checkbox" id="BX_DUP" onchange="renderBox()"> Repetidos
+    </label>
+  </div>
+  <div class="grid" id="box"></div>
+</section>
+
+<section id="TR" class="sec"></section>
+<section id="SH" class="sec"></section>
+<section id="MO" class="sec"></section>
+
+<section id="DG" class="sec">
+  <p class="hint" id="DM" style="font-size:15.5px;font-weight:700;color:var(--tx);line-height:1.45">Envie até 6 Pokémon por expedição. Dificuldade e tempo ampliam o saque.</p>
+  <div id="DX"></div>
+</section>
+
+<section id="TSN" class="sec"></section>
+<section id="LGX" class="sec"></section>
+<section id="TC" class="sec"></section>
+<section id="BR" class="sec"></section>
+<section id="GARDEN" class="sec"></section>
+<section id="AP" class="sec"></section>
+<section id="DU" class="sec"></section>
+<section id="PR" class="sec"></section>
+<section id="INN" class="sec"></section>
+<section id="CLD" class="sec"></section>
+
+<section id="A" class="sec">
+  <div id="ADM_LOGIN_BOX" class="box" hidden style="max-width:520px;margin:0 auto 14px">
+    <b>🔐 Controles administrativos globais</b>
+    <p class="hint">O editor local de JSON abaixo não exige senha. O login é necessário apenas para publicar alterações globais e usar os demais controles administrativos.</p>
+    <div class="ap"><input id="ADM_PASSWORD" type="password" autocomplete="current-password" placeholder="Senha administrativa" style="flex:1;min-width:180px" onkeydown="if(event.key==='Enter')admAdminLogin()"><button class="b" onclick="admAdminLogin()">Entrar</button></div>
+    <small id="ADM_LOGIN_STATUS" class="mut" role="status" aria-live="polite"></small>
+  </div>
+  <details class="card" style="cursor:default;align-items:stretch;text-align:left;margin:10px 0">
+    <summary style="cursor:pointer;font-weight:800">🧰 Editor local do JSON de itens</summary>
+    <p class="hint">Use este editor para abrir, alterar e exportar o catálogo completo. Categoria e descrição são compartilhadas por tipo de item: editar uma delas atualiza todos os itens daquele tipo. Envie o arquivo exportado para aplicar as alterações na próxima build Beta.</p>
+    <div class="ap">
+      <button class="b sec-b" onclick="admLoadLocalCatalogJson()">Carregar itens atuais</button>
+      <label class="b sec-b" style="cursor:pointer">📂 Abrir JSON<input id="ADM_LOCAL_CATALOG_FILE" type="file" accept=".json,application/json" hidden onchange="admOpenLocalCatalogFile(event)"></label>
+      <button class="b" onclick="admValidateLocalCatalogJson()">✓ Validar JSON</button>
+      <button class="b ok-b" onclick="admExportLocalCatalogJson()">⬇ Exportar JSON editado</button>
+    </div>
+    <small id="ADM_LOCAL_CATALOG_STATUS" class="mut" role="status" aria-live="polite"></small>
+    <div id="ADM_LOCAL_CATALOG_GRID" style="overflow:auto;max-height:70vh;margin-top:10px"></div>
+    <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Ver/editar JSON bruto</summary><textarea id="ADM_LOCAL_CATALOG_JSON" spellcheck="false" aria-label="JSON local completo dos itens" style="width:100%;min-height:280px;box-sizing:border-box;font:12px ui-monospace,monospace"></textarea></details>
+  </details>
+  <div id="ADM_TOOLS" hidden>
+  <p class="hint">Painel administrativo autenticado. Alterações do catálogo são globais e compartilhadas por todos os jogadores.</p>
+  <div class="ap" style="justify-content:flex-end"><button class="b sec-b" onclick="admAdminLogout()" id="ADM_LOGOUT">Encerrar sessão</button></div>
+  <div class="ap" id="ADM_TABS" style="margin-bottom:12px">
+    <button class="b" data-at="mons" onclick="setAdmTab('mons')">🐾 Pokémon</button>
+    <button class="b sec-b" data-at="items" onclick="setAdmTab('items')">🎒 Itens</button>
+    <button class="b sec-b" data-at="create_item" onclick="setAdmTab('create_item')">✨ Criar Item</button>
+    <button class="b sec-b" data-at="gift" onclick="setAdmTab('gift')">🎁 Presente</button>
+    <button class="b sec-b" data-at="dungeons" onclick="setAdmTab('dungeons')">🗺️ Dungeons</button>
+    <button class="b sec-b" data-at="economy" onclick="setAdmTab('economy')">🪙 Economia & Treinador</button>
+  </div>
+
+  <div id="ADM_SUB_mons" class="adm-sub">
+    <h3>Adicionar Pokémon</h3>
+    <div class="ap">
+      <select id="AS"></select>
+      <input id="AL" type="number" min="1" value="5" style="width:75px" title="Nível">
+      <label><input type="checkbox" id="ASH" onchange="if(this.checked)document.getElementById('AFY').checked=false"> Shiny</label>
+      <label><input type="checkbox" id="AFY" onchange="if(this.checked)document.getElementById('ASH').checked=false"> 💢 Fey</label>
+      <button class="b" onclick="addm('party')">+ Party</button>
+      <button class="b" onclick="addm('box')">+ Box</button>
+    </div>
+    <h3>Editar Pokémon</h3>
+    <div class="ap">
+      <select id="EM"></select>
+      <input id="EL" type="number" min="1" value="10" style="width:70px" title="Novo Nível">
+      <label><input type="checkbox" id="EH" onchange="if(this.checked)document.getElementById('EFY').checked=false"> Shiny</label>
+      <label><input type="checkbox" id="EFY" onchange="if(this.checked)document.getElementById('EH').checked=false"> 💢 Fey</label>
+      <button class="b" onclick="edM()">Aplicar</button>
+    </div>
+  </div>
+
+  <div id="ADM_SUB_items" class="adm-sub" hidden>
+    <h3>Catálogo de Itens</h3>
+    <div class="box-tools">
+      <input id="ADM_IT_Q" placeholder="🔍 Filtrar item por nome ou ID..." oninput="renderAdmItems()">
+      <select id="ADM_IT_T" onchange="renderAdmItems()">
+        <option value="all">Todos os tipos</option>
+        <option value="en">Energia (Recuperação)</option>
+        <option value="em">Energia Máxima Temp.</option>
+        <option value="tx">Equipamentos (Treinador) · Mentoria</option>
+        <option value="r">Equipamentos (Treinador) · Ovos Raros</option>
+        <option value="s">Equipamentos (Treinador) · Shiny</option>
+        <option value="t">Equipamentos (Treinador) · Tempo de Dungeons</option>
+        <option value="m">Equipamentos (Treinador) · Moedas de Dungeons</option>
+        <option value="d">Equipamentos (Treinador) · Saque de Dungeons</option>
+        <option value="x">Equipamento (Pokémon) · Treino Ativo</option>
+        <option value="xm">Equipamento (Pokémon) · XP Passivo</option>
+        <option value="dx">Equipamento (Pokémon) · Dungeon</option>
+        <option value="w">Equipamento (Pokémon) · Troca</option>
+        <option value="c">Consumível de XP</option>
+        <option value="y">Berry</option>
+        <option value="v">Lente (1 ovo)</option>
+        <option value="z">Visor (Todos os ovos)</option>
+        <option value="b">Boost Raridade</option>
+        <option value="g">Tesouro (Venda)</option>
+      </select>
+    </div>
+    <div id="ADM_IT_EDIT_BOX" class="card" style="cursor:default;align-items:stretch;text-align:left;margin-bottom:12px" hidden>
+      <b id="ADM_IT_EDIT_TITLE">✏️ Editando Item</b>
+      <div class="ap">
+        <input type="hidden" id="IS">
+        <input id="INm" placeholder="Nome" style="flex:1;min-width:140px">
+        <select id="ITy"></select>
+        <input id="IVl" type="number" style="width:85px" title="Valor / Efeito">
+        <input id="IPr" type="number" style="width:90px" title="Preço na Loja">
+        <button class="b ok-b" onclick="itSave()">💾 Salvar</button>
+        <button class="b sec-b" onclick="closeAdmItemEdit()">Cancelar</button>
+      </div>
+    </div>
+    <details class="card" style="cursor:default;align-items:stretch;text-align:left;margin:10px 0">
+      <summary style="cursor:pointer;font-weight:800">Editar e exportar o catálogo completo em JSON</summary>
+      <p class="hint">Abra o JSON atual ou um arquivo editado, faça as alterações no editor e exporte-o para me enviar. Os IDs dos itens devem permanecer estáveis e <code>schemaVersion</code> deve continuar em <code>1</code>.</p>
+      <div class="ap">
+        <button class="b sec-b" onclick="admLoadCatalogJson()">Carregar versão atual</button>
+        <label class="b sec-b" style="cursor:pointer">📂 Abrir JSON<input id="ADM_CATALOG_FILE" type="file" accept=".json,application/json" hidden onchange="admOpenCatalogFile(event)"></label>
+        <button class="b" onclick="admValidateCatalogJson()">✓ Validar JSON</button>
+        <button class="b ok-b" onclick="admExportCatalogJson()">⬇ Exportar JSON editado</button>
+        <button class="b ok-b" onclick="admSaveCatalogJson()">Validar e publicar globalmente</button>
+      </div>
+      <small id="ADM_CATALOG_STATUS" class="mut" role="status" aria-live="polite"></small>
+      <textarea id="ADM_CATALOG_JSON" spellcheck="false" aria-label="JSON completo do catálogo" style="width:100%;min-height:360px;box-sizing:border-box;font:12px ui-monospace,monospace"></textarea>
+    </details>
+    <div class="grid" id="ADM_IT_LIST"></div>
+  </div>
+
+  <div id="ADM_SUB_create_item" class="adm-sub" hidden>
+    <h3>Criar Novo Item</h3>
+    <div class="ap">
+      <input id="CNm" placeholder="Nome do item" style="width:160px">
+      <select id="CTy"></select>
+      <input id="CVl" type="number" value="5" style="width:80px" title="Valor do efeito">
+      <input id="CPr" type="number" value="100" style="width:90px" title="Preço na loja (0 = não vende)">
+      <button class="b ok-b" onclick="mkItem()">✨ Criar Item</button>
+    </div>
+  </div>
+
+  <div id="ADM_SUB_gift" class="adm-sub" hidden>
+    <h3>Criar e Entregar Presente (Exclusivo Admin)</h3>
+    <p class="hint">Monte um item <b>Presente</b> contendo moedas e quantos itens/quantidades desejar, e entregue diretamente no inventário.</p>
+    <div class="card" style="cursor:default;align-items:stretch;text-align:left;gap:8px;max-width:480px">
+      <div class="ap">
+        <input id="ADM_GIFT_NAME" value="Presente" placeholder="Nome do Presente" style="flex:1;min-width:150px">
+        <label class="mut" style="display:flex;align-items:center;gap:4px">Qtd. Presentes: <input id="ADM_GIFT_GIVE_QTY" type="number" min="1" value="1" style="width:65px"></label>
+      </div>
+      <div class="ap">
+        <label class="mut" style="display:flex;align-items:center;gap:4px">🪙 Moedas dentro: <input id="ADM_GIFT_COINS" type="number" min="0" value="0" style="width:110px"></label>
+      </div>
+      <div class="ap">
+        <select id="ADM_GIFT_ITEM" style="flex:1;min-width:170px"></select>
+        <input id="ADM_GIFT_QTY" type="number" min="1" value="1" style="width:70px" title="Quantidade do item">
+        <button class="b sec-b" onclick="admAddGiftEntry()">+ Adicionar Item</button>
+      </div>
+      <div id="ADM_GIFT_LIST" style="display:flex;flex-direction:column;gap:4px"></div>
+      <button class="b ok-b" onclick="admCreateAndGiveGift()">🎁 Criar e Entregar Presente</button>
+    </div>
+  </div>
+
+  <div id="ADM_SUB_dungeons" class="adm-sub" hidden>
+    <h3>Gerenciar Dungeons</h3>
+    <div class="ap">
+      <select id="DS" onchange="dgFill()"></select>
+      <input id="DN" placeholder="Nome da Dungeon" style="width:140px">
+      <input id="DE" value="🗺️" style="width:52px" title="Ícone">
+      <input id="DD" type="number" min="1" max="10" value="1" style="width:65px" title="Dificuldade (1-10)">
+      <input id="DF" type="number" min="0" value="0" style="width:75px" title="Taxa em moedas">
+      <select id="DR"><option value="">Sem ovo</option><option value="1">Ovo Raro</option><option value="2">Ovo Épico</option><option value="3">Ovo Lendário</option></select>
+      <input id="DC" type="number" min="1" max="100" value="10" style="width:65px" title="Chance %">
+      <button class="b ok-b" onclick="dgSave()">💾 Salvar</button>
+    </div>
+  </div>
+
+  <div id="ADM_SUB_economy" class="adm-sub" hidden>
+    <h3>Moedas, Energia e Nível do Treinador</h3>
+    <div class="ap">
+      <button class="b ok-b" onclick="adm()&&(S.co+=1000,render())">+1.000 🪙</button>
+      <button class="b ok-b" onclick="adm()&&(S.co+=10000,render())">+10.000 🪙</button>
+      <button class="b" onclick="adm()&&(S.en=maxEnergy(),render(),toast('⚡ Energia restaurada ao máximo!'))">⚡ Encher Energia</button>
+      <button class="b" onclick="adm()&&(S.tlv=(S.tlv||1)+1,render(),toast('🏅 Treinador +1 Nível!'))">🏅 +1 Nível Treinador</button>
+      <button class="b" onclick="adm()&&(S.tlv=(S.tlv||1)+5,render(),toast('🏅 Treinador +5 Níveis!'))">🏅 +5 Níveis Treinador</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer class="disc">
+  <p><b>Aviso:</b> Pokémon Explorers <b>não é um jogo oficial</b> e não possui qualquer associação, afiliação ou endosso da Nintendo, da Game Freak ou da Creatures Inc. É um projeto criado e mantido por fãs.</p>
+  <p>Pokémon e os nomes dos personagens são marcas registradas de seus respectivos proprietários.</p>
+</footer>
+<div id="SAVE_INFO" style="text-align:center;font-size:11px;color:var(--mut);padding:2px 12px 18px"></div>
+
+
+<div id="PK_PICKER_M" hidden onclick="if(event.target===this)closeOptionPickerModal()">
+  <div class="pk-picker-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <b id="PK_PICKER_TITLE" style="font-size:15px">Selecionar opção</b>
+      <button class="b sec-b" style="padding:4px 9px" onclick="closeOptionPickerModal()">✕</button>
+    </div>
+    <input id="PK_PICKER_SEARCH" type="search" autocomplete="off" placeholder="🔍 Digitar para filtrar..." hidden style="width:100%;padding:9px 11px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:13.5px;font-weight:600">
+    <div id="PK_PICKER_DG_FILTERS" class="pk-picker-dg-filters" hidden><label><input id="PK_PICKER_DUP" type="checkbox"> Duplicados</label><label><input id="PK_PICKER_PARTY" type="checkbox"> Pokémon na Party</label></div>
+    <div id="PK_PICKER_LIST" class="pk-picker-list"></div>
+  </div>
+</div>
+
+<div id="NM" hidden><div class="box"><b>Nome do Treinador</b><input id="NI" maxlength="20" autocomplete="off" placeholder="Digite seu nome"><button class="b" id="NB">Jogar</button><button class="b dn-b" id="RS" hidden onclick="resetSaveGame()">Novo Jogo</button></div></div>
+
+<div id="SM" hidden><div class="sm-box">
+  <div class="sm-head"><b>🥚 Escolha seu Pokémon Inicial</b><p>Seu ovo inicial vai direto para a Party já definido como seu ⭐ Main. Escolha com carinho: só dá para escolher uma vez!</p></div>
+  <div class="sm-scroll" id="SM_LIST"></div>
+  <div class="sm-foot"><div class="sel" id="SM_SEL">Toque em um Pokémon</div><button class="b" id="SM_OK" disabled>Confirmar escolha</button></div>
+</div></div>
+
+<div id="M" hidden><div class="box">
+  <b id="T1"></b> <small id="TXP" class="mut"></small>
+  <div class="bar"><i id="MB"></i></div>
+  <div id="MSPR_WRAP"><img id="MSPR" alt=""><div id="MEGG" hidden></div></div>
+  <div id="MXA" class="m-alert" hidden></div>
+  <div id="MEN"></div>
+  <button class="b" id="ACT_BTN" onclick="hit()">Treinar</button>
+  <div id="MS" style="min-height:24px;font-size:16px;font-weight:700;color:var(--tx);line-height:1.4"></div>
+  <div id="MI" class="ap" style="justify-content:center"></div>
+  <button class="b sec-b" id="CL">Fechar</button>
+</div></div>
+
+<script type="application/x-beta-module" data-beta-src="js/modules/pokedex-data.js?v=beta-duel-reward-70-20261213g"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/save-and-theme.js?v=beta-starter-lum-seeds-20261213b"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/pokemon-rendering.js?v=beta-lab-owned-dot-20261213g"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/main-pokemon.js?v=beta-fixed-actions-20261206a"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/item-data.js?v=beta-flames-triad-prices-20261213f"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/items-catalog.js?v=beta-everstone-500-20261213a"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/lab-and-ui.js?v=beta-trainer-equip-20261205b"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/trainer-store-inventory.js?v=beta-everstone-20261213a"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/admin-panel.js?v=beta-admin-catalog-20261213a"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/trade-center.js?v=beta-trainer-equip-20261205b"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/breeding.js?v=beta-seed-rarity-20261213f"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/garden.js?v=beta-garden-basket-20261213e"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/dungeons.js?v=beta-dungeon-xp20-20261213e"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/trainer-actions.js?v=beta-everstone-grass-20261213a"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/cauldron.js?v=beta-cauldron-click-shuffle-20261213c"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/starter-picker.js?v=beta-global-admin-20261208a"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/game-loop.js?v=beta-trainer-equip-20261205b"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/transfer-center.js?v=beta-trainer-equip-20261205b"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/mini-games.js?v=beta-trainer-equip-20261205b"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/casino.js?v=beta-casino-no-flame3-20261213f"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/premium-pix.js?v=beta-lum-packs-20261213b"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/option-picker.js?v=beta-trainer-equip-20261205b"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/exploration.js?v=beta-explore-double-20261213g"></script>
+<script>
+(async()=>{
+  try{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+    const response=await fetch("/.netlify/functions/item-catalog",{cache:"no-store",signal:controller.signal});
+    clearTimeout(timer);
+    if(response.ok){
+      const payload=await response.json();
+      if(payload.catalog&&payload.catalog.schemaVersion===1&&payload.catalog.items)window.__GLOBAL_ITEM_CATALOG_OVERRIDE__=payload.catalog;
+    }
+  }catch(error){console.warn("Catálogo global indisponível; usando os dados locais da Beta.",error)}
+  const placeholders=[...document.querySelectorAll("script[data-beta-src]")];
+  await Promise.all(placeholders.map(placeholder=>new Promise(resolve=>{
+      const script=document.createElement("script");
+      script.async=false;
+      script.src=placeholder.dataset.betaSrc;
+      script.onload=resolve;
+      script.onerror=()=>{console.error("Falha ao carregar módulo Beta:",script.src);resolve()};
+      document.body.appendChild(script);
+    })));
+})();
+</script>
+</body></html>
