@@ -128,6 +128,10 @@
 /* Jardim: barra de vida útil da planta (sem texto) */
 .garden-lifebar{width:100%;height:9px;margin-top:4px;overflow:hidden;border:1px solid var(--bd);border-radius:99px;background:var(--bg2)}
 .garden-lifebar i{display:block;height:100%;border-radius:inherit;background:#22c55e;transition:width .2s ease}
+.garden-progress>b.garden-water-icon{min-width:0;width:20px;font-size:17px;line-height:1;text-align:center;white-space:nowrap}
+.garden-life-row{display:flex;align-items:center;gap:8px;width:100%;margin-top:4px}
+.garden-life-icon{flex:none;font-size:14px;line-height:1}
+.garden-life-row .garden-lifebar{flex:1;min-width:0;width:auto;margin-top:0}
 
 /* Jardim: Cesto de Berries */
 .garden-basket{display:flex;flex-direction:column;gap:8px;margin:0 0 14px;padding:12px 14px;border:2px solid #f59e0b;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(34,197,94,.10));box-shadow:0 0 0 3px rgba(245,158,11,.12);color:var(--tx)}
