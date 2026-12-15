@@ -90,7 +90,7 @@ function hit(){
   let m="",didHatch=false;S.co++;S.st.w++;RL=-1;
   if(c.t=="egg"){
     const bonusClicks=tb("hc");
-    const eggClicks=1+bonusClicks;
+    const eggClicks=1+bonusClicks+Math.floor((Number(S.tlv)||1)/5);
     c.p=(c.p||0)+eggClicks;const req=c.need||NEED[c.r]||4;
     if(c.p>=req){const n=born(c),hXp=10+Math.floor(Math.random()*11);gain(n,hXp);gainTrainerXp(hXp);S.party[cur]=n;S.co+=10;didHatch=true;m=`🎉 Nasceu ${n.fey?"💢 Fey ":""}${n.s?"✨ ":""}${N[n.d-1]} (${RN[n.r]})! +${hXp} XP`}
     else{m=`🔥 Ovo aquecido (${c.p}/${req}) · +${eggClicks} cliques · -1 ⚡`}

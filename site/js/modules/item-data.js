@@ -18,7 +18,7 @@ const ITEM_CATALOG_DATA = window.__GLOBAL_ITEM_CATALOG_OVERRIDE__ || (()=>{try{r
     "b": "aumenta a raridade dos ovos no laboratório",
     "t": "reduz o tempo das dungeons",
     "m": "ganho de moedas em dungeons",
-    "d": "itens mais raros nas dungeons",
+    "d": "mais itens nas dungeons",
     "c": "consumível de XP",
     "y": "berry com bônus de XP",
     "z": "revelação de ovos",
@@ -41,14 +41,16 @@ const ITEM_CATALOG_DATA = window.__GLOBAL_ITEM_CATALOG_OVERRIDE__ || (()=>{try{r
     "gift": "presente misterioso",
     "potion": "recupera HP em batalha",
     "g": "tesouro valioso",
-    "seed": "semente correspondente a uma Berry"
+    "seed": "semente correspondente a uma Berry",
+    "caur": "Receitas do Caldeirão",
+    "caus": "Receitas do Caldeirão"
   },
   "descriptionTemplates": {
     "v": "Revela o Pokémon de 1 ovo no laboratório",
     "b": "+20% de raridade nos ovos por # min",
     "t": "-#% no tempo das dungeons",
     "m": "+#% de moedas nas dungeons",
-    "d": "+#% de raridade dos itens nas dungeons",
+    "d": "Equipe para conseguir #% mais itens nas dungeons.",
     "c": "+# XP ao usar",
     "y": "+# XP adicional",
     "z": "Revela todos os ovos do laboratório por #s",
@@ -71,7 +73,9 @@ const ITEM_CATALOG_DATA = window.__GLOBAL_ITEM_CATALOG_OVERRIDE__ || (()=>{try{r
     "gift": "Presente misterioso: abra no inventário para descobrir o que há dentro",
     "potion": "Recupera # HP em batalha",
     "g": "Pode ser vendido por 🪙 #",
-    "seed": "Semente de cultivo da Berry correspondente"
+    "seed": "Semente de cultivo da Berry correspondente",
+    "caur": "Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em #%",
+    "caus": "Aumenta a chance de obter uma Mega Stone em #%"
   },
   "items": {
     "r1": {
@@ -1250,7 +1254,17 @@ const ITEM_CATALOG_DATA = window.__GLOBAL_ITEM_CATALOG_OVERRIDE__ || (()=>{try{r
       "storeFlag": 0,
       "sellPrice": 1500,
       "berrySpriteSlug": "wiki"
-    }
+    },
+    "crare1": {"name":"Receita Rara I","price":600,"type":"caur","value":50,"sellPrice":100},
+    "crare2": {"name":"Receita Rara II","price":1000,"type":"caur","value":75,"sellPrice":150},
+    "crare3": {"name":"Receita Rara III","price":2000,"type":"caur","value":100,"sellPrice":200},
+    "crare4": {"name":"Receita Rara IV","price":4000,"type":"caur","value":150,"sellPrice":200},
+    "crare5": {"name":"Receita Rara V","price":8000,"type":"caur","value":200,"sellPrice":200},
+    "csup1": {"name":"Receita Suprema I","price":1000,"type":"caus","value":5,"sellPrice":100},
+    "csup2": {"name":"Receita Suprema II","price":2500,"type":"caus","value":10,"sellPrice":150},
+    "csup3": {"name":"Receita Suprema III","price":5000,"type":"caus","value":15,"sellPrice":200},
+    "csup4": {"name":"Receita Suprema IV","price":10000,"type":"caus","value":20,"sellPrice":200},
+    "csup5": {"name":"Receita Suprema V","price":20000,"type":"caus","value":25,"sellPrice":200}
   },
   "berries": {
     "spriteSlugs": {

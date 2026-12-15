@@ -151,3 +151,12 @@
 
 /* Party: sprites 10% menores (137.97% -> 124.17%) */
 #P .dot img{width:124.17%!important}
+
+
+/* Seletor de receitas consumíveis do Caldeirão. */
+.cauldron-recipe-backdrop{position:fixed;z-index:10020;inset:0;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.72);backdrop-filter:blur(3px)}
+.cauldron-recipe-modal{width:min(560px,100%);max-height:min(82vh,760px);overflow:auto;padding:18px;border:2px solid #a78bfa;border-radius:18px;background:var(--card,#fff);color:var(--tx,#111827);box-shadow:0 20px 60px #0006}
+.cauldron-recipe-modal>header{display:flex;align-items:center;justify-content:space-between;gap:12px}.cauldron-recipe-modal h2{margin:0;font-size:20px}
+.cauldron-recipe-list{display:grid;gap:8px;margin:12px 0}.cauldron-recipe-choice{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1.5px solid var(--bd,#d1d5db);border-radius:12px;background:var(--bg,#f8fafc);cursor:pointer}.cauldron-recipe-choice:has(input:checked){border-color:#8b5cf6;background:rgba(139,92,246,.1)}.cauldron-recipe-choice input{margin-top:4px;accent-color:#7c3aed}.cauldron-recipe-choice span{display:grid;gap:4px}.cauldron-recipe-choice small{line-height:1.4;color:var(--mut,#64748b)}
+.cauldron-recipe-modal>footer{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}.cauldron-active-recipe{max-width:760px;margin:8px auto;padding:8px 12px;border:1px solid #a78bfa;border-radius:10px;background:rgba(139,92,246,.1);text-align:center;font-size:13px}
+@media(max-width:520px){.cauldron-recipe-modal{padding:14px}.cauldron-recipe-modal>footer>*{flex:1}.cauldron-recipe-choice{padding:9px}}

@@ -20,7 +20,7 @@ function trainer(){
     ["Chance Shiny",`${1+tb("s")}%`],
     ["Tempo Dungeon",`-${Math.min(75,tb("t"))}%`],
     ["Moedas Dungeon",`+${tb("m")}%`],
-    ["Saque Dungeon",`+${tb("d")}%`],
+    ["Quantidade de Itens Dungeon",`+${tb("d")}%`],
     ["Cliques ao aquecer ovos",`+${tb("hc")} por clique`]
   ];
   if(S.enMaxExp>Date.now())bonusCards.push(["Bônus Energia Máx.",`+${S.enMaxBonus} ⚡ (${fmt(S.enMaxExp-Date.now())})`]);
@@ -119,7 +119,7 @@ function ensureBuybackStacks(){
 }
 function shop(){
   const seen=new Set(),consumableTypes=["c","y","v","b","en","em","ball","potion"];
-  const history=ensureBuybackStacks(),ordered=history.slice().sort((a,b)=>buybackLastSoldAt(b)-buybackLastSoldAt(a));
+  const history=ensureBuybackStacks(),ordered=history.slice().sort((a,b)=>itemTypeTierComparator(a.item||IT[a.id]||[],b.item||IT[b.id]||[])||buybackLastSoldAt(b)-buybackLastSoldAt(a));
   const backRows=ordered.length?ordered.map(entry=>{
     const idx=history.indexOf(entry),qty=buybackStackQty(entry),total=buybackStackTotal(entry),latest=entry.lots.reduce((best,lot)=>!best||Number(lot.soldAt)>=Number(best.soldAt)?lot:best,null),unitPrice=Math.max(0,Math.floor(Number(latest?.price)||0)),name=esc(entry.name||entry.item?.[0]||IT[entry.id]?.[0]||entry.id||"Item");
     return`<div class="trainer-shop-row"><div class="trainer-shop-info"><b>${name} ×${qty}</b><small>Mais recente: 🪙 ${unitPrice} · Lote completo: 🪙 ${total}</small></div><div class="trainer-shop-actions"><button class="b" onclick="buyBack(${idx},1)"${S.co<unitPrice?" disabled":""}>Comprar 1 · 🪙 ${unitPrice}</button>${qty>1?`<button class="b ok-b" onclick="buyBack(${idx},${qty})"${S.co<total?" disabled":""}>Comprar lote ×${qty} · 🪙 ${total}</button>`:""}</div></div>`;
@@ -134,6 +134,7 @@ function shop(){
   };
   const cats=[
     ["en","Energia do Treinador",["en"]],
+    ["recipes","Receitas do Caldeirão",["caur","caus"]],
     ["trb","Equipamentos (Treinador) · Bônus",["r","s","t","m","d"]],
     ["tx","Equipamentos (Treinador) · Mentoria",["tx"]],
     ["x","Equipamento (Pokémon) · Treino Ativo",["x"]],
@@ -149,7 +150,7 @@ function shop(){
     ["y","Berries (Oferta)",["y"]]
   ];
   $("SH").innerHTML=`<p class="hint">Toque em uma categoria abaixo para expandir e visualizar os itens disponíveis.</p>`+cats.map(([cid,title,types])=>{
-    const itemsHtml=Object.keys(IT).filter(k=>!seen.has(k)&&types.includes(IT[k][2])&&!IT[k][4]&&IT[k][1]>0).map(row).join("");
+    const itemsHtml=itemTypeTierSort(Object.keys(IT).filter(k=>!seen.has(k)&&types.includes(IT[k][2])&&!IT[k][4]&&IT[k][1]>0)).map(row).join("");
     if(!itemsHtml)return"";
     const open=!!SH_OPEN[cid];
     return`<h3 onclick="toggleShopCat('${cid}')" style="cursor:pointer;user-select:none">${open?"▼":"▶"} ${title}</h3><div class="trainer-shop-list" style="display:${open?"grid":"none"}">${itemsHtml}</div>`;
@@ -188,6 +189,7 @@ function bag(){
   };
   const cats=[
     ["Energia do Treinador",["en"]],
+    ["Receitas do Caldeirão",["caur","caus"]],
     ["Energia Máxima Temporária",["em"]],
     ["Treinador · Bônus",["r","s","t","m","d"]],
     ["Equipamentos (Treinador) · Mentoria",["tx"]],

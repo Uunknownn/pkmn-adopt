@@ -11,6 +11,15 @@ ITEM_CATALOG_DATA.typeDescriptions=ITEM_CATALOG_DATA.typeDescriptions||{};ITEM_C
 ITEM_CATALOG_DATA.descriptionTemplates=ITEM_CATALOG_DATA.descriptionTemplates||{};ITEM_CATALOG_DATA.descriptionTemplates.seed=ITEM_CATALOG_DATA.descriptionTemplates.seed||"Semente de cultivo da Berry correspondente";
 ITEM_CATALOG_DATA.typeDescriptions.ev=ITEM_CATALOG_DATA.typeDescriptions.ev||"equipamento que impede a evolução";
 ITEM_CATALOG_DATA.descriptionTemplates.ev=ITEM_CATALOG_DATA.descriptionTemplates.ev||"Impede a evolução enquanto estiver equipado";
+const BETA_CAULDRON_RECIPES={
+  crare1:{name:"Receita Rara I",price:600,type:"caur",value:50,sellPrice:100},crare2:{name:"Receita Rara II",price:1000,type:"caur",value:75,sellPrice:150},crare3:{name:"Receita Rara III",price:2000,type:"caur",value:100,sellPrice:200},crare4:{name:"Receita Rara IV",price:4000,type:"caur",value:150,sellPrice:200},crare5:{name:"Receita Rara V",price:8000,type:"caur",value:200,sellPrice:200},
+  csup1:{name:"Receita Suprema I",price:1000,type:"caus",value:5,sellPrice:100},csup2:{name:"Receita Suprema II",price:2500,type:"caus",value:10,sellPrice:150},csup3:{name:"Receita Suprema III",price:5000,type:"caus",value:15,sellPrice:200},csup4:{name:"Receita Suprema IV",price:10000,type:"caus",value:20,sellPrice:200},csup5:{name:"Receita Suprema V",price:20000,type:"caus",value:25,sellPrice:200}
+};
+Object.entries(BETA_CAULDRON_RECIPES).forEach(([id,item])=>{if(!ITEM_CATALOG_DATA.items[id])ITEM_CATALOG_DATA.items[id]=item});
+ITEM_CATALOG_DATA.typeDescriptions.caur="Receitas do Caldeirão";ITEM_CATALOG_DATA.typeDescriptions.caus="Receitas do Caldeirão";
+ITEM_CATALOG_DATA.descriptionTemplates.d="Equipe para conseguir #% mais itens nas dungeons.";
+ITEM_CATALOG_DATA.descriptionTemplates.caur="Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em #%";
+ITEM_CATALOG_DATA.descriptionTemplates.caus="Aumenta a chance de obter uma Mega Stone em #%";
 
 const IT=Object.fromEntries(Object.entries(ITEM_CATALOG_DATA.items).map(([id,item])=>{
   const row=[item.name,item.price,item.type,item.value];
@@ -30,6 +39,8 @@ for(const legacy of ["dg_en1","dg_en2"]){
 const ID=ITEM_CATALOG_DATA.descriptionTemplates;
 const ITEM_DESC_PREFIX=/^(?:Equipamentos? \(Treinador\)|Equipamento \(Pokémon\)|Berry|Tesouro|Presente misterioso):\s*/i;
 const formatItemDescription=(type,value)=>type==="potion"?`Recupera ${value==="full"?"todo o HP":`${value} HP`} em batalha`:((ID[type]||"").replace("#",value??"")).replace(ITEM_DESC_PREFIX,"");
+const itemTypeTierComparator=(left,right)=>{const a=Array.isArray(left)?left:(IT[left]||[]),b=Array.isArray(right)?right:(IT[right]||[]),type=String(a[2]||"").localeCompare(String(b[2]||""));if(type)return type;const av=Number(a[3]),bv=Number(b[3]);if(Number.isFinite(av)&&Number.isFinite(bv)&&av!==bv)return av-bv;const suffix=x=>{const m=String(x||"").match(/(\d+)$/);return m?Number(m[1]):Number.POSITIVE_INFINITY},as=suffix(Array.isArray(left)?a[0]:left),bs=suffix(Array.isArray(right)?b[0]:right);if(as!==bs)return as-bs;return String(a[0]||left||"").localeCompare(String(b[0]||right||""),"pt-BR",{numeric:true,sensitivity:"base"})};
+const itemTypeTierSort=ids=>ids.slice().sort(itemTypeTierComparator);
 
 const xb=c=>c.it&&IT[c.it]&&IT[c.it][2]=="x"?IT[c.it][3]:0;
 const tb=t=>S.eq.reduce((a,id)=>a+(id&&IT[id]&&IT[id][2]==t?IT[id][3]:0),0);

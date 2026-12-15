@@ -26,8 +26,8 @@ const CS_SHOP=[
   {id:"q2",name:"Ampulheta de Exploração II",icon:"⌛",cost:620,desc:"Reduz em 20% o tempo das dungeons."},
   {id:"m1",name:"Bolsa de Moedas I",icon:"💰",cost:220,desc:"Aumenta em 25% as moedas das dungeons."},
   {id:"m2",name:"Bolsa de Moedas II",icon:"🪙",cost:650,desc:"Aumenta em 50% as moedas das dungeons."},
-  {id:"d1",name:"Mapa do Tesouro I",icon:"🗺️",cost:300,desc:"Aumenta em 10% a raridade do saque das dungeons."},
-  {id:"d2",name:"Mapa do Tesouro II",icon:"🧭",cost:800,desc:"Aumenta em 25% a raridade do saque das dungeons."},
+  {id:"d1",name:"Mapa do Tesouro I",icon:"🗺️",cost:300,desc:"Equipe para conseguir 10% mais itens nas dungeons."},
+  {id:"d2",name:"Mapa do Tesouro II",icon:"🧭",cost:800,desc:"Equipe para conseguir 25% mais itens nas dungeons."},
   {id:"tx2",name:"Códice do Mestre II",icon:"📖",cost:550,desc:"+3 XP por clique ao treinar Pokémon."},
   {id:"tx3",name:"Códice do Mestre III",icon:"📚",cost:1300,desc:"+5 XP por clique ao treinar Pokémon."},
   {id:"x2",name:"Amuleto de XP II",icon:"🔆",cost:180,desc:"+3 XP no treino ativo do Pokémon equipado."},
@@ -54,7 +54,7 @@ const CS_SHOP=[
   {id:"c5",name:"Candy Bar X",icon:"🍬",cost:2800,desc:"Consumível que concede 180 XP ao Pokémon."},
   {id:"dg_x1",name:"Amuleto de XP V",icon:"🌠",cost:1400,desc:"+20 XP no treino ativo do Pokémon equipado."},
   {id:"dg_t1",name:"Ampulheta de Exploração III",icon:"⌛",cost:1000,desc:"Reduz em 30% o tempo das dungeons."},
-  {id:"dg_d1",name:"Mapa do Tesouro III",icon:"🧭",cost:1300,desc:"Aumenta em 50% a raridade do saque das dungeons."},
+  {id:"dg_d1",name:"Mapa do Tesouro III",icon:"🧭",cost:1300,desc:"Equipe para conseguir 50% mais itens nas dungeons."},
   {id:"s3",name:"Brilho Estelar III",icon:"🌟",cost:1300,desc:"+3% de chance de Pokémon Shiny enquanto equipado."},
   {id:"hc60",name:"Chama de Incubação II",icon:"🔥",cost:3500,desc:"+2 cliques ao aquecer ovos enquanto estiver equipada."},
   // Tier máxima
@@ -65,8 +65,18 @@ const CS_SHOP=[
   {id:"c6",name:"Candy Bar XI",icon:"🍬",cost:7500,desc:"Consumível que concede 420 XP ao Pokémon."},
   {id:"dg_x2",name:"Amuleto de XP VI",icon:"🌠",cost:2200,desc:"+25 XP no treino ativo do Pokémon equipado."},
   {id:"dg_t2",name:"Ampulheta de Exploração IV",icon:"⌛",cost:1800,desc:"Reduz em 40% o tempo das dungeons."},
-  {id:"dg_d2",name:"Mapa do Tesouro IV",icon:"🧭",cost:2300,desc:"Aumenta em 75% a raridade do saque das dungeons."},
-  {id:"dg_s1",name:"Brilho Estelar IV",icon:"🌟",cost:2600,desc:"+4% de chance de Pokémon Shiny enquanto equipado."}
+  {id:"dg_d2",name:"Mapa do Tesouro IV",icon:"🧭",cost:2300,desc:"Equipe para conseguir 75% mais itens nas dungeons."},
+  {id:"dg_s1",name:"Brilho Estelar IV",icon:"🌟",cost:2600,desc:"+4% de chance de Pokémon Shiny enquanto equipado."},
+  {id:"crare1",name:"Receita Rara I",icon:"📜",cost:250,desc:"Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em 50%."},
+  {id:"crare2",name:"Receita Rara II",icon:"📜",cost:500,desc:"Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em 75%."},
+  {id:"crare3",name:"Receita Rara III",icon:"📜",cost:1000,desc:"Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em 100%."},
+  {id:"crare4",name:"Receita Rara IV",icon:"📜",cost:2000,desc:"Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em 150%."},
+  {id:"crare5",name:"Receita Rara V",icon:"📜",cost:4000,desc:"Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em 200%."},
+  {id:"csup1",name:"Receita Suprema I",icon:"📜",cost:500,desc:"Aumenta a chance de obter uma Mega Stone em 5%."},
+  {id:"csup2",name:"Receita Suprema II",icon:"📜",cost:1000,desc:"Aumenta a chance de obter uma Mega Stone em 10%."},
+  {id:"csup3",name:"Receita Suprema III",icon:"📜",cost:2000,desc:"Aumenta a chance de obter uma Mega Stone em 15%."},
+  {id:"csup4",name:"Receita Suprema IV",icon:"📜",cost:4000,desc:"Aumenta a chance de obter uma Mega Stone em 20%."},
+  {id:"csup5",name:"Receita Suprema V",icon:"📜",cost:8000,desc:"Aumenta a chance de obter uma Mega Stone em 25%."}
 ];
 const CS_BETS=[10,25,50,100];
 let CS_BET=10,CS_BUSY=false,CS_REELS=["7️⃣","7️⃣","7️⃣"],CS_LAST=null,CS_PRE=0;
@@ -163,7 +173,7 @@ function cassinoHtml(){
       </details>
       <div style="border-top:1.5px solid var(--bd);padding-top:8px;display:flex;flex-direction:column;gap:6px;text-align:left">
         <b style="font-size:13px">🛍️ Cassino Shop</b>
-        ${CS_SHOP.map(it=>`<div style="display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:8px 10px"><span style="font-size:26px;width:40px;text-align:center">${it.mon?`<img src="${sprUrl(it.mon,0)}" alt="${it.name}" width="40" height="40" style="image-rendering:pixelated;vertical-align:middle" onerror="this.replaceWith(document.createTextNode('${it.icon}'))">`:it.icon}</span><span style="flex:1"><b style="font-size:13px">${it.name}</b><br><small class="mut">${it.desc}</small></span><button class="b" style="padding:8px 10px;font-size:12px" onclick="csShopBuy('${it.id}')"${CS_BUSY||(S.cc||0)<it.cost?" disabled":""}>${it.cost} CC</button></div>`).join("")}
+        ${CS_SHOP.slice().sort((a,b)=>itemTypeTierComparator(a.id,b.id)).map(it=>`<div style="display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:8px 10px"><span style="font-size:26px;width:40px;text-align:center">${it.mon?`<img src="${sprUrl(it.mon,0)}" alt="${it.name}" width="40" height="40" style="image-rendering:pixelated;vertical-align:middle" onerror="this.replaceWith(document.createTextNode('${it.icon}'))">`:it.icon}</span><span style="flex:1"><b style="font-size:13px">${it.name}</b><br><small class="mut">${it.desc}</small></span><button class="b" style="padding:8px 10px;font-size:12px" onclick="csShopBuy('${it.id}')"${CS_BUSY||(S.cc||0)<it.cost?" disabled":""}>${it.cost} CC</button></div>`).join("")}
       </div>
     </div>`;
 }

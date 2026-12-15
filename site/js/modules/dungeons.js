@@ -75,11 +75,11 @@ function suggestTeam(k){
 }
 
 function dungeonLootConfig(e){
-  const g=DGS[e.k]||DGS[0],df=Number(g[2])||1,m=Math.max(0,Number(e.du)||0)/60,dropBonus=Math.max(0,Number(tb("d"))||0),dropLuck=1+dropBonus/100;
+  const g=DGS[e.k]||DGS[0],df=Number(g[2])||1,m=Math.max(0,Number(e.du)||0)/60,dropBonus=Math.max(0,Number(tb("d"))||0),quantityMultiplier=1+dropBonus/100;
   const teamSize=Math.max(1,Math.min(6,Number(e.teamSize)||e.ms?.length||1)),teamFactor=.4+.6*teamSize/6,scarcity=1-teamSize/6;
-  const n=Math.min(30,Math.round((1+Math.round(m*df/3))*dropLuck*teamFactor)),totalDrops=Math.max(n,Math.round((n*2.2+df)*teamFactor));
-  const extraBerryRolls=Math.max(1,Math.round((2+df*1.5+(m>=10?4:m>=2?2:1))*dropLuck*teamFactor));
-  return{g,df,m,dropBonus,dropLuck,teamSize,teamFactor,scarcity,n,totalDrops,extraBerryRolls,totalEvents:totalDrops+extraBerryRolls+3};
+  const n=Math.min(30,Math.round((1+Math.round(m*df/3))*teamFactor)),totalDrops=Math.max(n,Math.round((n*2.2+df)*teamFactor*quantityMultiplier));
+  const extraBerryRolls=Math.max(1,Math.round((2+df*1.5+(m>=10?4:m>=2?2:1))*quantityMultiplier*teamFactor));
+  return{g,df,m,dropBonus,quantityMultiplier,teamSize,teamFactor,scarcity,n,totalDrops,extraBerryRolls,totalEvents:totalDrops+extraBerryRolls+3};
 }
 function dungeonRunInit(e){
   if(!e||e.lootInitialized)return false;
@@ -103,10 +103,12 @@ function dungeonOwnsTrainerEquip(id){
   return !!id&&!!IT[id]&&types.has(IT[id][2])&&((S.inv[id]||0)>0||(S.eq||[]).includes(id));
 }
 function dungeonRollItemEvent(e,index,cfg){
-  const {df,m,dropLuck,totalDrops,extraBerryRolls,teamFactor,scarcity}=cfg;
+  const {df,m,quantityMultiplier,totalDrops,extraBerryRolls,teamFactor,scarcity}=cfg;
   if(index<totalDrops){
-    let id="l"+(1+Math.min(4,Math.floor(Math.pow(Math.random(),2/dropLuck)*(df+1))));
-    const durFactor=m>=10?1.35:m>=2?1.15:1,rareChance=Math.min(.95,(.24+df*.075)*durFactor*dropLuck*(1+scarcity*.5));
+    const durFactor=m>=10?1.35:m>=2?1.15:1;
+    if(Math.random()<Math.min(.10,.015*durFactor*(1+scarcity*.3))){const maxRecipeTier=Math.max(1,Math.min(5,Math.ceil(df/2))),recipeTier=1+Math.floor(Math.random()*maxRecipeTier),recipeGroup=Math.random()<.5?"crare":"csup";return dungeonAddItem(e,recipeGroup+recipeTier,1)}
+    let id="l"+(1+Math.min(4,Math.floor(Math.pow(Math.random(),2)*(df+1))));
+    const rareChance=Math.min(.95,(.24+df*.075)*durFactor*(1+scarcity*.5));
     if(Math.random()<rareChance){
       const lateHeatPool=df>=9?["hc60","hc120"]:[];
       const lateTx=df>=10?["dg_tx5","dg_tx6"]:df>=9?["dg_tx3","dg_tx4"]:df>=8?["dg_tx1","dg_tx2"]:df>=7?["tx5","tx6"]:[];
@@ -120,16 +122,16 @@ function dungeonRollItemEvent(e,index,cfg){
       const rareDx=df>=9?["dg_dx3","dg_dx4","dg_dx5","dg_dx6"]:df>=7?["dg_dx2","dg_dx3","dg_dx4"]:df>=5?["dg_dx1","dg_dx2"]:["dg_dx1"];
       const rareXm=df>=9?["dg_xm3","dg_xm4","dg_xm5"]:df>=7?["dg_xm1","dg_xm2","dg_xm3"]:df>=5?["dg_xm1","dg_xm2"]:["dg_xm1"];
       const ultraPool=[...lateHeatPool,...lateTx,...lateY,...rareTD,...rareEnergy,...highX,...rareBattleXp,...rareShiny,...rareDx,...rareXm].filter(x=>!dungeonOwnsTrainerEquip(x));
-      const ultraChance=ultraPool.length?Math.min(.04,(df>=9?.008:.0025)*durFactor*dropLuck*(1+scarcity*.6)):0;
+      const ultraChance=ultraPool.length?Math.min(.04,(df>=9?.008:.0025)*durFactor*(1+scarcity*.6)):0;
       if(ultraChance>0&&Math.random()<ultraChance)id=ultraPool[Math.floor(Math.random()*ultraPool.length)];
       else{
         const pools=[["dg_r1","dg_m1","dg_r1","dg_m1","dg_r1","dg_m1"],["dg_x1","dg_x1","dg_x2","dg_x2","dg_x3","dg_x4"],["dg_c1","dg_c2","dg_c3","dg_c4","dg_c5","dg_c6"],["v2","dg_b1","v2","dg_z1","dg_b2","dg_b2"],["en1","en2","en1","en2","en1","en2"]];
-        const startCat=(index+Math.floor(Math.random()*pools.length))%pools.length,tierFloor=df>=9?3:df>=7?2:df>=4?1:0,maxTier=Math.min(5,Math.max(tierFloor,Math.floor((df+1)/2)+(m>=10?2:m>=2?1:0)+Math.round(scarcity))),exponent=Math.max(.35,(1.25-df*.08)/(dropLuck*durFactor*(1+scarcity*.5))),span=Math.max(1,maxTier-tierFloor+1),tier=Math.min(5,tierFloor+Math.floor(Math.pow(Math.random(),exponent)*span));
+        const startCat=(index+Math.floor(Math.random()*pools.length))%pools.length,tierFloor=df>=9?3:df>=7?2:df>=4?1:0,maxTier=Math.min(5,Math.max(tierFloor,Math.floor((df+1)/2)+(m>=10?2:m>=2?1:0)+Math.round(scarcity))),exponent=Math.max(.35,(1.25-df*.08)/(durFactor*(1+scarcity*.5))),span=Math.max(1,maxTier-tierFloor+1),tier=Math.min(5,tierFloor+Math.floor(Math.pow(Math.random(),exponent)*span));
         let picked="";
         for(let attempt=0;attempt<pools.length;attempt++){
           const pool=pools[(startCat+attempt)%pools.length],cand=pool[tier];
-          if(IT[cand]&&IT[cand][2]==="c"&&IT[cand][3]>100){if(Math.random()<Math.min(.14,(.015+df*.008)*durFactor*dropLuck)){picked=cand;break}continue}
-          if(IT[cand]&&IT[cand][2]==="x"&&IT[cand][3]>=20){if(Math.random()<Math.min(.03,(.002+df*.0012)*durFactor*dropLuck)){picked=cand;break}continue}
+          if(IT[cand]&&IT[cand][2]==="c"&&IT[cand][3]>100){if(Math.random()<Math.min(.14,(.015+df*.008)*durFactor)){picked=cand;break}continue}
+          if(IT[cand]&&IT[cand][2]==="x"&&IT[cand][3]>=20){if(Math.random()<Math.min(.03,(.002+df*.0012)*durFactor)){picked=cand;break}continue}
           if(!dungeonOwnsTrainerEquip(cand)){picked=cand;break}
           const avail=pool.filter((x,i)=>i<=maxTier&&!dungeonOwnsTrainerEquip(x));if(avail.length){picked=avail[avail.length-1];break}
         }
@@ -144,10 +146,10 @@ function dungeonRollItemEvent(e,index,cfg){
   }
   if(index<totalDrops+extraBerryRolls){
     const pool=df>=10?["ba4","ba5","ba6","bd1","bd2","bd3"]:df>=8?["ba3","ba4","ba5","ba6","bd1","bd2"]:df>=6?["ba2","ba3","ba4","ba5","ba6"]:df>=4?["ba1","ba2","ba3","ba4"]:["ba1","ba2","ba3"];
-    const id=pool[Math.floor(Math.pow(Math.random(),1.35/(dropLuck*(1+scarcity*.35)))*pool.length)],qty=Math.max(1,Math.round((1+Math.floor(Math.random()*(1+Math.ceil(df/3))))*teamFactor));return dungeonAddItem(e,id,qty);
+    const id=pool[Math.floor(Math.pow(Math.random(),1.35/(1+scarcity*.35))*pool.length)],qty=Math.max(1,Math.round((1+Math.floor(Math.random()*(1+Math.ceil(df/3))))*teamFactor));return dungeonAddItem(e,id,qty);
   }
   if(index===totalDrops+extraBerryRolls){const chance=Math.min(.02,.01+((Math.max(1,Math.min(10,df))-1)/9)*.01);return Math.random()<chance?dungeonAddItem(e,"mg1",1):false}
-  if(index===totalDrops+extraBerryRolls+1){const chance=Math.min(.9,(.16+df*.07+(m>=10?.20:m>=2?.08:0))*dropLuck*(1+scarcity*.35));return Math.random()<chance?dungeonAddItem(e,rollValuable(df,e.du),1):false}
+  if(index===totalDrops+extraBerryRolls+1){const chance=Math.min(.9,(.16+df*.07+(m>=10?.20:m>=2?.08:0))*(1+scarcity*.35));return Math.random()<chance?dungeonAddItem(e,rollValuable(df,e.du),1):false}
   const g=cfg.g;if(!g[4])return false;
   const factor=(e.du>=600?1.5:e.du>=120?1.2:1)*(1+scarcity*.2);
   for(const [r,p] of g[4])if(Math.random()<p*factor){const pool=POOL[r],egg={d:pool[Math.random()*pool.length|0],r};e.eggLoot.push(egg);return true}
@@ -251,7 +253,7 @@ function openDungeonProgress(i){
     const teamSize=Math.max(1,Number(e.teamSize)||e.ms?.length||1),teamFactor=.4+.6*teamSize/6,liveCoinBonus=Math.max(0,Number(tb("m"))||0),liveDropBonus=Math.max(0,Number(tb("d"))||0),coinsTotal=Math.round((5+m*10)*df*(1+liveCoinBonus/100)*teamFactor),coinsNow=Number(e.coinsCredited)||0,xpTotal=Math.round((18+m*35)*(1+df*0.65)*(1+(1-teamSize/6)*.65)*DUNGEON_XP_MULT);
     const lootRows=Object.entries(e.loot||{}).filter(([id,n])=>IT[id]&&n>0).map(([id,n])=>`<div class="dg-progress-mon"><span class="${IT[id][2]==="y"?"berry-label":""}">${IT[id][2]==="y"?berrySpriteHtml(id):"🎒"} ${esc(IT[id][0])}</span><b>×${n}</b></div>`).join("");
     const eggRows=(e.eggLoot||[]).map(x=>`<div class="dg-progress-mon"><span>🥚 Ovo ${esc(RN[x.r]||"")} · ${esc(N[x.d-1]||"Pokémon")}</span><b>Obtido</b></div>`).join("");
-    const bonusParts=[];if(liveDropBonus)bonusParts.push(`+${liveDropBonus}% saque`);if(liveCoinBonus)bonusParts.push(`+${liveCoinBonus}% moedas`);const heldItem=S.eq?.[0]&&IT[S.eq[0]]?IT[S.eq[0]][0]:"";
+    const bonusParts=[];if(liveDropBonus)bonusParts.push(`+${liveDropBonus}% quantidade de itens`);if(liveCoinBonus)bonusParts.push(`+${liveCoinBonus}% moedas`);const heldItem=S.eq?.[0]&&IT[S.eq[0]]?IT[S.eq[0]][0]:"";
     const mons=(e.ms||[]).map(c=>{let total=xpTotal;if(c.it&&IT[c.it]&&IT[c.it][2]==="dx")total=Math.round(total*(1+IT[c.it][3]/100));return`<div class="dg-progress-mon"><span>🎮 ${esc(N[c.d-1]||"Pokémon")} · Nv ${c.lv||1}</span><b>+${Math.floor(total*progress)} / ${total} XP</b></div>`}).join("")||'<p class="mut">Nenhum Pokémon nesta expedição.</p>';
     const body=document.getElementById("DG_PROGRESS_BODY");if(!body)return;
     body.innerHTML=`<div class="dg-progress-bar"><span style="width:${pct}%"></span></div>

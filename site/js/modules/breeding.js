@@ -41,7 +41,7 @@ function rollBreedWaitMs(spId){
   const ranges=[[60,120],[121,240],[241,480],[481,720],[721,1200],[1201,1800]];
   const rank=Math.max(0,Math.min(5,Number(rarityOf(spId))||0));
   const [minSec,maxSec]=ranges[rank];
-  return (minSec+Math.floor(Math.random()*(maxSec-minSec+1)))*1000;
+  return 2*(minSec+Math.floor(Math.random()*(maxSec-minSec+1)))*1000;
 }
 function getNextEggSeqForSpecies(spId){
   if(!spId)return 1;
@@ -287,7 +287,7 @@ function breedingUi(){
     <h3>Breeding</h3>
     <p class="hint">Gere ovos da espécie escolhida usando <b>1 Pokémon + Ditto</b> (obrigatório possuir Ditto) ou um <b>casal (♂ + ♀) da mesma espécie</b>. Cada ovo gerado em sequência da mesma espécie aumenta a chance de Shiny em +1%, +2%, +3%... e reseta ao gerar um ovo de outra espécie.</p>
     <div class="ap" style="align-items:center;margin:8px 0"><b>🥚 Limite de ovos: ${eggs.length}/${S.br.eggCap}</b>${S.br.eggCapLevel<3?`<button class="b ok-b" onclick="upgradeBreedingCapacity()"${S.co<(S.br.eggCapLevel+1)*5000?" disabled":""}>⬆️ Aumentar para ${[6,8,10][S.br.eggCapLevel]} ovos · 🪙 ${((S.br.eggCapLevel+1)*5000).toLocaleString("pt-BR")}</button>`:`<span class="mut">Limite máximo atingido</span>`}</div>
-    <p class="hint">Tempo por raridade: Comum 1–2 min · Incomum 2–4 min · Raro 4–8 min · Épico 8–12 min · Lendário 12–20 min · Mega 20–30 min.</p>
+    <p class="hint">Tempo por raridade: Comum 2–4 min · Incomum 4–8 min · Raro 8–16 min · Épico 16–24 min · Lendário 24–40 min · Mega 40–60 min.</p>
     <p class="mut">Status Ditto: <b>${dittoOk?"✓ Possui Ditto":"✗ Sem Ditto"}</b> · ${seqLabel} · Chance Shiny próximo ovo: <b>✨ ${shinyPreview}%</b></p>
   `;
   if(eggs.length){

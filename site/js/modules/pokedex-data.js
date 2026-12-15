@@ -241,7 +241,7 @@ function duelCollectionView(){
 }
 function duelBuyItem(id){const item=IT[id],stock=DUEL_SHOP_ITEMS.find(x=>x.id===id);if(!item||!stock)return;if(S.triadCoins<stock.cost)return toast("Triad Coins insuficientes.");S.triadCoins-=stock.cost;S.inv[id]=(S.inv[id]||0)+1;toast(`${item[0]} comprado por ${stock.cost} Triad Coins.`);renderDuels();saveNow()}
 function duelShopView(){
-  const items=DUEL_SHOP_ITEMS.filter(x=>IT[x.id]).map(x=>{const item=IT[x.id],type=item[2],description=formatItemDescription(type,item[3]??"")||"Item de jogo";return`<article class="duel-shop-item"><div class="duel-shop-item-info"><b>${duelEscape(item[0])}</b><small class="duel-shop-description">${duelEscape(description)}</small><small class="duel-shop-stock">No inventário: ${S.inv[x.id]||0}</small></div><button class="b ok-b" onclick="duelBuyItem('${x.id}')">Comprar · ${x.cost} TC</button></article>`}).join("");
+  const items=DUEL_SHOP_ITEMS.filter(x=>IT[x.id]).slice().sort((a,b)=>itemTypeTierComparator(a.id,b.id)).map(x=>{const item=IT[x.id],type=item[2],description=formatItemDescription(type,item[3]??"")||"Item de jogo";return`<article class="duel-shop-item"><div class="duel-shop-item-info"><b>${duelEscape(item[0])}</b><small class="duel-shop-description">${duelEscape(description)}</small><small class="duel-shop-stock">No inventário: ${S.inv[x.id]||0}</small></div><button class="b ok-b" onclick="duelBuyItem('${x.id}')">Comprar · ${x.cost} TC</button></article>`}).join("");
   return`<div class="duel-panel"><h2>🛒 Loja Triad</h2><p class="hint">Troque Triad Coins por itens. Pokémon e cartas não estão à venda nesta loja.</p><div class="duel-shop-grid">${items}</div></div>`;
 }
 function duelRegionView(){
