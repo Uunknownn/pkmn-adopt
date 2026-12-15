@@ -39,6 +39,8 @@
 
 /* Caldeirão: ação principal ocupa toda a largura disponível. */
 .cauldron-start{display:block;width:100%;box-sizing:border-box}
+.cauldron-cooldown-actions{display:grid;gap:8px;width:100%}
+.cauldron-rush{width:100%;box-sizing:border-box}
 
 /* Modal de interação: área do sprite ampliada em 20% (134 px → 160,8 px). */
 #MSPR_WRAP{width:160.8px!important;height:160.8px!important}
@@ -46,7 +48,7 @@
 
 /* Destaque do bloco de sequência concluída e recompensa do Caldeirão. */
 .cauldron-result.ok{display:block;max-width:760px;margin:18px auto;padding:18px 22px;border:3px solid #fbbf24;border-radius:18px;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 55%,#fde68a 100%);color:#78350f;font-size:clamp(16px,4vw,21px);font-weight:900;line-height:1.45;text-align:center;box-shadow:0 8px 24px rgba(180,83,9,.24),inset 0 1px 0 #fff}
-.cauldron-result.ok::before{content:"🏆 RECOMPENSA CONQUISTADA";display:block;margin-bottom:8px;color:#b45309;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cauldron-result.ok::before{content:none}
 
 /* Beta: oculta a linha de XP sob o botão de interação. */
 #M #MS{display:none!important}

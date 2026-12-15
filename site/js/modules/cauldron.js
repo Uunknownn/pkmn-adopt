@@ -50,6 +50,12 @@ function cauldronStart(){
   S.cauldron.last=null;S.cauldron.attempt={seq:cauldronBuildSequence(),layout:cauldronBuildSequence(),step:0,selected:"",started:false,deadline:0,durationMs:CAULDRON_TIME_MS};
   saveNow();renderCauldron();
 }
+function cauldronRush(){
+  if(S.cauldron.attempt)return toast("Continue a sequência de gemas já iniciada.");
+  if(Date.now()>=S.cauldron.nextAt)return toast("O Caldeirão já está disponível para uma nova tentativa.");
+  if(Number(S.co||0)<1000)return toast("Você precisa de 1.000 🪙 para tentar imediatamente.");
+  S.co=Number(S.co||0)-1000;S.cauldron.nextAt=0;saveNow();renderHeader();cauldronStart();
+}
 function cauldronFail(reason){
   const a=S.cauldron.attempt;if(!a)return;
   S.cauldron.attempt=null;
@@ -97,7 +103,7 @@ function cauldronTryGem(id){
   a.step++;a.selected="";
   if(a.step>=CAULDRON_TOTAL){
     const reward=cauldronAward();S.cauldron.attempt=null;S.cauldron.nextAt=Date.now()+CAULDRON_WIN_MS;
-    S.cauldron.last={ok:true,text:`Sequência completa! Recompensa: ${reward}. Você poderá tentar novamente em 5 minutos.`};
+    S.cauldron.last={ok:true,text:reward};
     saveNow();renderHeader();toast(`✨ Caldeirão concluído! ${reward}.`);renderCauldron();return;
   }
   saveNow();renderCauldron();
@@ -109,7 +115,7 @@ function renderCauldron(){
   const target=attempt?cauldronGem(attempt.seq[attempt.step]):null;
   const defaultLayout=CAULDRON_GEMS.map(g=>g[0]),layout=attempt&&Array.isArray(attempt.layout)&&attempt.layout.length===CAULDRON_TOTAL&&new Set(attempt.layout).size===CAULDRON_TOTAL&&attempt.layout.every(id=>cauldronGem(id))?attempt.layout:defaultLayout;
   const gems=layout.map((gid,i)=>{const [id,name]=cauldronGem(gid);return`<button class="cauldron-gem${attempt&&attempt.selected===id?" selected":""}" style="--gem-x:${CAULDRON_POSITIONS[i][0]}%;--gem-y:${CAULDRON_POSITIONS[i][1]}%" type="button" aria-label="${name} Gem" title="${name} Gem" onclick="cauldronSelect('${id}')"><img src="${CAULDRON_SPRITE(id)}" alt="${name} Gem"></button>`}).join("");
-  const stage=attempt?`<div class="cauldron-timer" role="timer" aria-live="polite"><span>⏱ TEMPO RESTANTE</span><b id="CAULDRON_TIMER">${attempt.started?cauldronTime(attempt.deadline-Date.now()):"—"}</b></div><div class="cauldron-stage" aria-label="Tabuleiro com as 18 gemas ao redor do caldeirão">${gems}<button class="cauldron-drop-zone" type="button" aria-label="Caldeirão" onclick="cauldronUseSelected()"><img class="cauldron-pot" src="assets/witch-cauldron-512.png" alt="Caldeirão de bruxa"><span class="cauldron-target"><img src="${CAULDRON_SPRITE(target[0])}" alt="Gema solicitada: ${target[1]}"></span><span class="cauldron-center-progress" aria-live="polite"><b>${attempt.step}/${CAULDRON_TOTAL}</b><small>Combinadas · restam ${CAULDRON_TOTAL-attempt.step}</small></span></button></div>`:`<button class="b ok-b cauldron-start" id="CAULDRON_START" onclick="cauldronStart()"${remaining>0?" disabled":""}>${remaining>0?`⏳ Tentar em <span id="CAULDRON_COUNTDOWN">${cauldronCooldownTime(remaining)}</span>`:"🧙 Iniciar sequência"}</button>`;
+  const stage=attempt?`<div class="cauldron-timer" role="timer" aria-live="polite"><span>⏱ TEMPO RESTANTE</span><b id="CAULDRON_TIMER">${attempt.started?cauldronTime(attempt.deadline-Date.now()):"—"}</b></div><div class="cauldron-stage" aria-label="Tabuleiro com as 18 gemas ao redor do caldeirão">${gems}<button class="cauldron-drop-zone" type="button" aria-label="Caldeirão" onclick="cauldronUseSelected()"><img class="cauldron-pot" src="assets/witch-cauldron-512.png" alt="Caldeirão de bruxa"><span class="cauldron-target"><img src="${CAULDRON_SPRITE(target[0])}" alt="Gema solicitada: ${target[1]}"></span><span class="cauldron-center-progress" aria-live="polite"><b>${attempt.step}/${CAULDRON_TOTAL}</b><small>Combinadas · restam ${CAULDRON_TOTAL-attempt.step}</small></span></button></div>`:remaining>0?`<div class="cauldron-cooldown-actions"><button class="b ok-b cauldron-start" id="CAULDRON_START" onclick="cauldronStart()" disabled>⏳ Tentar em <span id="CAULDRON_COUNTDOWN">${cauldronCooldownTime(remaining)}</span></button><button class="b sec-b cauldron-rush" id="CAULDRON_RUSH" onclick="cauldronRush()">Tentar imediatamente por 1000 🪙</button></div>`:`<button class="b ok-b cauldron-start" id="CAULDRON_START" onclick="cauldronStart()">🧙 Iniciar sequência</button>`;
   const last=state.last?`<div class="cauldron-result ${state.last.ok?"ok":"fail"}" role="status">${state.last.text}</div>`:"";
   root.innerHTML=`<div class="cauldron-panel"><header class="cauldron-heading"><h1>🧙 Caldeirão</h1><p>Combine todas as gemas na ordem correta, dentro do tempo limite, para obter grandes recompensas! Mega Stone: 15% de chance; 2% de chance de receber 2.</p></header>${last}${stage}</div>`;
 }
@@ -122,7 +128,8 @@ setInterval(()=>{
     const timer=$("CAULDRON_TIMER");if(timer){timer.textContent=cauldronTime(attempt.deadline-Date.now());timer.classList.toggle("urgent",attempt.deadline-Date.now()<=5000)}
     return;
   }
-  const left=Math.max(0,S.cauldron.nextAt-Date.now()),timer=$("CAULDRON_COUNTDOWN"),button=$("CAULDRON_START");
+  const left=Math.max(0,S.cauldron.nextAt-Date.now()),timer=$("CAULDRON_COUNTDOWN"),button=$("CAULDRON_START"),rush=$("CAULDRON_RUSH");
   if(timer)timer.textContent=cauldronCooldownTime(left);
+  if(rush)rush.style.display=left<=0?"none":"";
   if(button&&left===0){button.disabled=false;button.textContent="🧙 Iniciar sequência"}
 },100);

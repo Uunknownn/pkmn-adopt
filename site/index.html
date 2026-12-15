@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pokémon Explorers v123</title>
-  <link rel="icon" href="data:,">  <link rel="stylesheet" crossorigin href="assets/index-e8AQBauu.css?v=beta-no-pika-bolt-20261213c"><link rel="stylesheet" href="assets/pokemon-enhancements.css?v=beta-hud-grid-cauldron-v1.07">
+  <link rel="icon" href="data:,">  <link rel="stylesheet" crossorigin href="assets/index-e8AQBauu.css?v=beta-no-pika-bolt-20261213c"><link rel="stylesheet" href="assets/pokemon-enhancements.css?v=beta-hud-grid-cauldron-v1.08">
 <link rel="stylesheet" href="assets/explore-map.css?v=beta-fighter-stats-center-20261213a">
 <link rel="stylesheet" href="assets/pokemon-themed-skins.css?v=beta-pokemon-themes-20261207b">
 </head>
@@ -10,11 +10,9 @@
 <header class="hud">
   <div class="hud-stats">
     <button class="pill trainer-name" id="CN" type="button" title="Abrir perfil do treinador"><b id="TN"></b> <span id="AB"></span></button>
-    <span class="pill" title="Nível do Treinador">🏅 <b id="TLV">Nv 1</b> <small id="TLX" class="mut" style="font-weight:700"></small></span>
+    <button class="pill" data-t="TR" type="button" title="Abrir Treinador">🏅 <b id="TLV">Nv 1</b> <small id="TLX" class="mut" style="font-weight:700"></small></button>
     <span class="pill energy" role="button" tabindex="0" aria-label="Usar o item mais fraco de recuperação de energia" title="Energia do Treinador — clique para usar o item de recuperação mais fraco" style="cursor:pointer" onclick="useWeakestEnergyItem()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();useWeakestEnergyItem()}">⚡ <b id="EN">100/100</b>  <small id="ENT" class="mut" style="font-weight:700"></small></span>
-    <button class="pill" data-t="TR" type="button" title="Abrir Treinador">👤 Treinador</button>
     <span class="pill coin">🪙 <b id="CO">0</b></span>
-    <button class="pill" data-t="MO" type="button" title="Abrir Bag">🎒 Bag</button>
   </div>
   <div id="TEQ_TOP" class="trainer-equipment-top" aria-label="Equipamento do Treinador"></div>
 </header>
@@ -23,6 +21,7 @@
   <button data-t="L" class="on">🥚 Laboratório</button>
   <button data-t="P">🐦‍🔥 Party <span id="pc"></span></button>
   <button data-t="B">📦 Box</button>
+  <button data-t="MO" title="Abrir Bag">🎒 Bag</button>
   <button data-t="DG">🗺️ Dungeons</button>
   <button data-t="EXP">🧭 Explorar</button>
   <button data-t="TSN">🔄 Trocas <span id="tsc"></span></button>
@@ -300,7 +299,7 @@
 <footer class="disc">
   <p><b>Aviso:</b> Pokémon Explorers <b>não é um jogo oficial</b> e não possui qualquer associação, afiliação ou endosso da Nintendo, da Game Freak ou da Creatures Inc. É um projeto criado e mantido por fãs.</p>
   <p>Pokémon e os nomes dos personagens são marcas registradas de seus respectivos proprietários.</p>
-  <p>Versão 1.07</p>
+  <p>Versão 1.08</p>
 </footer>
 <div id="SAVE_INFO" style="text-align:center;font-size:11px;color:var(--mut);padding:2px 12px 18px"></div>
 
@@ -350,8 +349,8 @@
 <script type="application/x-beta-module" data-beta-src="js/modules/breeding.js?v=beta-game-balance-v1.05"></script>
 <script type="application/x-beta-module" data-beta-src="js/modules/garden.js?v=beta-game-balance-v1.05"></script>
 <script type="application/x-beta-module" data-beta-src="js/modules/dungeons.js?v=beta-game-balance-v1.05"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/trainer-actions.js?v=beta-party-energy-click-v1.06"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/cauldron.js?v=beta-game-balance-v1.05"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/trainer-actions.js?v=beta-tall-grass-reward-sprite-v1.08"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/cauldron.js?v=beta-cauldron-rush-reward-v1.08"></script>
 <script type="application/x-beta-module" data-beta-src="js/modules/starter-picker.js?v=beta-global-admin-20261208a"></script>
 <script type="application/x-beta-module" data-beta-src="js/modules/game-loop.js?v=beta-trainer-equip-20261205b"></script>
 <script type="application/x-beta-module" data-beta-src="js/modules/transfer-center.js?v=beta-trainer-equip-20261205b"></script>
@@ -359,7 +358,7 @@
 <script type="application/x-beta-module" data-beta-src="js/modules/casino.js?v=beta-game-balance-v1.05"></script>
 <script type="application/x-beta-module" data-beta-src="js/modules/premium-pix.js?v=beta-lum-packs-20261213b"></script>
 <script type="application/x-beta-module" data-beta-src="js/modules/option-picker.js?v=beta-trainer-equip-20261205b"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/exploration.js?v=beta-explore-double-20261213g"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/exploration.js?v=beta-explore-difficulty-copy-v1.08"></script>
 <script>
 (async()=>{
   try{

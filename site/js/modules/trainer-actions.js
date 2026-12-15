@@ -188,7 +188,7 @@ function renderTallGrass(){
       </div>
       ${selected===null?`<div class="tg-mower-action"><button class="b sec-b" id="TG_MOWER" onclick="useTallGrassMower()"${mowerUses>=mowerMax||Number(S.co||0)<mowerCost?" disabled":""}>✂️ Cortador de Grama · ${mowerUses}/${mowerMax} usos · ${mowerCost.toLocaleString("pt-BR")} moedas</button></div>`:""}
       <div class="tg-grid" style="--tg-cols:${run.cols}">${run.prizes.map((pr,i)=>{const mowed=mowedSet.has(i);let icon="",cls=mowed?"tg-mowed":"",disabled=selected!==null||mowed;
-        if(selected===i){cls="tg-picked";icon=pr==="pokemon"?'<img class="tg-reveal-sprite" src="assets/mystery-egg.png" alt="Ovo misterioso encontrado">':pr==="coin"?"🪙":pr==="berry"?"🍓":""}
+        if(selected===i){cls="tg-picked";icon=pr==="pokemon"?'<img class="tg-reveal-sprite" src="assets/mystery-egg.png" alt="Ovo misterioso encontrado">':pr==="coin"?"🪙":pr==="berry"?berrySpriteHtml(run.rewardItem||"ba1","tg-reveal-sprite"):""}
         const adminPreview=adm()&&selected===null&&!mowed,previewIcon=pr==="pokemon"?"🐾":pr==="coin"?"🪙":pr==="berry"?"🍓":"·";
         if(adminPreview){cls+=" tg-admin-preview";icon=previewIcon}
         return `<button class="tg-tile ${cls}" aria-label="${mowed?"Grama cortada, sem prêmio":adminPreview?`Admin: ${pr==="pokemon"?"Pokémon":pr==="coin"?"moedas":pr==="berry"?"berries":"vazia"}`:`Grama ${i+1}`}" title="${mowed?"Grama vazia removida pelo Cortador":selected===i?esc(run.message||"Resultado"):adminPreview?`Admin: conteúdo oculto = ${pr==="pokemon"?"Pokémon":pr==="coin"?"moedas":pr==="berry"?"berries":"nada"}`:"Grama alta"}" onclick="pickTallGrass(${i})"${disabled?" disabled":""}>${icon}</button>`
@@ -225,7 +225,7 @@ function pickTallGrass(i){
   }else if(result==="coin"){
     const coinRange=[[10,40],[30,80],[60,140],[120,240],[250,500]][Math.max(0,Math.min(4,run.r))],amount=coinRange[0]+Math.floor(Math.random()*(coinRange[1]-coinRange[0]+1));S.co+=amount;run.message=`Você encontrou 🪙 ${amount} moedas entre as folhas!`;
   }else if(result==="berry"){
-    const berryRange=[[5,7],[7,9],[9,12],[12,16],[16,20]][Math.max(0,Math.min(4,run.r))],qty=3*(berryRange[0]+Math.floor(Math.random()*(berryRange[1]-berryRange[0]+1))),item=Math.random()<.7?"ba1":"ba2";S.inv[item]=(S.inv[item]||0)+qty;run.message=`Você encontrou ${qty}× ${IT[item][0]}!`;
+    const berryRange=[[5,7],[7,9],[9,12],[12,16],[16,20]][Math.max(0,Math.min(4,run.r))],qty=3*(berryRange[0]+Math.floor(Math.random()*(berryRange[1]-berryRange[0]+1))),item=Math.random()<.7?"ba1":"ba2";S.inv[item]=(S.inv[item]||0)+qty;run.rewardItem=item;run.message=`Você encontrou 🍓 ${qty}× ${IT[item][0]}!`;
   }else run.message="Não havia nada nesta grama. O Pokémon-alvo permaneceu escondido.";
   renderTallGrass();renderHeader();saveNow();if(run.message)toast(run.message);
 }
