@@ -84,8 +84,9 @@ function cauldronAward(){
   if(type===0){const n=200+Math.floor(Math.random()*801);S.co=(S.co||0)+n;return`🪙 ${n.toLocaleString("pt-BR")} moedas`}
   if(type===1){const n=50+Math.floor(Math.random()*71);S.cc=(S.cc||0)+n;return`🎟️ ${n} Cassino Coins`}
   if(type===2){const n=50+Math.floor(Math.random()*71);S.triadCoins=(S.triadCoins||0)+n;return`🪙 ${n} Triad Coins`}
-  const berries=["ba1","ba2","ba3","ba4","ba5","ba6","bd1","bd2","bd3","bd4","bd5","bd6"];
-  const id=berries[Math.floor(Math.random()*berries.length)],n=50+Math.floor(Math.random()*71);
+  const latestBerries=["bd4","bd5","bd6"],rareBerry=Math.random()<.01;
+  const berries=rareBerry?latestBerries:["ba1","ba2","ba3","ba4","ba5","ba6","bd1","bd2","bd3"];
+  const id=berries[Math.floor(Math.random()*berries.length)],n=rareBerry?1+Math.floor(Math.random()*3):50+Math.floor(Math.random()*71);
   S.inv[id]=(S.inv[id]||0)+n;return`🍓 ${n} ${IT[id][0]}`
 }
 function cauldronTryGem(id){

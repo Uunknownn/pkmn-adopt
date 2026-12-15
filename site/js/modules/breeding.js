@@ -215,7 +215,7 @@ function donateBreedingEggAt(i){
   // Seeds ordenadas da pior para a melhor Berry; melhores seeds são raras e ovos mais raros puxam a chance para cima.
   const seedIds=["bs1","bs2","bs3","bs4","bs5","bs6","bs7","bs8","bs9","bs10","bs11","bs12"].filter(id=>IT[id]?.[2]==="seed");
   if(!seedIds.length)return;
-  const eggRarity=Math.max(0,Math.min(5,Math.floor(Number(egg.r)||0))),decay=[.55,.62,.70,.80,.90,.95][eggRarity];
+  const eggRarity=Math.max(0,Math.min(5,Math.floor(Number(egg.r)||0))),decay=[.35,.36,.37,.38,.39,.40][eggRarity];
   const weights=seedIds.map((_,k)=>Math.pow(decay,k)),totalWeight=weights.reduce((a,b)=>a+b,0);
   const amount=1;
   const received=[];

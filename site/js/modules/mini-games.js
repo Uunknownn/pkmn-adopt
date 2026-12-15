@@ -121,10 +121,12 @@ function sequencerTap(index){
   if(SEQ_INPUT.length===SEQ_PATTERN.length){
     SEQ_COMPLETED++;
     SEQ_PRIZE*=2;
+    const milestoneBonus=SEQ_COMPLETED%5===0?10*SEQ_COMPLETED:0;
+    if(milestoneBonus)S.cc=(S.cc||0)+milestoneBonus;
     SEQ_LEVEL++;
     SEQ_PATTERN.push(Math.floor(Math.random()*9));
     SEQ_PHASE="transition";
-    toast(`✓ Nível ${SEQ_COMPLETED} concluído! Prêmio acumulado: 🪙 ${SEQ_PRIZE}.`);
+    toast(`✓ Nível ${SEQ_COMPLETED} concluído! Prêmio acumulado: 🪙 ${SEQ_PRIZE}.${milestoneBonus?` Bônus: +${milestoneBonus} Cassino Coins.`:""}`);
     apostarUi();
     const runId=SEQ_RUN_ID;
     SEQ_TAP_TIMER=setTimeout(()=>{SEQ_LIT=-1;apostarUi()},220);

@@ -1,6 +1,6 @@
 // @part Estado global S, migração do save, XP do treinador, save(), tema
 
-const RN=["Comum","Incomum","Raro","Épico","Lendário","Mega"],RC=["var(--r0)","var(--r1)","var(--r2)","var(--r3)","var(--r4)","var(--r5)"],NEED=[8,12,16,32,64,64];
+const RN=["Comum","Incomum","Raro","Épico","Lendário","Mega"],RC=["var(--r0)","var(--r1)","var(--r2)","var(--r3)","var(--r4)","var(--r5)"],NEED=[12,32,48,64,128,128];
 let S;try{S=JSON.parse(localStorage.getItem("pkchoc-beta"))}catch(e){}
 const IS_NEW_SAVE=(!S||!Array.isArray(S.party));
 if(IS_NEW_SAVE)S={party:[],box:[],lab:[],lt:0,co:500,starterPending:1,

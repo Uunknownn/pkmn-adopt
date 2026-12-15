@@ -1,6 +1,6 @@
 // @part Cassino (slot machine com Cassino Coins)
 const CS_SYMS=[["🍒",28],["🍋",24],["🔔",18],["⭐",14],["💎",10],["7️⃣",6]];
-const CS_TRIPLE={"7️⃣":300,"💎":50,"⭐":25,"🔔":12,"🍋":6,"🍒":4};
+const CS_TRIPLE={"7️⃣":600,"💎":100,"⭐":50,"🔔":24,"🍋":12,"🍒":8};
 const CS_PACKS=[100,500,1000,5000],CS_RATE=5;
 const CS_SHOP=[
   {id:"hc30",name:"Incenso de Aquecimento",icon:"🔥",cost:1500,desc:"+1 clique ao aquecer ovos enquanto estiver equipado."},
@@ -74,7 +74,7 @@ function csRoll(){let r=Math.random()*100,a=0;for(const[sy,w]of CS_SYMS){a+=w;if
 function csMult(r){
   if(r[0]===r[1]&&r[1]===r[2])return CS_TRIPLE[r[0]];
   const ch=r.filter(x=>x==="🍒").length;
-  return ch===2?2:(ch===1?0.4:0);
+  return ch===2?4:(ch===1?0.8:0);
 }
 function csBuy(n){
   if(CS_BUSY)return;
@@ -137,7 +137,7 @@ function cassinoHtml(){
     result=`<div style="padding:8px 12px;border-radius:10px;border:2px solid ${col};background:${L.jack?"rgba(245,158,11,.2)":"var(--bg)"};font-weight:800;font-size:${L.jack?16:13}px;color:${col}">${L.jack?"🎰 JACKPOT 777! ":""}${net>0?`🎉 Ganhou +${net} CC (prêmio ${L.win} CC · ×${L.mult})`:L.win>0?`Retorno parcial: ${L.win} CC (×${L.mult})`:`Sem prêmio. −${L.bet} CC`}</div>`;
   }
   const canSpin=!CS_BUSY&&(S.cc||0)>=CS_BET;
-  const payRows=[["7️⃣7️⃣7️⃣","×300 (JACKPOT)"],["💎💎💎","×50"],["⭐⭐⭐","×25"],["🔔🔔🔔","×12"],["🍋🍋🍋","×6"],["🍒🍒🍒","×4"],["🍒🍒 (2 cerejas)","×2"],["🍒 (1 cereja)","×0,4"]];
+  const payRows=[["7️⃣7️⃣7️⃣","×600 (JACKPOT)"],["💎💎💎","×100"],["⭐⭐⭐","×50"],["🔔🔔🔔","×24"],["🍋🍋🍋","×12"],["🍒🍒🍒","×8"],["🍒🍒 (2 cerejas)","×4"],["🍒 (1 cereja)","×0,8"]];
   return`
     <div class="card" style="cursor:default;max-width:440px;align-items:stretch;text-align:center;gap:10px">
       <b>🎰 Cassino</b>
@@ -235,7 +235,7 @@ function apostarUi(){
     bodyHtml=`
       <div class="card" style="cursor:default;max-width:420px;align-items:stretch;text-align:center;gap:10px">
         <b>🔢 Sequencer</b>
-        <small>Pague 🪙 100 para jogar. O prêmio começa em 🪙 3 e dobra a cada acerto (3, 6, 12, 24...). Repita a sequência: 1 luz, depois 2, 3 e assim por diante. Se errar, perde tudo.</small>
+        <small>Pague 🪙 100 para jogar. O prêmio começa em 🪙 3 e dobra a cada acerto (3, 6, 12, 24...). A cada nível múltiplo de 5 vencido, receba diretamente 10 × nível em Cassino Coins. Repita a sequência: 1 luz, depois 2, 3 e assim por diante. Se errar, perde o prêmio acumulado.</small>
         <div style="display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px">
           <span><small>Nível</small><br><b>${SEQ_ACTIVE?SEQ_LEVEL:SEQ_COMPLETED+1}</b></span>
           <span><small>Prêmio</small><br><b style="color:#eab308">🪙 ${SEQ_PRIZE}</b></span>

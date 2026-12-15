@@ -7,7 +7,7 @@ function egg(){
 function newLab(){const cap=Math.min(6,Math.max(3,S.labCap||3));S.lab=Array.from({length:cap},()=>egg());S.lt=Date.now()+30000;render()}
 const xn=lv=>{
   const current=Math.max(1,Math.floor(+lv||1)),steps=current-1,base=Math.max(1,Math.floor((5+1.2+1/20)/2));
-  return base+Math.floor(steps*steps/4)+steps;
+  return Math.ceil((base+Math.floor(steps*steps/4)+steps)*1.3);
 };
 
 function mon(c,i,w){
