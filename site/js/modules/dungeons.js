@@ -106,7 +106,9 @@ function dungeonRollItemEvent(e,index,cfg){
   const {df,m,quantityMultiplier,totalDrops,extraBerryRolls,teamFactor,scarcity}=cfg;
   if(index<totalDrops){
     const durFactor=m>=10?1.35:m>=2?1.15:1;
-    if(Math.random()<Math.min(.10,.015*durFactor*(1+scarcity*.3))){const maxRecipeTier=Math.max(1,Math.min(5,Math.ceil(df/2))),recipeTier=1+Math.floor(Math.random()*maxRecipeTier),recipeGroup=Math.random()<.5?"crare":"csup";return dungeonAddItem(e,recipeGroup+recipeTier,1)}
+    const maxRecipeTier=Math.max(1,Math.min(5,Math.ceil(df/2)));
+    if(maxRecipeTier>=2&&Math.random()<.0005*durFactor*(1+scarcity*.3)){const tiers=[];for(let t=2;t<=maxRecipeTier;t++)tiers.push([t,1/Math.pow(3,t-2)]);let rr=Math.random()*tiers.reduce((a,x)=>a+x[1],0),recipeTier=tiers[0][0];for(const[t,w]of tiers){rr-=w;if(rr<=0){recipeTier=t;break}}return dungeonAddItem(e,(Math.random()<.5?"crare":"csup")+recipeTier,1)}
+    if(Math.random()<Math.min(.10,.015*durFactor*(1+scarcity*.3))){return dungeonAddItem(e,(Math.random()<.5?"crare":"csup")+"1",1)}
     let id="l"+(1+Math.min(4,Math.floor(Math.pow(Math.random(),2)*(df+1))));
     const rareChance=Math.min(.95,(.24+df*.075)*durFactor*(1+scarcity*.5));
     if(Math.random()<rareChance){

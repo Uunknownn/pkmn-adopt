@@ -68,15 +68,7 @@ const CS_SHOP=[
   {id:"dg_d2",name:"Mapa do Tesouro IV",icon:"🧭",cost:2300,desc:"Equipe para conseguir 75% mais itens nas dungeons."},
   {id:"dg_s1",name:"Brilho Estelar IV",icon:"🌟",cost:2600,desc:"+4% de chance de Pokémon Shiny enquanto equipado."},
   {id:"crare1",name:"Receita Rara I",icon:"📜",cost:250,desc:"Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em 50%."},
-  {id:"crare2",name:"Receita Rara II",icon:"📜",cost:500,desc:"Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em 75%."},
-  {id:"crare3",name:"Receita Rara III",icon:"📜",cost:1000,desc:"Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em 100%."},
-  {id:"crare4",name:"Receita Rara IV",icon:"📜",cost:2000,desc:"Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em 150%."},
-  {id:"crare5",name:"Receita Rara V",icon:"📜",cost:4000,desc:"Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em 200%."},
   {id:"csup1",name:"Receita Suprema I",icon:"📜",cost:500,desc:"Aumenta a chance de obter uma Mega Stone em 5%."},
-  {id:"csup2",name:"Receita Suprema II",icon:"📜",cost:1000,desc:"Aumenta a chance de obter uma Mega Stone em 10%."},
-  {id:"csup3",name:"Receita Suprema III",icon:"📜",cost:2000,desc:"Aumenta a chance de obter uma Mega Stone em 15%."},
-  {id:"csup4",name:"Receita Suprema IV",icon:"📜",cost:4000,desc:"Aumenta a chance de obter uma Mega Stone em 20%."},
-  {id:"csup5",name:"Receita Suprema V",icon:"📜",cost:8000,desc:"Aumenta a chance de obter uma Mega Stone em 25%."}
 ];
 const CS_BETS=[10,25,50,100];
 let CS_BET=10,CS_BUSY=false,CS_REELS=["7️⃣","7️⃣","7️⃣"],CS_LAST=null,CS_PRE=0;

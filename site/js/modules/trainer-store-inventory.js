@@ -150,7 +150,7 @@ function shop(){
     ["y","Berries (Oferta)",["y"]]
   ];
   $("SH").innerHTML=`<p class="hint">Toque em uma categoria abaixo para expandir e visualizar os itens disponíveis.</p>`+cats.map(([cid,title,types])=>{
-    const itemsHtml=itemTypeTierSort(Object.keys(IT).filter(k=>!seen.has(k)&&types.includes(IT[k][2])&&!IT[k][4]&&IT[k][1]>0)).map(row).join("");
+    const itemsHtml=itemTypeTierSort(Object.keys(IT).filter(k=>!seen.has(k)&&types.includes(IT[k][2])&&!IT[k][4]&&IT[k][1]>0&&!(["caur","caus"].includes(IT[k][2])&&!/1$/.test(k)))).map(row).join("");
     if(!itemsHtml)return"";
     const open=!!SH_OPEN[cid];
     return`<h3 onclick="toggleShopCat('${cid}')" style="cursor:pointer;user-select:none">${open?"▼":"▶"} ${title}</h3><div class="trainer-shop-list" style="display:${open?"grid":"none"}">${itemsHtml}</div>`;
