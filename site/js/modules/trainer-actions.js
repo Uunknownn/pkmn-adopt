@@ -30,7 +30,7 @@ function upd(){
   const e=c.t=="egg",mxEn=maxEnergy();
   if($("MS"))$("MS").hidden=e;
   $("T1").innerHTML=e?"Aquecendo Ovo…":`${monNameHtml(c)}${c.nh?ownDot(c.had):""} · Nv ${c.lv}`;
-  if($("TXP"))$("TXP").textContent=e?`(${c.p||0}/${c.need||NEED[c.r]||4})`:`(${c.xp||0}/${xn(c.lv)} XP)`;
+  if($("TXP"))$("TXP").textContent=e?"":`(${c.xp||0}/${xn(c.lv)} XP)`;
   const spEl=$("MSPR"),spWrap=$("MSPR_WRAP");
   const eggSprite=$("MEGG");if(eggSprite){eggSprite.hidden=!e;eggSprite.innerHTML=e?eg(c):""}
   if(spWrap){spWrap.hidden=false;spWrap.classList.toggle("fey-sprite-wrap",!e&&!!c.fey);}
@@ -59,7 +59,7 @@ function upd(){
     if(e){
       const urgent=left<=1;
       mxa.className="m-alert egg"+(urgent?" urgent":"");
-      mxa.innerHTML=urgent?`🥚 <b>Último clique</b> para eclodir!`:`🥚 Faltam <b>${left} cliques</b> para eclodir!<small>${c.p||0}/${need} · cada 🔥 Aquecer conta 1 clique</small>`;
+      mxa.innerHTML=urgent?`🥚 <b>Último clique</b> para eclodir!`:`🥚 Faltam <b>${left} cliques</b> para eclodir!`;
     }else{
       const per=Math.max(1,trainerLevelBonus()+tb("tx")+xb(c)),trn=Math.ceil(left/per),urgent=trn<=1;
       mxa.className="m-alert"+(urgent?" urgent":"");
@@ -68,13 +68,18 @@ function upd(){
   }
   const enQuick=Object.keys(IT).filter(k=>IT[k][2]==="en"&&S.inv[k]>0).map(k=>`<button class="b ok-b" style="font-size:11.5px;padding:5px 8px" onclick="useEnergyItem('${k}')">⚡ ${IT[k][0]} (+${IT[k][3]}) ×${S.inv[k]}</button>`).join("");
   const shzQuick=(!e&&c.t==="mon"&&!c.s)?Object.keys(IT).filter(k=>IT[k][2]==="shz"&&S.inv[k]>0).map(k=>`<button class="b ok-b" style="font-size:11.5px;padding:5px 8px" onclick="useShinizerOnCurrent('${k}')">✨ ${IT[k][0]} ×${S.inv[k]}</button>`).join(""):"";
-  $("MI").innerHTML=(enQuick?`<div class="ap" style="justify-content:center;width:100%">${enQuick}</div>`:"")+(shzQuick?`<div class="ap" style="justify-content:center;width:100%">${shzQuick}</div>`:"")+(e?"":`<select onchange="eqP('party',cur,this.value)">${opts(["x","xm","w","dx","bx","gift","br","ev"],c.it)}</select><div class="berry-tools">${(()=>{const bKeys=Object.keys(IT).filter(k=>IT[k][2]=="y"&&S.inv[k]>0);return`${BERRY_SEL&&IT[BERRY_SEL]?berrySpriteHtml(BERRY_SEL):""}<select aria-label="Berry para o próximo treino" onchange="setBerrySelection(this.value)"><option value="" ${!BERRY_SEL?"selected":""}>— Sem berries —</option>`+bKeys.map(k=>`<option value="${k}" ${BERRY_SEL===k?"selected":""}>${IT[k][0]} ×${S.inv[k]} (+${IT[k][3]} XP)</option>`).join("")+`</select>`})()}</div><button class="b dn-b" onclick="rel()">Soltar</button>`);
+  $("MI").innerHTML=(enQuick?`<div class="ap" style="justify-content:center;width:100%">${enQuick}</div>`:"")+(shzQuick?`<div class="ap" style="justify-content:center;width:100%">${shzQuick}</div>`:"")+(e?"":`<select onchange="eqP('party',cur,this.value)">${opts(["x","xm","w","dx","bx","gift","br","ev"],c.it)}</select><div class="berry-tools">${(()=>{const bKeys=Object.keys(IT).filter(k=>IT[k][2]=="y"&&S.inv[k]>0);return`<select aria-label="Berry para o próximo treino" onchange="setBerrySelection(this.value)"><option value="" ${!BERRY_SEL?"selected":""}>— Sem berries —</option>`+bKeys.map(k=>`<option value="${k}" ${BERRY_SEL===k?"selected":""}>${IT[k][0]} ×${S.inv[k]} (+${IT[k][3]} XP)</option>`).join("")+`</select>`})()}</div><button class="b dn-b" onclick="rel()">Soltar</button>`);
 }
 
 function setBerrySelection(id){BERRY_SEL=id||"";if(cur>=0&&S.party[cur])upd()}
 
 function born(c){const sp=c.d||1,ra=c.r??0,hadBefore=ownedSpecies(c).has(sp),sh=c.s===1?1:(c.s===0?0:(Math.random()*100<1+tb("s")?1:0)),fey=sh?0:(c.fey===1?1:c.fey===0?0:rollFey(false));const mon=Object.assign({t:"mon",d:sp,r:ra,lv:1,xp:0,it:0,s:sh,fey,g:rollGender(sp),nh:1,had:hadBefore},c.mn?{mn:1}:{});grantDuelCard(mon);return mon}
 
+function useWeakestEnergyItem(){
+  const candidates=Object.keys(IT).filter(k=>IT[k][2]==="en"&&Number(S.inv[k])>0).sort((a,b)=>(Number(IT[a][3])||0)-(Number(IT[b][3])||0));
+  if(!candidates.length)return toast("Você não possui itens de recuperação de energia.");
+  useEnergyItem(candidates[0]);
+}
 function hit(){
   const c=S.party[cur];if(!c)return;
   if(S.en<=0){
