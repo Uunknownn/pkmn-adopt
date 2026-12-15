@@ -32,6 +32,14 @@
 /* Texto branco nos botões de ação do topo, sem alterar os demais pills. */
 .hud-stats > button[data-t="MO"],.hud-stats > button[data-t="TR"]{color:#fff!important}
 
+/* HUD em três linhas: treinador/nível, energia/Treinador, moedas/Bag. */
+.hud-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;width:100%}
+.hud-stats>*{min-width:0;width:100%;box-sizing:border-box;justify-content:center;text-align:center}
+.trainer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Caldeirão: ação principal ocupa toda a largura disponível. */
+.cauldron-start{display:block;width:100%;box-sizing:border-box}
+
 /* Modal de interação: área do sprite ampliada em 20% (134 px → 160,8 px). */
 #MSPR_WRAP{width:160.8px!important;height:160.8px!important}
 #MSPR{object-fit:contain}
