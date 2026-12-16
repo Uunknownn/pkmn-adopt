@@ -1,5 +1,5 @@
 // @part Mixer (v1.19): combine até 3 berries diferentes (+ até 5 Cubos de Açúcar) para criar Suco de Frutas
-const MIXER_SLOTS=3,MIXER_MIN_BERRIES=2,MIXER_MAX_SUGAR=5,MIXER_SUGAR_BONUS=.10;
+const MIXER_SLOTS=3,MIXER_MIN_BERRIES=2,MIXER_MAX_SUGAR=5,MIXER_SUGAR_BONUS=.20;
 function mixerState(){
   if(!S.mixer||typeof S.mixer!=="object")S.mixer={};
   const m=S.mixer;
