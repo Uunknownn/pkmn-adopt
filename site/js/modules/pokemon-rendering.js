@@ -30,7 +30,7 @@ function mon(c,i,w){
     ${adm()?`<div class="adm"><button class="b" title="Diminuir 10 níveis" onclick="event.stopPropagation();lvl('${w}',${i},-10)">−10</button><button class="b" title="Diminuir 1 nível" onclick="event.stopPropagation();lvl('${w}',${i},-1)">−</button><button class="b" title="Aumentar 1 nível" onclick="event.stopPropagation();lvl('${w}',${i},1)">+</button><button class="b" title="Aumentar 10 níveis" onclick="event.stopPropagation();lvl('${w}',${i},10)">+10</button></div>`:""}
     ${evb(c,w,i)}
     ${w=="box"?`<select onclick="event.stopPropagation()" onchange="eqP('box',${i},this.value)" style="width:100%;font-size:11px;padding:4px">${opts(["x","xm","w","dx","bx","gift","br","ev"],c.it)}</select>`:""}
-    ${w=="party"?`<div class="btn-row">${mainBtn(c,"party",i,"sec-b")}<button class="b sec-b" onclick="event.stopPropagation();store(${i})">Guardar</button></div>`:`<div class="btn-row">${mainBtn(c,"box",i,"")}<button class="b" onclick="event.stopPropagation();take(${i})"${S.party.length>=6?" disabled":""}>Transferir</button></div>`}
+    ${w=="party"?`<div class="btn-row">${mainBtn(c,"party",i,"sec-b")}${c.mn?"":`<button class="b sec-b" onclick="event.stopPropagation();store(${i})">Guardar</button>`}</div>`:`<div class="btn-row"><button class="b" onclick="event.stopPropagation();take(${i})"${S.party.length>=6?" disabled":""}>Transferir</button></div>`}
   </div>`
 }
 

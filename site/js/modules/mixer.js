@@ -1,7 +1,8 @@
 // @part Mixer (v1.19): combine até 3 berries diferentes (+ até 5 Cubos de Açúcar) para criar Suco de Frutas
 const MIXER_SLOTS=3,MIXER_MIN_BERRIES=2,MIXER_MAX_SUGAR=5;
-// v1.24: bônus progressivo por quantidade de Cubos de Açúcar (0 a 5)
-const MIXER_SUGAR_BONUSES=[0,.20,.40,.80,1.40,2.00];
+// v1.25: bônus progressivo por quantidade de Cubos de Açúcar (0 a 5)
+const MIXER_SUGAR_BONUSES=[0,.25,.50,1.00,2.00,4.00];
+const mixerSugarMultLabel=n=>(1+mixerSugarBonus(n)).toFixed(2).replace(/\.?0+$/,"");
 function mixerSugarBonus(n){n=Math.max(0,Math.min(MIXER_MAX_SUGAR,Math.floor(Number(n)||0)));return MIXER_SUGAR_BONUSES[n]||0}
 function mixerState(){
   if(!S.mixer||typeof S.mixer!=="object")S.mixer={};
@@ -66,7 +67,7 @@ function renderMixer(){
   <div class="mixer-slots">${slots}</div>
   <div class="mixer-row mixer-sugar"><div><b>🧊 Cubos de Açúcar</b><small>Na Bag: ${sugarInv} · obtidos apenas nas Dungeons e no Explorar</small></div>
     <div class="mixer-stepper"><button class="b sec-b" onclick="mixerSetSugar(-1)" ${m.sugar<=0?"disabled":""} aria-label="Remover cubo">−</button><span class="mixer-cubes">${cubes}<b>${m.sugar}/${MIXER_MAX_SUGAR}</b></span><button class="b sec-b" onclick="mixerSetSugar(1)" ${m.sugar>=MIXER_MAX_SUGAR||m.sugar>=sugarInv?"disabled":""} aria-label="Adicionar cubo">＋</button></div></div>
-  <div class="mixer-row mixer-preview"><div><b>Resultado</b><small>${chosen.length?`${sum} XP das berries${m.sugar?` × ${(1+mixerSugarBonus(m.sugar)).toFixed(1)} (açúcar +${Math.round(mixerSugarBonus(m.sugar)*100)}%)`:""}`:"Escolha as berries acima"}</small></div><strong class="mixer-xp">${chosen.length?`🧃 +${xp} XP`:"—"}</strong></div>
+  <div class="mixer-row mixer-preview"><div><b>Resultado</b><small>${chosen.length?`${sum} XP das berries${m.sugar?` × ${mixerSugarMultLabel(m.sugar)} (açúcar +${Math.round(mixerSugarBonus(m.sugar)*100)}%)`:""}`:"Escolha as berries acima"}</small></div><strong class="mixer-xp">${chosen.length?`🧃 +${xp} XP`:"—"}</strong></div>
   <div class="mixer-row"><div><b>Quantidade</b><small>${ready?`Máximo com seus ingredientes: ${max}`:chosen.length<MIXER_MIN_BERRIES?`Escolha pelo menos ${MIXER_MIN_BERRIES} berries diferentes`:"Ingredientes insuficientes"}</small></div>
     <div class="mixer-stepper"><button class="b sec-b" onclick="mixerSetQty(-1)" ${!ready||m.qty<=1?"disabled":""} aria-label="Diminuir quantidade">−</button><b class="mixer-qty">${ready?m.qty:0}</b><button class="b sec-b" onclick="mixerSetQty(1)" ${!ready||m.qty>=max?"disabled":""} aria-label="Aumentar quantidade">＋</button><button class="b sec-b" onclick="mixerSetQty('max')" ${!ready?"disabled":""}>Máx.</button></div></div>
   <button class="b ok-b mixer-go" onclick="mixerCraft()" ${ready?"":"disabled"}>🧃 Misturar${ready?` ${m.qty}× (+${xp} XP)`:""}</button>

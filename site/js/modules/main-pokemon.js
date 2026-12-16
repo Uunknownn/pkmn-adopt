@@ -4,12 +4,14 @@ function allMonObjs(){return[...S.party,...(S.box||[]),...(S.ex||[]).flatMap(e=>
 function pinMain(){
   let f=0;
   S.party.forEach(c=>{if(c&&c.mn){if(f)delete c.mn;else f=1}});
-  (S.box||[]).forEach(c=>{if(c&&c.mn){if(f)delete c.mn;else f=1}});
+  // v1.25: Pokémon na Box não podem ser Main; volta para a Party se houver espaço, senão perde a marcação
+  (S.box||[]).filter(c=>c&&c.mn).forEach(c=>{if(f||c.t!=="mon"||(S.party||[]).length>=6)delete c.mn;else{f=1;S.box.splice(S.box.indexOf(c),1);S.party.push(c)}});
   const i=S.party.findIndex(c=>c&&c.mn);
   if(i>0){const m=S.party.splice(i,1)[0];S.party.unshift(m)}
 }
 function toggleMain(w,i){
-  const arr=w=="party"?S.party:S.box,c=arr[i];if(!c||c.t!=="mon")return;
+  if(w!=="party")return toast("⭐ Apenas Pokémon da Party podem ser Main.");
+  const arr=S.party,c=arr[i];if(!c||c.t!=="mon")return;
   const on=!c.mn;
   allMonObjs().forEach(x=>{if(x.mn)delete x.mn});
   if(on){c.mn=1;toast(`⭐ ${N[c.d-1]} agora é o seu Main!${w=="party"?" (+5 XP/min)":""}`)}
@@ -97,6 +99,7 @@ function upgradeBoxCapacity(){const i=BOX_CAP_TIERS.findIndex((x,n)=>n>0&&x>(S.b
 function adopt(i){cleanParty();if(S.party.length>=6||!S.lab[i]||S.lab[i].a)return;S.party.push(S.lab[i]);S.st.egAdopted=(S.st.egAdopted||0)+1;S.lab[i]={a:1};toast("🥚 Ovo enviado para a Party!");render();saveNow()}
 function store(i,choice){
   cleanParty();const c=S.party[i];if(!c||c.t==="egg")return;
+  if(c.mn)return toast("⭐ O Pokémon Main não pode ser guardado na Box.");
   if(c.it&&!choice){
     if(document.getElementById("STORE_EQUIP_CONFIRM"))return;
     const itemName=IT[c.it]?IT[c.it][0]:c.it,pokemonName=(c.fey?"Fey ":"")+(c.s?"Shiny ":"")+(N[c.d-1]||"Pokémon"),ov=document.createElement("div");

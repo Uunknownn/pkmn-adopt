@@ -4,8 +4,9 @@ function mopts(sel,noLeg=false,onlyDup=false,sortDungeon=false,minLv=1){
   const counts={};
   if(onlyDup)[...S.party,...S.box].forEach(c=>{if(c&&c.t=="mon")counts[c.d]=(counts[c.d]||0)+1});
   const a=[];
-  S.party.forEach((c,i)=>c.t=="mon"&&(c.lv||1)>=minLv&&(!noLeg||c.r<4)&&(!onlyDup||counts[c.d]>1)&&a.push(["p:"+i,c]));
-  S.box.forEach((c,i)=>(c.lv||1)>=minLv&&(!noLeg||c.r<4)&&(!onlyDup||counts[c.d]>1)&&a.push(["b:"+i,c]));
+  // v1.25: o Pokémon Main não pode ser enviado para Dungeons
+  S.party.forEach((c,i)=>c.t=="mon"&&!(sortDungeon&&c.mn)&&(c.lv||1)>=minLv&&(!noLeg||c.r<4)&&(!onlyDup||counts[c.d]>1)&&a.push(["p:"+i,c]));
+  S.box.forEach((c,i)=>!(sortDungeon&&c.mn)&&(c.lv||1)>=minLv&&(!noLeg||c.r<4)&&(!onlyDup||counts[c.d]>1)&&a.push(["b:"+i,c]));
   if(sortDungeon){
     a.sort(([,x],[,y])=>{
       const hx=(x.it&&IT[x.it])?1:0,hy=(y.it&&IT[y.it])?1:0;

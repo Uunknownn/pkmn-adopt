@@ -57,8 +57,8 @@ function suggestTeam(k){
     if(+dk!==k)(SEL[dk]||[]).forEach(v=>{if(v)alreadyPicked.add(v)});
   });
   const candidates=[];
-  S.party.forEach((c,i)=>{if(c&&c.t==="mon"&&(c.lv||1)>=reqLv)candidates.push({v:"p:"+i,c})});
-  S.box.forEach((c,i)=>{if(c&&c.t==="mon"&&(c.lv||1)>=reqLv)candidates.push({v:"b:"+i,c})});
+  S.party.forEach((c,i)=>{if(c&&c.t==="mon"&&!c.mn&&(c.lv||1)>=reqLv)candidates.push({v:"p:"+i,c})});
+  S.box.forEach((c,i)=>{if(c&&c.t==="mon"&&!c.mn&&(c.lv||1)>=reqLv)candidates.push({v:"b:"+i,c})});
   candidates.sort((a,b)=>(b.c.lv||1)-(a.c.lv||1)||(b.c.xp||0)-(a.c.xp||0)||(a.c.d||9999)-(b.c.d||9999));
   let chosen=candidates.filter(x=>!alreadyPicked.has(x.v)).slice(0,6);
   if(chosen.length<6){
@@ -178,7 +178,11 @@ function send(k){
   if(!v.length)return dm("Selecione ao menos 1 Pokémon.");
   if(S.ex.length>=mx())return dm(`Limite de ${mx()} expedições ativas.`);
   const fee=g[3]||0;if(S.co<fee)return dm("Moedas insuficientes.");
-  const rawMons=v.map(x=>(x[0]=="p"?S.party:S.box)[+x.slice(2)]).filter(c=>c&&c.t=="mon");
+  const pickedMons=v.map(x=>(x[0]=="p"?S.party:S.box)[+x.slice(2)]).filter(c=>c&&c.t=="mon");
+  // v1.25: o Pokémon Main não pode ir para Dungeons
+  const rawMons=pickedMons.filter(c=>!c.mn);
+  if(pickedMons.length&&!rawMons.length)return dm("⭐ O Pokémon Main não pode ser enviado para Dungeons.");
+  if(rawMons.length!==pickedMons.length)dm("⭐ O Pokémon Main não pode ir para Dungeons e foi ignorado.");
   const ms=rawMons.filter(c=>(c.lv||1)>=reqLv);
   if(!ms.length)return dm(`Exige Pokémon de Nível ${reqLv}+ para ${g[0]}.`);
   if(ms.length!==rawMons.length)dm(`Alguns Pokémon abaixo do Nv ${reqLv} foram ignorados.`);
@@ -214,7 +218,7 @@ function collectAndSend(i){
   if(S.ex.includes(e))return;
   if(S.ex.length>=mx())return dm(`Coletado! Limite de ${mx()} expedições.`);
   if(S.co<fee)return dm("Coletado! Moedas insuficientes para reenviar.");
-  const activeMons=prevMons.filter(m=>S.party.includes(m)||S.box.includes(m));
+  const activeMons=prevMons.filter(m=>!m.mn&&(S.party.includes(m)||S.box.includes(m)));
   if(!activeMons.length)return;
   S.party=S.party.filter(c=>!activeMons.includes(c));S.box=S.box.filter(c=>!activeMons.includes(c));
   S.co-=fee;S.st.sp+=fee;
