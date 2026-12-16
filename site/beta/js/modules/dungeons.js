@@ -269,7 +269,7 @@ function openDungeonProgress(i){
       <div class="dg-progress-stats"><div><small>Tempo restante</small><b>${left>0?fmt(left):"Pronta para coletar"}</b></div><div><small>Progresso</small><b>${pct}%</b></div><div><small>Moedas acumuladas</small><b>🪙 ${coinsNow.toLocaleString("pt-BR")} / ${coinsTotal.toLocaleString("pt-BR")}</b></div></div>
       <section class="dg-progress-section"><h3>Itens coletados (${Object.values(e.loot||{}).reduce((a,n)=>a+(Number(n)||0),0)+(e.eggLoot||[]).length})</h3><div class="dg-progress-mons">${lootRows||eggRows?lootRows+eggRows:'<p class="mut">Nenhum item encontrado até agora.</p>'}</div>${heldItem&&bonusParts.length?`<p class="dg-equipment-bonus-note">Bônus registrados no início: ${esc(bonusParts.join(" · "))} · ${esc(heldItem)}.</p>`:""}</section>
       <section class="dg-progress-section"><h3>XP estimado por Pokémon</h3><div class="dg-progress-mons">${mons}</div></section>
-      <p class="dg-progress-note">Moedas, itens e ovos ficam acumulados na expedição e só entram nos dados do treinador ao clicar em “Coletar recompensas”. Os bônus do equipamento do treinador são consultados durante toda a geração e o equipamento continua livre para ser trocado.</p>
+      <p class="dg-progress-note">O saque fica na expedição até você coletar. O equipamento do treinador vale durante toda a expedição.</p>
       ${left<=0?`<button class="b ok-b dg-progress-collect" onclick="closeDungeonProgress();collect(${idx})">Coletar recompensas</button>`:""}`;
   };
   update();DG_PROGRESS_TIMER=setInterval(update,1000);

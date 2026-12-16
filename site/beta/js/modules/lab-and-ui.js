@@ -73,5 +73,5 @@ function setTheme(k,v){
   if(k!=="skin"&&k!=="layout"&&k!=="hideToasts"&&k!=="radius")S.thm.skin="custom";
   if(k==="hideToasts"&&v){const box=document.getElementById("PK_TOAST_CONTAINER");if(box)box.replaceChildren()}
   if(k==="skin"&&v==="custom"){S.thm.ac=S.thm.ac||"#e11d48";S.thm.bg=S.thm.bg||"#eef1f6";S.thm.card=S.thm.card||"#ffffff"}
-  applyTheme();save();trainer();
+  applyTheme();save();if($("TR")&&$("TR").classList.contains("on"))trainer();
 }

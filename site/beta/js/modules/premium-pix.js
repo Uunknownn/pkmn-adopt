@@ -489,7 +489,7 @@ function premiumUi(){
 
   $("PR").innerHTML = `
     <h3>Loja Premium · Pix</h3>
-    <p class="hint">Adquira pacotes e itens exclusivos via Pix. Após realizar a transferência e informar o ID da transação (E2E) válido do comprovante, a recompensa é entregue imediatamente.</p>
+    <p class="hint">Pague via Pix e informe o ID E2E do comprovante para receber na hora.</p>
     <div class="grid">${cardsHtml}</div>
     ${modalHtml}
   `;

@@ -61,7 +61,7 @@ function renderMixer(){
   const juices=Object.keys(S.inv).filter(k=>IT[k]&&IT[k][2]==="fj"&&S.inv[k]>0).sort((a,b)=>IT[b][3]-IT[a][3]);
   const last=m.last&&IT[m.last.id]?`<div class="mixer-result" role="status"><strong>🎉 Mistura concluída!</strong><span>${m.last.qty}× ${esc(IT[m.last.id][0])} · ${m.last.berries.map(esc).join(" + ")}${m.last.sugar?` + ${m.last.sugar} 🧊`:""}</span></div>`:"";
   root.innerHTML=`<div class="mixer-panel">
-  <header class="mixer-heading"><h1>🧃 Mixer</h1><p>Combine de ${MIXER_MIN_BERRIES} a ${MIXER_SLOTS} berries diferentes para criar um <b>Suco de Frutas</b>, que funciona como uma berry no treino. Ele concede a soma do XP das berries, com bônus de ${MIXER_SUGAR_BONUSES.slice(1).map(b=>`+${Math.round(b*100)}%`).join(" / ")} para 1 a ${MIXER_MAX_SUGAR} Cubos de Açúcar.</p></header>
+  <header class="mixer-heading"><h1>🧃 Mixer</h1><p>Misture ${MIXER_MIN_BERRIES} a ${MIXER_SLOTS} berries num <b>Suco de Frutas</b> (soma do XP). Cubos: ${MIXER_SUGAR_BONUSES.slice(1).map(b=>`+${Math.round(b*100)}%`).join(" / ")}.</p></header>
   ${last}
   ${berries.length?"":`<p class="mut">Você não tem berries na Bag. Consiga berries no Jardim, nas Dungeons ou no Explorar.</p>`}
   <div class="mixer-slots">${slots}</div>

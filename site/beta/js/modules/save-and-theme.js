@@ -157,23 +157,26 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 window.addEventListener("pagehide",saveNow);
 window.addEventListener("beforeunload",()=>{if(RESETTING)return;if(_saveT){clearTimeout(_saveT);_saveT=0}writeSave()});
 
+// v2 (layout novo): apenas dois temas, Claro e Escuro. Temas antigos são convertidos automaticamente.
+const UI_LIGHT_SKINS=new Set(["light","sunset","sakura","lavender","mint","pokeball","pikachu","bulbasaur","charmander","squirtle"]);
+function uiThemeMode(t){
+  t=t||{};
+  if(t.skin==="light"||t.skin==="dark")return t.skin;
+  if(t.skin==="custom"&&t.bg){const hex=String(t.bg).replace("#","");if(hex.length===6){const lum=(parseInt(hex.slice(0,2),16)*299+parseInt(hex.slice(2,4),16)*587+parseInt(hex.slice(4,6),16)*114)/1000;return lum<128?"dark":"light"}}
+  if(t.skin&&t.skin!=="auto"&&t.skin!=="custom")return UI_LIGHT_SKINS.has(t.skin)?"light":"dark";
+  return window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+}
 function applyTheme(){
-  const r=document.documentElement,t=S.thm||{};
+  const r=document.documentElement;S.thm=S.thm||{};const t=S.thm;
+  const mode=uiThemeMode(t);t.skin=mode;
   r.setAttribute("data-layout",t.layout==="minimal"?"minimal":"default");
   r.setAttribute("data-radius",t.radius==="square"?"square":"rounded");
-  if(t.skin&&t.skin!=="auto"&&t.skin!=="custom"){r.setAttribute("data-skin",t.skin);r.removeAttribute("data-theme")}
-  else{r.removeAttribute("data-skin");if(t.skin==="light"||t.skin==="dark")r.setAttribute("data-theme",t.skin);else r.removeAttribute("data-theme")}
-  ["ac","bg","card"].forEach(k=>{if(t.skin==="custom"&&t[k])r.style.setProperty("--"+k,t[k]);else r.style.removeProperty("--"+k)});
-  if(t.skin==="custom"&&t.bg){
-    const hex=t.bg.replace("#","");
-    if(hex.length===6){
-      const lum=(parseInt(hex.slice(0,2),16)*299+parseInt(hex.slice(2,4),16)*587+parseInt(hex.slice(4,6),16)*114)/1000;
-      r.style.setProperty("--tx",lum<128?"#f1f5f9":"#1e293b");
-      r.style.setProperty("--mut",lum<128?"#94a3b8":"#64748b");
-      r.style.setProperty("--bd",lum<128?"#334155":"#cbd5e1");
-    }
-  }else{r.style.removeProperty("--tx");r.style.removeProperty("--mut");r.style.removeProperty("--bd")}
+  r.removeAttribute("data-skin");r.setAttribute("data-theme",mode);r.style.colorScheme=mode;
+  ["ac","bg","card","tx","mut","bd"].forEach(k=>r.style.removeProperty("--"+k));
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",mode==="dark"?"#15171d":"#f5f2eb");
+  document.querySelectorAll("[data-theme-toggle]").forEach(b=>{b.setAttribute("aria-label",mode==="dark"?"Mudar para o tema claro":"Mudar para o tema escuro");b.setAttribute("aria-pressed",mode==="dark"?"true":"false")});
 }
+function toggleUiTheme(){setTheme("skin",uiThemeMode(S.thm)==="dark"?"light":"dark")}
 applyTheme();
 
 const $=id=>document.getElementById(id);

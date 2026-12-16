@@ -190,7 +190,7 @@ function transferCenterUi(){
   const freeSlots=6-S.party.length;
   $("TC").innerHTML=`
     <h3>Transfer Center</h3>
-    <p class="hint" style="color:#dc2626"><b>⚠️ Aviso importante: gerar um código é uma ação SEM VOLTA!</b> O Pokémon selecionado e seu item equipado serão removidos permanentemente e você não poderá resgatar o próprio código. Cada código só pode ser resgatado uma única vez e exige vaga livre na Party (${S.party.length}/6).</p>
+    <p class="hint" style="color:#dc2626"><b>⚠️ Ação SEM VOLTA!</b> O Pokémon e o item saem do seu save; você não pode resgatar o próprio código. Uso único; requer vaga na Party (${S.party.length}/6).</p>
     <div class="card" style="cursor:default;align-items:stretch;text-align:left;gap:8px;margin-bottom:12px">
       <b>📤 Enviar Pokémon (Ação Sem Volta)</b>
       <div class="ap">

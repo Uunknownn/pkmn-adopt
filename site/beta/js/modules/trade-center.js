@@ -191,7 +191,7 @@ function legTradeUi(){
   const legCount=[...S.party,...S.box].filter(isLegendMon).length;
   $("LGX").innerHTML=`
     <h3>Troca Lendária</h3>
-    <p class="hint">Troque 1 Pokémon Lendário por um ovo Raro ou Épico aleatório (nunca Lendário, com forte preferência por espécies ainda não registradas). Exige espaço livre na Party (${S.party.length}/6). Itens equipados voltam para seu inventário.</p>
+    <p class="hint">1 Lendário vira um ovo Raro ou Épico, de preferência inédito. Requer vaga na Party (${S.party.length}/6); itens voltam à Bag.</p>
     ${partyFull?'<p class="mut" style="color:#ef4444"><b>⚠️ Party cheia (6/6): libere uma vaga na Party para usar a Troca Lendária.</b></p>':""}
     <div class="ap" style="margin-bottom:12px">
       <select onchange="LEG_TRADE_SEL=this.value" style="flex:1;min-width:0"${partyFull?" disabled":""}>${legOpts(LEG_TRADE_SEL,LEG_TRADE_DUP)}</select>

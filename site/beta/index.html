@@ -1,48 +1,67 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pokémon Explorers v123</title>
-  <link rel="icon" href="data:,">  <link rel="stylesheet" crossorigin href="assets/index-e8AQBauu.css?v=beta-v1.26"><link rel="stylesheet" href="assets/pokemon-enhancements.css?v=beta-v1.26">
-<link rel="stylesheet" href="assets/explore-map.css?v=beta-v1.26">
-<link rel="stylesheet" href="assets/pokemon-themed-skins.css?v=beta-v1.26">
-<link rel="stylesheet" href="assets/dark-themes-plus.css?v=beta-v1.26">
-<link rel="stylesheet" href="assets/mixer.css?v=beta-v1.26">
+<title>Pokémon Explorers</title>
+<meta name="theme-color" content="#f5f2eb">
+<link rel="icon" type="image/png" href="assets/ui-icons/poke-ball.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" crossorigin href="assets/index-e8AQBauu.css?v=beta-v1.27"><link rel="stylesheet" href="assets/pokemon-enhancements.css?v=beta-v1.27">
+<link rel="stylesheet" href="assets/explore-map.css?v=beta-v1.27">
+<link rel="stylesheet" href="assets/mixer.css?v=beta-v1.27">
+<link rel="stylesheet" href="assets/ui.css?v=beta-v1.27">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem("pkchoc-beta")||"null"),k=s&&s.thm&&s.thm.skin,L=["light","sunset","sakura","lavender","mint","pokeball","pikachu","bulbasaur","charmander","squirtle"],m=k==="dark"||k==="light"?k:(k&&k!=="auto"&&k!=="custom"?(L.indexOf(k)>=0?"light":"dark"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));document.documentElement.setAttribute("data-theme",m)}catch(e){}})();</script>
 </head>
 <body>
+<div class="app-shell">
+<aside class="app-side" id="APP_SIDE" aria-label="Menu">
+  <div class="app-brand"><img src="assets/ui-icons/poke-ball.png" alt="" width="34" height="34"><div><b>Pokémon Explorers</b><small>Adote · treine · explore</small></div>
+    <button type="button" class="app-icon-btn app-side-close" id="APP_SIDE_CLOSE" aria-label="Fechar menu">✕</button></div>
+<nav id="NAV" aria-label="Seções do jogo">
+  <p class="nav-group">Pokémon</p>
+    <button type="button" data-t="P"><img class="nav-ico" src="assets/ui-icons/poke-ball.png" alt="" width="30" height="30"><span class="nav-lbl">Party</span><span id="pc" class="nav-count"></span></button>
+    <button type="button" data-t="L" class="on"><img class="nav-ico" src="assets/ui-icons/mystery-egg.png" alt="" width="30" height="30"><span class="nav-lbl">Laboratório</span></button>
+    <button type="button" data-t="B"><img class="nav-ico" src="assets/ui-icons/pokemon-box-link.png" alt="" width="30" height="30"><span class="nav-lbl">Box</span></button>
+    <button type="button" data-t="MO" title="Abrir Bag"><img class="nav-ico" src="assets/ui-icons/explorer-kit.png" alt="" width="30" height="30"><span class="nav-lbl">Bag</span></button>
+  <p class="nav-group">Aventura</p>
+    <button type="button" data-t="EXP"><img class="nav-ico" src="assets/ui-icons/town-map.png" alt="" width="30" height="30"><span class="nav-lbl">Explorar</span></button>
+    <button type="button" data-t="DG"><img class="nav-ico" src="assets/ui-icons/escape-rope.png" alt="" width="30" height="30"><span class="nav-lbl">Dungeons</span></button>
+    <button type="button" data-t="TG"><img class="nav-ico" src="assets/ui-icons/miracle-seed.png" alt="" width="30" height="30"><span class="nav-lbl">Tall Grass</span></button>
+    <button type="button" data-t="DU"><img class="nav-ico" src="assets/ui-icons/black-belt.png" alt="" width="30" height="30"><span class="nav-lbl">Duelos</span></button>
+  <p class="nav-group">Criação</p>
+    <button type="button" data-t="BR"><img class="nav-ico" src="assets/ui-icons/oval-charm.png" alt="" width="30" height="30"><span class="nav-lbl">Breeding</span></button>
+    <button type="button" data-t="GARDEN"><img class="nav-ico" src="assets/ui-icons/wailmer-pail.png" alt="" width="30" height="30"><span class="nav-lbl">Jardim</span></button>
+    <button type="button" data-t="CLD"><img class="nav-ico" src="assets/ui-icons/spell-tag.png" alt="" width="30" height="30"><span class="nav-lbl">Caldeirão</span></button>
+    <button type="button" data-t="MIX"><img class="nav-ico" src="assets/ui-icons/berry-juice.png" alt="" width="30" height="30"><span class="nav-lbl">Mixer</span></button>
+    <button type="button" data-t="INN"><img class="nav-ico" src="assets/ui-icons/lemonade.png" alt="" width="30" height="30"><span class="nav-lbl">Pousada</span></button>
+  <p class="nav-group">Trocas</p>
+    <button type="button" data-t="TSN"><img class="nav-ico" src="assets/ui-icons/linking-cord.png" alt="" width="30" height="30"><span class="nav-lbl">Trocas</span><span id="tsc" class="nav-count"></span></button>
+    <button type="button" data-t="LGX"><img class="nav-ico" src="assets/ui-icons/master-ball.png" alt="" width="30" height="30"><span class="nav-lbl">Troca Lendária</span></button>
+    <button type="button" data-t="TC"><img class="nav-ico" src="assets/ui-icons/poke-radar.png" alt="" width="30" height="30"><span class="nav-lbl">Transfer Center</span></button>
+  <p class="nav-group">Loja</p>
+    <button type="button" data-t="SH"><img class="nav-ico" src="assets/ui-icons/amulet-coin.png" alt="" width="30" height="30"><span class="nav-lbl">Loja</span></button>
+    <button type="button" data-t="AP"><img class="nav-ico" src="assets/ui-icons/coin-case.png" alt="" width="30" height="30"><span class="nav-lbl">Games</span></button>
+    <button type="button" data-t="PR"><img class="nav-ico" src="assets/ui-icons/comet-shard.png" alt="" width="30" height="30"><span class="nav-lbl">Premium</span></button>
+    <button type="button" data-t="A" id="AT" hidden><img class="nav-ico" src="assets/ui-icons/secret-key.png" alt="" width="30" height="30"><span class="nav-lbl">Admin</span></button>
+</nav>
+</aside>
+<div class="app-scrim" id="APP_SCRIM" hidden></div>
+<div class="app-main">
+<div class="app-topbar">
+  <button type="button" class="app-icon-btn app-menu-btn" id="APP_MENU_BTN" aria-label="Abrir menu" aria-controls="APP_SIDE" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <div class="app-title" id="APP_TITLE" aria-live="polite"><img src="assets/ui-icons/mystery-egg.png" alt="" width="30" height="30"><h1>Laboratório</h1></div>
+  <button type="button" class="app-icon-btn app-theme-btn" data-theme-toggle onclick="toggleUiTheme()" aria-label="Alternar tema"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6Z" fill="currentColor"/></svg></button>
+</div>
 <header class="hud">
   <div class="hud-stats">
     <button class="pill trainer-name" id="CN" type="button" title="Abrir perfil do treinador"><b id="TN"></b> <span id="AB"></span></button>
-    <button class="pill" data-t="TR" type="button" title="Abrir Treinador">🏅 <b id="TLV">Nv 1</b> <small id="TLX" class="mut" style="font-weight:700"></small></button>
-    <span class="pill energy" role="button" tabindex="0" aria-label="Usar o item mais fraco de recuperação de energia" title="Energia do Treinador — clique para usar o item de recuperação mais fraco" style="cursor:pointer" onclick="useWeakestEnergyItem()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();useWeakestEnergyItem()}">⚡ <b id="EN">100/100</b>  <small id="ENT" class="mut" style="font-weight:700"></small></span>
+    <button class="pill hud-level" data-t="TR" type="button" title="Abrir Treinador"><img src="assets/ui-icons/exp-share.png" alt="" width="24" height="24"> <b id="TLV">Nv 1</b> <small id="TLX" class="mut"></small></button>
+    <span class="pill energy" role="button" tabindex="0" aria-label="Usar o item mais fraco de recuperação de energia" title="Energia — clique para usar o item de recuperação mais fraco" onclick="useWeakestEnergyItem()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();useWeakestEnergyItem()}">⚡ <b id="EN">100/100</b> <small id="ENT" class="mut"></small></span>
     <span class="pill coin">🪙 <b id="CO">0</b></span>
   </div>
   <div id="TEQ_TOP" class="trainer-equipment-top" aria-label="Equipamento do Treinador"></div>
 </header>
-
-<nav>
-  <div class="nav-top">
-  <button data-t="P">🐦‍🔥 Party <span id="pc"></span></button>
-  <button data-t="MO" title="Abrir Bag">🎒 Bag</button>
-  </div>
-  <button data-t="L" class="on">🥚 Laboratório</button>
-  <button data-t="B">📦 Box</button>
-  <button data-t="DG">🗺️ Dungeons</button>
-  <button data-t="EXP">🧭 Explorar</button>
-  <button data-t="TSN">🔄 Trocas <span id="tsc"></span></button>
-  <button data-t="LGX">🌟 Troca Lendária</button>
-  <button data-t="TC">📡 Transfer Center</button>
-  <button data-t="BR">🧬 Breeding</button>
-  <button data-t="GARDEN">🌱 Jardim</button>
-  <button data-t="SH">🏪 Loja</button>
-  <button data-t="AP">🎲 Games</button>
-  <button data-t="DU">⚔️ Duelos</button>
-  <button data-t="PR">💎 Premium</button>
-  <button data-t="INN">🏨 Pousada</button>
-  <button data-t="CLD">🧙 Caldeirão</button>
-  <button data-t="MIX">🧃 Mixer</button>
-  <button data-t="A" id="AT" hidden>🛡️ Admin</button>
-  <button data-t="TG">🌿 Tall Grass</button>
-</nav>
+<main id="APP_CONTENT">
 
 <section id="L" class="sec on">
   <p class="hint">Novos ovos em <b id="TT"></b>. Adote para sua Party antes que troquem.</p>
@@ -57,7 +76,7 @@
   <div id="LB_CHANCES" class="lab-chance-legend" aria-live="polite"></div>
 </section>
 <section id="EXP" class="sec" aria-labelledby="EXP_TITLE">
-  <header class="explore-heading"><h2 id="EXP_TITLE">🧭 Explorar</h2><p>Explore ambientes, encontre berries, moedas e Pokémon selvagens. É necessário ter ao menos um Pokémon na Party.</p></header>
+  <header class="explore-heading"><h2 id="EXP_TITLE">🧭 Explorar</h2><p>Encontre berries, moedas e selvagens. Requer 1 Pokémon na Party.</p></header>
   <div class="explore-grid">
     <article class="explore-card explore-pixelated-card"><img class="explore-pixelated" src="assets/explore/centro-pokemon.png" alt="Interior de um Centro Pokémon" loading="lazy"><div class="explore-alert"><h3>🏥 Centro Pokémon</h3><p>Use o Centro Pokémon para recuperar pokémons feridos e exaustos.</p></div></article>
     <article class="explore-card"><img src="assets/explore/beach.webp" alt="Praia ensolarada em uma região Pokémon" loading="lazy"><div class="explore-alert"><h3>🏖️ Praia</h3><p>Areia dourada, coqueiros e águas tranquilas banhadas pelo sol.</p><div class="ty"><span class="tg" style="background:#2563eb">Água</span><span class="tg" style="background:#949468">Normal</span><span class="tg" style="background:#6366f1">Voador</span></div></div></article>
@@ -78,7 +97,7 @@
 <section id="TG" class="sec"></section>
 
 <section id="P" class="sec">
-  <p class="hint">Toque para aquecer ovos ou treinar Pokémon (gasta 1 ⚡ de energia). A Party também ganha +1 interação automática por minuto.</p>
+  <p class="hint">Toque para treinar ou aquecer (1 ⚡). A Party ganha +1 interação por minuto.</p>
   <div class="ap" style="margin-bottom:12px">
     <button class="b sec-b" id="ORD_BTN" onclick="toggleReorder()">↕️ Reordenar</button>
     <span id="ORD_MSG" class="mut"></span>
@@ -140,13 +159,13 @@
 <section id="A" class="sec">
   <div id="ADM_LOGIN_BOX" class="box" hidden style="max-width:520px;margin:0 auto 14px">
     <b>🔐 Controles administrativos globais</b>
-    <p class="hint">O editor local de JSON abaixo não exige senha. O login é necessário apenas para publicar alterações globais e usar os demais controles administrativos.</p>
+    <p class="hint">O editor local não exige senha. O login libera publicação global e demais controles.</p>
     <div class="ap"><input id="ADM_PASSWORD" type="password" autocomplete="current-password" placeholder="Senha administrativa" style="flex:1;min-width:180px" onkeydown="if(event.key==='Enter')admAdminLogin()"><button class="b" onclick="admAdminLogin()">Entrar</button></div>
     <small id="ADM_LOGIN_STATUS" class="mut" role="status" aria-live="polite"></small>
   </div>
   <details class="card" style="cursor:default;align-items:stretch;text-align:left;margin:10px 0">
     <summary style="cursor:pointer;font-weight:800">🧰 Editor local do JSON de itens</summary>
-    <p class="hint">Use este editor para abrir, alterar e exportar o catálogo completo. Categoria e descrição são compartilhadas por tipo de item: editar uma delas atualiza todos os itens daquele tipo. Envie o arquivo exportado para aplicar as alterações na próxima build Beta.</p>
+    <p class="hint">Abra, edite e exporte o catálogo. Categoria e descrição valem para todo o tipo de item.</p>
     <div class="ap">
       <button class="b sec-b" onclick="admLoadLocalCatalogJson()">Carregar itens atuais</button>
       <label class="b sec-b" style="cursor:pointer">📂 Abrir JSON<input id="ADM_LOCAL_CATALOG_FILE" type="file" accept=".json,application/json" hidden onchange="admOpenLocalCatalogFile(event)"></label>
@@ -229,7 +248,7 @@
     </div>
     <details class="card" style="cursor:default;align-items:stretch;text-align:left;margin:10px 0">
       <summary style="cursor:pointer;font-weight:800">Editar e exportar o catálogo completo em JSON</summary>
-      <p class="hint">Abra o JSON atual ou um arquivo editado, faça as alterações no editor e exporte-o para me enviar. Os IDs dos itens devem permanecer estáveis e <code>schemaVersion</code> deve continuar em <code>1</code>.</p>
+      <p class="hint">Edite e exporte o JSON. Mantenha os IDs e <code>schemaVersion</code> em <code>1</code>.</p>
       <div class="ap">
         <button class="b sec-b" onclick="admLoadCatalogJson()">Carregar versão atual</button>
         <label class="b sec-b" style="cursor:pointer">📂 Abrir JSON<input id="ADM_CATALOG_FILE" type="file" accept=".json,application/json" hidden onchange="admOpenCatalogFile(event)"></label>
@@ -256,7 +275,7 @@
 
   <div id="ADM_SUB_gift" class="adm-sub" hidden>
     <h3>Criar e Entregar Presente (Exclusivo Admin)</h3>
-    <p class="hint">Monte um item <b>Presente</b> contendo moedas e quantos itens/quantidades desejar, e entregue diretamente no inventário.</p>
+    <p class="hint">Monte um <b>Presente</b> com moedas e itens e entregue na Bag.</p>
     <div class="card" style="cursor:default;align-items:stretch;text-align:left;gap:8px;max-width:480px">
       <div class="ap">
         <input id="ADM_GIFT_NAME" value="Presente" placeholder="Nome do Presente" style="flex:1;min-width:150px">
@@ -302,12 +321,15 @@
 </div>
 </section>
 
+</main>
 <footer class="disc">
   <p><b>Aviso:</b> Pokémon Explorers <b>não é um jogo oficial</b> e não possui qualquer associação, afiliação ou endosso da Nintendo, da Game Freak ou da Creatures Inc. É um projeto criado e mantido por fãs.</p>
   <p>Pokémon e os nomes dos personagens são marcas registradas de seus respectivos proprietários.</p>
-  <p>Versão 1.26</p>
+  <p>Versão 1.27</p>
 </footer>
 <div id="SAVE_INFO" style="text-align:center;font-size:11px;color:var(--mut);padding:2px 12px 18px"></div>
+</div>
+</div>
 
 
 <div id="PK_PICKER_M" hidden onclick="if(event.target===this)closeOptionPickerModal()">
@@ -342,30 +364,31 @@
   <button class="b sec-b" id="CL">Fechar</button>
 </div></div>
 
-<script type="application/x-beta-module" data-beta-src="js/modules/pokedex-data.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/save-and-theme.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/pokemon-rendering.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/main-pokemon.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/item-data.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/items-catalog.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/lab-and-ui.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/trainer-store-inventory.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/admin-panel.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/trade-center.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/breeding.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/garden.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/dungeons.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/trainer-actions.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/cauldron.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/mixer.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/starter-picker.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/game-loop.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/transfer-center.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/mini-games.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/casino.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/premium-pix.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/option-picker.js?v=beta-v1.26"></script>
-<script type="application/x-beta-module" data-beta-src="js/modules/exploration.js?v=beta-v1.26"></script>
+<script src="js/ui-shell.js?v=beta-v1.27" defer></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/pokedex-data.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/save-and-theme.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/pokemon-rendering.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/main-pokemon.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/item-data.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/items-catalog.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/lab-and-ui.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/trainer-store-inventory.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/admin-panel.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/trade-center.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/breeding.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/garden.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/dungeons.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/trainer-actions.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/cauldron.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/mixer.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/starter-picker.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/game-loop.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/transfer-center.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/mini-games.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/casino.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/premium-pix.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/option-picker.js?v=beta-v1.27"></script>
+<script type="application/x-beta-module" data-beta-src="js/modules/exploration.js?v=beta-v1.27"></script>
 <script>
 (async()=>{
   try{

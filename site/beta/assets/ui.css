@@ -1,0 +1,267 @@
+/* =====================================================================
+   Pokémon Explorers · Layout v2
+   Camada visual nova: tokens, temas Claro/Escuro, shell (menu lateral,
+   barra superior, HUD) e primitivas (cards, botões, campos, modais).
+   Carregada por último; mantém os IDs/classes usados pelo JavaScript.
+   ===================================================================== */
+
+/* ---------- Tokens: Claro (papel quente + vermelho Poké Bola) ---------- */
+:root:not(#_){
+  color-scheme:light;
+  --bg:#f5f2eb;          /* fundo da página */
+  --bg2:#ece7dc;         /* superfícies rebaixadas, trilhas de barras */
+  --card:#fffdf8;        /* cards e painéis */
+  --tx:#1f2330;          /* texto principal */
+  --mut:#6a6e7a;         /* texto secundário */
+  --bd:#e0d9cb;          /* bordas */
+  --ac:#d6453a;          /* destaque (vermelho Poké Bola) */
+  --ac2:#ee8a4f;         /* destaque secundário (laranja) */
+  --ok:#2c8f63;
+  --sec:#4b5263;         /* botões secundários */
+  --warn:#c98a12;
+  --danger:#c93a3a;
+  --side:#fbf8f2;
+  --side-bd:#e6dfd1;
+  --hover:#f1ece2;
+  --focus:#2f6fdb;
+  --sh:0 1px 2px rgba(41,33,20,.06),0 4px 14px rgba(41,33,20,.06);
+  --sh-lg:0 18px 48px rgba(31,26,16,.18);
+  --radius:14px;
+  --radius-sm:10px;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+/* ---------- Tokens: Escuro (grafite azulado + coral) ---------- */
+:root:not(#_)[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#15171d;
+  --bg2:#1c1f27;
+  --card:#21252f;
+  --tx:#eceae4;
+  --mut:#9c9fab;
+  --bd:#2f3441;
+  --ac:#ef6250;
+  --ac2:#f3a06a;
+  --ok:#3bb47c;
+  --sec:#3b4252;
+  --warn:#e0a43a;
+  --danger:#e05555;
+  --side:#191c23;
+  --side-bd:#2a2e3a;
+  --hover:#262a35;
+  --focus:#7aa7ff;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.22);
+  --sh-lg:0 22px 56px rgba(0,0,0,.55);
+}
+
+/* ---------- Base ---------- */
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+html body{
+  max-width:none;margin:0;padding:0;
+  background:var(--bg);color:var(--tx);
+  font-family:var(--font);font-size:14px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+body::before,body::after{content:none!important;display:none!important}
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+::selection{background:color-mix(in srgb,var(--ac) 28%,transparent)}
+a{color:var(--ac)}
+
+/* Todos os sprites (PNG/GIF/SVG de pixel art) ficam nítidos. Fotos (JPG/WebP) continuam suaves. */
+img{image-rendering:pixelated}
+img[src$=".jpg"],img[src$=".jpeg"],img[src$=".webp"],img[src*=".jpg?"],img[src*=".webp?"],
+.explore-card:not(.explore-pixelated-card)>img{image-rendering:auto}
+.explore-pixelated,#TG .tg-tile,.dot img,.egg,#MSPR{image-rendering:pixelated!important}
+
+/* ---------- Shell ---------- */
+.app-shell{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh;min-height:100dvh}
+.app-side{
+  position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--side);border-right:1px solid var(--side-bd);
+  padding:18px 12px 24px;display:flex;flex-direction:column;gap:6px;
+  scrollbar-width:thin;scrollbar-color:var(--bd) transparent;
+}
+.app-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;border-bottom:1px solid var(--side-bd);margin-bottom:6px}
+.app-brand img{width:34px;height:34px;flex:none}
+.app-brand div{display:flex;flex-direction:column;min-width:0;flex:1}
+.app-brand b{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.app-brand small{font-size:11.5px;color:var(--mut);font-weight:600}
+.app-shell .app-side-close{display:none}
+
+/* Navegação */
+html body nav#NAV{display:flex;flex-direction:column;gap:2px;margin:0;grid-template-columns:none}
+nav#NAV .nav-group{margin:12px 10px 4px;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+nav#NAV .nav-group:first-child{margin-top:4px}
+html body nav#NAV button{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:40px;
+  padding:5px 10px 5px 6px;margin:0;
+  background:transparent;color:var(--tx);
+  border:0;border-radius:10px;box-shadow:none;
+  font-size:13.5px;font-weight:600;text-align:left;line-height:1.2;
+  cursor:pointer;transition:background .15s,color .15s;transform:none;
+}
+html body nav#NAV button:hover{background:var(--hover)}
+html body nav#NAV button:active{transform:none}
+html body nav#NAV button.on{
+  background:color-mix(in srgb,var(--ac) 13%,var(--card));color:var(--tx);
+  box-shadow:inset 3px 0 0 var(--ac);font-weight:750;
+}
+nav#NAV .nav-ico{width:30px;height:30px;flex:none;object-fit:contain;image-rendering:pixelated}
+nav#NAV .nav-lbl{flex:1;min-width:0}
+nav#NAV .nav-count{font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav#NAV button[hidden]{display:none!important}
+
+.app-main{min-width:0;display:flex;flex-direction:column;padding:0 28px 24px}
+#APP_CONTENT{flex:1;width:100%;max-width:1180px;margin:0 auto}
+
+/* Barra superior */
+.app-topbar{
+  position:sticky;top:0;z-index:15;
+  display:flex;align-items:center;gap:12px;
+  margin:0 -28px 0;padding:12px 28px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid transparent;
+}
+.app-title{display:flex;align-items:center;gap:10px;flex:1;min-width:0;max-width:1180px;margin:0 auto}
+.app-title img{width:30px;height:30px;flex:none}
+.app-title h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-icon-btn{
+  display:inline-grid;place-items:center;width:40px;height:40px;flex:none;padding:0;
+  border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);
+  cursor:pointer;box-shadow:var(--sh);transition:background .15s,transform .1s;
+}
+.app-icon-btn:hover{background:var(--hover)}
+.app-icon-btn:active{transform:scale(.96)}
+.app-menu-btn{display:none}
+.app-theme-btn .i-moon{display:none}
+:root[data-theme="dark"] .app-theme-btn .i-sun{display:none}
+:root[data-theme="dark"] .app-theme-btn .i-moon{display:block}
+.app-scrim{display:none}
+
+/* HUD */
+html body .hud{
+  max-width:1180px;width:100%;margin:6px auto 18px;padding:10px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--radius);box-shadow:var(--sh);
+}
+html body .hud-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:auto;flex:1 1 560px}
+html body .hud-stats>*{width:100%;min-width:0}
+html body .hud-stats>button[data-t="TR"]{color:var(--tx)!important;background:color-mix(in srgb,var(--ok) 11%,var(--card));border-color:color-mix(in srgb,var(--ok) 32%,var(--bd))}
+html body .pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;
+  padding:6px 12px;border:1px solid var(--bd);border-radius:10px;
+  background:var(--bg2);color:var(--tx);font-size:14px;font-weight:700;box-shadow:none;
+}
+html body button.pill{cursor:pointer}
+html body button.pill:hover{background:var(--hover)}
+html body .pill img{width:24px;height:24px}
+html body .pill small{font-size:11px;font-weight:600;color:var(--mut)}
+html body .pill.coin{background:color-mix(in srgb,var(--warn) 12%,var(--card));border-color:color-mix(in srgb,var(--warn) 35%,var(--bd));color:var(--tx)}
+html body .pill.energy{background:color-mix(in srgb,var(--focus) 9%,var(--card));border-color:color-mix(in srgb,var(--focus) 28%,var(--bd));color:var(--tx);cursor:pointer}
+html body #CN{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:color-mix(in srgb,var(--ac) 30%,var(--bd));font-size:14px;padding:6px 12px}
+html body .trainer-equipment-top{flex:1 1 260px;min-width:0;margin:0;padding:0;border:0}
+
+/* ---------- Tipografia de seção ---------- */
+html body h3{
+  margin:22px 0 10px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
+}
+html body h3:after{background:var(--bd)}
+html body .hint,html body p.hint{
+  font-size:13px;line-height:1.5;color:var(--mut);margin:0 0 12px;max-width:72ch;
+}
+html body #DM.hint{font-size:13.5px!important;font-weight:600!important;color:var(--tx)!important}
+/* Cabeçalhos internos das abas (Explorar, Jardim, Mixer, Caldeirão…) */
+html body :is(.explore-heading,.garden-heading,.mixer-heading,.cauldron-heading){
+  margin:0 0 16px;padding:0;border:0;background:none;box-shadow:none;text-align:left;
+}
+html body :is(.explore-heading,.garden-heading,.mixer-heading,.cauldron-heading) :is(h1,h2){display:none}
+html body :is(.explore-heading,.garden-heading,.mixer-heading,.cauldron-heading) p{margin:0;font-size:13px;line-height:1.5;color:var(--mut);max-width:72ch}
+
+/* ---------- Grade e cards ---------- */
+html body .grid{gap:14px;grid-template-columns:repeat(auto-fill,minmax(184px,1fr))}
+html body .card{
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--radius);
+  box-shadow:var(--sh);padding:14px 12px;transition:transform .15s,box-shadow .15s,border-color .15s;
+}
+html body .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 10px 24px rgba(0,0,0,.09)}
+html body .card:active{transform:translateY(0)}
+html body .card.empty{background:transparent;border:1.5px dashed var(--bd);box-shadow:none}
+html body .box{background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh-lg)}
+html body .dex-tag{background:var(--bg2);border-color:var(--bd);color:var(--mut);font-weight:700}
+html body .bar{height:8px;background:var(--bg2);border:0;border-radius:999px}
+html body .bar i{background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:inherit}
+
+/* ---------- Botões ---------- */
+html body button.b,html body label.b,html body a.b{
+  min-height:40px;padding:9px 14px;border:1px solid transparent;border-bottom:1px solid transparent;
+  border-radius:var(--radius-sm);background:var(--ac);color:#fff;
+  font-size:13.5px;font-weight:700;letter-spacing:.005em;box-shadow:0 1px 0 rgba(0,0,0,.08),inset 0 -2px 0 rgba(0,0,0,.14);
+  transition:filter .15s,transform .1s,background .15s;
+}
+html body button.b:hover:not(:disabled){filter:brightness(1.07)}
+html body button.b:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+html body button.b.sec-b,html body label.b.sec-b{background:var(--sec);color:#fff}
+html body button.b.ok-b{background:var(--ok);color:#fff}
+html body button.b.dn-b{background:var(--danger);color:#fff}
+html body button.b:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
+html body .btn-row .b{font-size:12.5px}
+
+/* ---------- Campos ---------- */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea){
+  min-height:40px;padding:8px 11px;border:1px solid var(--bd);border-radius:var(--radius-sm);
+  background:var(--card);color:var(--tx);font-size:13.5px;font-weight:600;box-shadow:none;
+}
+html body :is(input,select,textarea):focus{outline:2px solid color-mix(in srgb,var(--focus) 60%,transparent);outline-offset:1px;border-color:var(--focus)}
+html body input::placeholder,html body textarea::placeholder{color:var(--mut);opacity:1}
+html body input[type=checkbox],html body input[type=radio]{accent-color:var(--ac)}
+html body #B .box-tools label{background:var(--card);border:1px solid var(--bd);border-radius:var(--radius-sm)}
+
+/* ---------- Modais e toasts ---------- */
+html body #M,html body #NM{background:rgba(12,13,18,.62)}
+html body .pk-toast{
+  background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:4px solid var(--ac);
+  border-radius:12px;box-shadow:var(--sh-lg);font-weight:600;
+}
+html body .pk-toast.ok{border-left-color:var(--ok)}
+html body .pk-toast.err{border-left-color:var(--danger)}
+
+/* ---------- Rodapé ---------- */
+html body .disc{
+  max-width:1180px;width:100%;margin:36px auto 0;padding:18px 0 6px;border-top:1px solid var(--bd);
+  font-size:11.5px;color:var(--mut);text-align:center;
+}
+html body .disc p:last-child{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--bg2);color:var(--tx);font-weight:700}
+#SAVE_INFO{max-width:1180px;margin:0 auto}
+
+/* ---------- Responsivo: tablet e celular ---------- */
+@media (max-width:1023px){
+  .app-shell{display:block}
+  .app-side{
+    position:fixed;inset:0 auto 0 0;z-index:60;width:min(300px,86vw);height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:var(--sh-lg);
+    padding-top:calc(14px + env(safe-area-inset-top,0px));
+  }
+  body.side-open .app-side{transform:none}
+  .app-shell .app-side-close{display:inline-grid;width:36px;height:36px;font-size:15px;box-shadow:none}
+  .app-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(10,11,16,.5)}
+  .app-scrim[hidden]{display:none}
+  body.side-open{overflow:hidden}
+  .app-main{padding:0 14px 18px}
+  .app-topbar{margin:0 -14px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom-color:var(--bd)}
+  .app-menu-btn{display:inline-grid}
+  .app-title h1{font-size:18px}
+  html body .hud{margin:12px auto 14px;padding:8px;gap:8px}
+  html body .hud-stats{flex-basis:100%}
+}
+@media (max-width:560px){
+  html body .hud-stats{grid-template-columns:1fr 1fr;gap:6px}
+  html body .pill{min-height:36px;font-size:13px;padding:5px 9px}
+  html body .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  html body .card{padding:11px 8px}
+  html body .card:hover{transform:none}
+  .app-title img{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
