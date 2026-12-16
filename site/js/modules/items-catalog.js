@@ -24,8 +24,8 @@ ITEM_CATALOG_DATA.descriptionTemplates.caus="Aumenta a chance de obter uma Mega 
 // Mixer (v1.19): Cubo de Açúcar (categoria Açúcar, sem variantes) e Suco de Frutas (categoria própria, funciona como berry).
 if(!ITEM_CATALOG_DATA.items.sugar)ITEM_CATALOG_DATA.items.sugar={name:"Cubo de Açúcar",price:0,type:"sg",value:10,storeFlag:1,sellPrice:15};
 ITEM_CATALOG_DATA.typeDescriptions.sg="Açúcar";ITEM_CATALOG_DATA.typeDescriptions.fj="Suco de Frutas";
-ITEM_CATALOG_DATA.descriptionTemplates.sg="Use no Mixer: +#% de XP no Suco de Frutas por cubo (máx. 5 por suco)";
-ITEM_CATALOG_DATA.descriptionTemplates.fj="+# XP adicional ao treinar (funciona como uma berry)";
+ITEM_CATALOG_DATA.descriptionTemplates.sg="Use para potencializar Sucos de Frutas.";
+ITEM_CATALOG_DATA.descriptionTemplates.fj="+# XP adicional ao treinar";
 
 const IT=Object.fromEntries(Object.entries(ITEM_CATALOG_DATA.items).map(([id,item])=>{
   const row=[item.name,item.price,item.type,item.value];
