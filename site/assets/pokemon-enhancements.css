@@ -161,7 +161,20 @@
 .cauldron-recipe-modal>footer{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}.cauldron-active-recipe{max-width:760px;margin:8px auto;padding:8px 12px;border:1px solid #a78bfa;border-radius:10px;background:rgba(139,92,246,.1);text-align:center;font-size:13px}
 @media(max-width:520px){.cauldron-recipe-modal{padding:14px}.cauldron-recipe-modal>footer>*{flex:1}.cauldron-recipe-choice{padding:9px}}
 
-/* v1.12: Bag ocupa uma linha inteira do menu de abas, com cor de destaque da paleta */
-nav{grid-auto-flow:row dense}
-nav button[data-t="MO"]{grid-column:1/-1;font-size:15px;letter-spacing:.2px}
+/* v1.13: Party e Bag lado a lado na primeira linha do menu (flex-fill) */
+nav .nav-top{grid-column:1/-1;display:flex;gap:inherit}
+nav .nav-top button{flex:1 1 0;min-width:0}
+nav button[data-t="MO"]{font-size:15px;letter-spacing:.2px}
 nav button[data-t="MO"]:not(.on){background:var(--r4);color:#fff;border-color:#00000040;box-shadow:0 3px 10px #d9770647}
+
+/* v1.13: resultado do Caldeirão com título de parabenização */
+.cauldron-result.ok{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cauldron-result-title{font-size:1.15em;font-weight:900}
+.cauldron-result-reward{font-weight:700}
+
+/* v1.13: Tall Grass - emoji de moeda visível na grama revelada */
+.tg-tile.tg-picked .tg-reveal-emoji{display:grid;place-items:center;width:100%;height:100%;color:initial;font-size:clamp(26px,8vw,44px);line-height:1}
+
+/* v1.13: tela de criação de perfil com imagem de fundo (estilo login) */
+#NM:not(.edit){background:linear-gradient(rgba(9,13,22,.2),rgba(9,13,22,.55)),url("login-bg.jpg") center/cover no-repeat;-webkit-backdrop-filter:none;backdrop-filter:none}
+#NM:not(.edit) .box{background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}

@@ -42,7 +42,7 @@ function upd(){
   if(men){
     const lowE=S.en<=Math.ceil(mxEn*.2);
     men.className=S.en<=0?"empty":(lowE?"low":"");
-    const energyStatus=S.en<mxEn*.1?"Energia abaixo de 10% — visite a 🏨 Pousada ou use itens de ⚡ para recuperar energia":(lowE?"Energia baixa":"");
+    const energyStatus=S.en<mxEn*.1?"⚠️ Energia crítica! Use a <strong>Pousada</strong> para descansar!":(lowE?"Energia baixa":"");
     men.innerHTML=`<b class="trainer-energy-value">${S.en}/${mxEn}</b><br><span>⚡ Energia do Treinador</span>${energyStatus?`<small class="trainer-energy-status">${energyStatus}</small>`:""}`;
   }
   const btn=$("ACT_BTN");
@@ -188,7 +188,7 @@ function renderTallGrass(){
       </div>
       ${selected===null?`<div class="tg-mower-action"><button class="b sec-b" id="TG_MOWER" onclick="useTallGrassMower()"${mowerUses>=mowerMax||Number(S.co||0)<mowerCost?" disabled":""}>✂️ Cortador de Grama · ${mowerUses}/${mowerMax} usos · ${mowerCost.toLocaleString("pt-BR")} moedas</button></div>`:""}
       <div class="tg-grid" style="--tg-cols:${run.cols}">${run.prizes.map((pr,i)=>{const mowed=mowedSet.has(i);let icon="",cls=mowed?"tg-mowed":"",disabled=selected!==null||mowed;
-        if(selected===i){cls="tg-picked";icon=pr==="pokemon"?'<img class="tg-reveal-sprite" src="assets/mystery-egg.png" alt="Ovo misterioso encontrado">':pr==="coin"?"🪙":pr==="berry"?berrySpriteHtml(run.rewardItem||"ba1","tg-reveal-sprite"):""}
+        if(selected===i){cls="tg-picked";icon=pr==="pokemon"?'<img class="tg-reveal-sprite" src="assets/mystery-egg.png" alt="Ovo misterioso encontrado">':pr==="coin"?'<span class="tg-reveal-emoji" aria-label="Moedas encontradas">🪙</span>':pr==="berry"?berrySpriteHtml(run.rewardItem||"ba1","tg-reveal-sprite"):""}
         const adminPreview=adm()&&selected===null&&!mowed,previewIcon=pr==="pokemon"?"🐾":pr==="coin"?"🪙":pr==="berry"?"🍓":"·";
         if(adminPreview){cls+=" tg-admin-preview";icon=previewIcon}
         return `<button class="tg-tile ${cls}" aria-label="${mowed?"Grama cortada, sem prêmio":adminPreview?`Admin: ${pr==="pokemon"?"Pokémon":pr==="coin"?"moedas":pr==="berry"?"berries":"vazia"}`:`Grama ${i+1}`}" title="${mowed?"Grama vazia removida pelo Cortador":selected===i?esc(run.message||"Resultado"):adminPreview?`Admin: conteúdo oculto = ${pr==="pokemon"?"Pokémon":pr==="coin"?"moedas":pr==="berry"?"berries":"nada"}`:"Grama alta"}" onclick="pickTallGrass(${i})"${disabled?" disabled":""}>${icon}</button>`

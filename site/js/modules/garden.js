@@ -1,5 +1,5 @@
 // @part Jardim: sementes, jarros, irrigação, crescimento e produção de Berries
-const GARDEN_MAX_JARS=6,GARDEN_JAR_COST_STEP=5000,GARDEN_WATER_DECAY_MS=35000,GARDEN_WATER_ENERGY_COST=3;
+const GARDEN_MAX_JARS=6,GARDEN_JAR_COST_STEP=5000,GARDEN_WATER_DECAY_MS=24500,GARDEN_WATER_ENERGY_COST=3;
 const GARDEN_SEED_TO_BERRY={bs1:"ba1",bs2:"ba2",bs3:"ba3",bs4:"ba4",bs5:"ba5",bs6:"ba6",bs7:"bd1",bs8:"bd2",bs9:"bd3",bs10:"bd4",bs11:"bd5",bs12:"bd6"};
 const GARDEN_BERRY_CHANCE={ba1:.12,ba2:.10,ba3:.08,ba4:.06,ba5:.045,ba6:.035,bd1:.025,bd2:.018,bd3:.012,bd4:.008,bd5:.005,bd6:.003};
 function gardenEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}

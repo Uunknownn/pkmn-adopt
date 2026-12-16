@@ -34,7 +34,7 @@ function maybeStarterPicker(){if(S.starterPending&&S.name&&$("NM").hidden)openSt
 
 function setName(){const v=$("NI").value.trim().slice(0,20);if(!v)return;S.name=v;$("NM").hidden=true;render();if(adminNameCandidate()&&!adm()){document.querySelector('nav button[data-t="A"]').click();$("ADM_PASSWORD")?.focus();return}maybeStarterPicker();if(!adminNameCandidate()&&$("A").classList.contains("on"))document.querySelector('nav button[data-t="L"]').click();render()}
 $("NB").onclick=setName;$("NI").onkeydown=e=>{if(e.key=="Enter")setName()};
-$("CN").onclick=()=>{$("NI").value=S.name||"";$("RS").hidden=!S.name;$("NM").hidden=false;$("NI").focus()};
+$("CN").onclick=()=>{$("NI").value=S.name||"";$("RS").hidden=!S.name;$("NM").classList.add("edit");$("NM").hidden=false;$("NI").focus()};
 
 function pkConfirm(msg){
   try{
