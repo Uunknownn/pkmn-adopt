@@ -106,7 +106,7 @@ function labEggChanceData(){
 function renderLabChanceLegend(){
   const el=$("LB_CHANCES");if(!el)return;
   const p=labEggChanceData(),fmtChance=n=>`${n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}%`;
-  el.innerHTML=`<h3>📊 Chances dos ovos</h3><div class="lab-chance-grid">${["Comum","Incomum","Raro","Épico","Lendário"].map((name,i)=>`<div class="lab-chance-item" style="--egg-rarity:${RC[i]}"><span>${name}</span><b>${fmtChance(p.rarity[i])}</b></div>`).join("")}<div class="lab-chance-item shiny"><span>✨ Shiny</span><b>${fmtChance(p.shiny)}</b></div><div class="lab-chance-item fey"><span>💢 Fey</span><b>${fmtChance(p.fey)}</b></div></div><small>Probabilidades atuais na geração/eclosão. Bônus de raridade (não afeta Lendários): +${p.rarityBonus}%${p.shinyBonus?` · Bônus Shiny: +${p.shinyBonus}%`:""}. Shiny e Fey não podem ocorrer juntos.</small>`;
+  el.innerHTML=`<h3>📊 Chances dos ovos</h3><div class="lab-chance-grid">${["Comum","Incomum","Raro","Épico","Lendário"].map((name,i)=>`<div class="lab-chance-item" style="--egg-rarity:${RC[i]}"><span>${name}</span><b>${fmtChance(p.rarity[i])}</b></div>`).join("")}<div class="lab-chance-item shiny"><span>✨ Shiny</span><b>${fmtChance(p.shiny)}</b></div><div class="lab-chance-item fey"><span>Fey</span><b>${fmtChance(p.fey)}</b></div></div><small>Probabilidades atuais na geração/eclosão. Bônus de raridade (não afeta Lendários): +${p.rarityBonus}%${p.shinyBonus?` · Bônus Shiny: +${p.shinyBonus}%`:""}. Shiny e Fey não podem ocorrer juntos.</small>`;
 }
 
 function renderLab(){
