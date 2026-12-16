@@ -622,78 +622,78 @@ const ITEM_CATALOG_DATA = window.__GLOBAL_ITEM_CATALOG_OVERRIDE__ || (()=>{try{r
       "name": "Candy Bar I",
       "price": 20,
       "type": "c",
-      "value": 3,
+      "value": 100,
       "storeFlag": 1
     },
     "l2": {
       "name": "Candy Bar II",
       "price": 60,
       "type": "c",
-      "value": 8,
+      "value": 130,
       "storeFlag": 1
     },
     "l3": {
       "name": "Candy Bar III",
       "price": 160,
       "type": "c",
-      "value": 20,
+      "value": 180,
       "storeFlag": 1
     },
     "l4": {
       "name": "Candy Bar IV",
       "price": 400,
       "type": "c",
-      "value": 50,
+      "value": 240,
       "storeFlag": 1
     },
     "l5": {
       "name": "Candy Bar V",
       "price": 3200,
       "type": "c",
-      "value": 120,
+      "value": 320,
       "storeFlag": 1
     },
     "c1": {
       "name": "Candy Bar VI",
       "price": 20,
       "type": "c",
-      "value": 4
+      "value": 420
     },
     "c2": {
       "name": "Candy Bar VII",
       "price": 45,
       "type": "c",
-      "value": 10
+      "value": 560
     },
     "c3": {
       "name": "Candy Bar VIII",
       "price": 120,
       "type": "c",
-      "value": 30
+      "value": 750
     },
     "c4": {
       "name": "Candy Bar IX",
       "price": 300,
       "type": "c",
-      "value": 75
+      "value": 1000
     },
     "c5": {
       "name": "Candy Bar X",
       "price": 2400,
       "type": "c",
-      "value": 180
+      "value": 1300
     },
     "c6": {
       "name": "Candy Bar XI",
       "price": 6800,
       "type": "c",
-      "value": 420
+      "value": 1800
     },
     "dg_c1": {
       "name": "Candy Bar XII",
       "price": 0,
       "type": "c",
-      "value": 750,
+      "value": 2400,
       "storeFlag": 0,
       "sellPrice": 900
     },
@@ -701,7 +701,7 @@ const ITEM_CATALOG_DATA = window.__GLOBAL_ITEM_CATALOG_OVERRIDE__ || (()=>{try{r
       "name": "Candy Bar XIII",
       "price": 0,
       "type": "c",
-      "value": 1500,
+      "value": 3200,
       "storeFlag": 0,
       "sellPrice": 1800
     },
@@ -709,7 +709,7 @@ const ITEM_CATALOG_DATA = window.__GLOBAL_ITEM_CATALOG_OVERRIDE__ || (()=>{try{r
       "name": "Candy Bar XIV",
       "price": 0,
       "type": "c",
-      "value": 3000,
+      "value": 4200,
       "storeFlag": 0,
       "sellPrice": 3400
     },
@@ -717,7 +717,7 @@ const ITEM_CATALOG_DATA = window.__GLOBAL_ITEM_CATALOG_OVERRIDE__ || (()=>{try{r
       "name": "Candy Bar XV",
       "price": 0,
       "type": "c",
-      "value": 6000,
+      "value": 5600,
       "storeFlag": 0,
       "sellPrice": 6200
     },
@@ -725,7 +725,7 @@ const ITEM_CATALOG_DATA = window.__GLOBAL_ITEM_CATALOG_OVERRIDE__ || (()=>{try{r
       "name": "Candy Bar XVI",
       "price": 0,
       "type": "c",
-      "value": 12000,
+      "value": 7500,
       "storeFlag": 0,
       "sellPrice": 11000
     },
@@ -733,7 +733,7 @@ const ITEM_CATALOG_DATA = window.__GLOBAL_ITEM_CATALOG_OVERRIDE__ || (()=>{try{r
       "name": "Candy Bar XVII",
       "price": 0,
       "type": "c",
-      "value": 25000,
+      "value": 10000,
       "storeFlag": 0,
       "sellPrice": 20000
     },

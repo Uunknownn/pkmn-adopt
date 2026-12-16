@@ -132,7 +132,7 @@ function dungeonRollItemEvent(e,index,cfg){
         let picked="";
         for(let attempt=0;attempt<pools.length;attempt++){
           const pool=pools[(startCat+attempt)%pools.length],cand=pool[tier];
-          if(IT[cand]&&IT[cand][2]==="c"&&IT[cand][3]>100){if(Math.random()<Math.min(.14,(.015+df*.008)*durFactor)){picked=cand;break}continue}
+          if(IT[cand]&&IT[cand][2]==="c"&&IT[cand][3]>300){if(Math.random()<Math.min(.14,(.015+df*.008)*durFactor)){picked=cand;break}continue}
           if(IT[cand]&&IT[cand][2]==="x"&&IT[cand][3]>=20){if(Math.random()<Math.min(.03,(.002+df*.0012)*durFactor)){picked=cand;break}continue}
           if(!dungeonOwnsTrainerEquip(cand)){picked=cand;break}
           const avail=pool.filter((x,i)=>i<=maxTier&&!dungeonOwnsTrainerEquip(x));if(avail.length){picked=avail[avail.length-1];break}
