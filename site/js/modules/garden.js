@@ -26,6 +26,17 @@ function gardenWater(jarIndex){
   gardenProcess(Date.now());S.en=Math.max(0,(Number(S.en)||0)-GARDEN_WATER_ENERGY_COST);
   jar.water=Math.min(100,Math.max(0,Number(jar.water)||0)+10);jar.lastWaterTick=Date.now();saveNow();render();
 }
+// v1.26: Adubar restaura toda a vida útil da planta; custa 1000 🪙 no 1º uso e dobra a cada uso naquele jarro
+const GARDEN_FERTILIZE_BASE_COST=1000;
+function gardenFertilizeCost(jar){const uses=Math.max(0,Math.floor(Number(jar?.fertUses)||0));return GARDEN_FERTILIZE_BASE_COST*2**uses}
+function gardenFertilize(jarIndex){
+  gardenProcess(Date.now());
+  const g=gardenEnsureState(),jar=g.jars[jarIndex];if(!jar||gardenJarDead(jar))return;
+  if((Number(jar.lifeUsed)||0)<=0)return toast("A vida útil desta planta já está completa.");
+  const cost=gardenFertilizeCost(jar);if((Number(S.co)||0)<cost)return toast(`Você precisa de 🪙 ${cost} para adubar.`);
+  S.co-=cost;S.st.sp=(S.st.sp||0)+cost;jar.lifeUsed=0;jar.fertUses=Math.max(0,Math.floor(Number(jar.fertUses)||0))+1;
+  toast(`🌿 Jarro ${jarIndex+1} adubado! Vida útil restaurada. Próximo uso: 🪙 ${gardenFertilizeCost(jar)}.`);saveNow();render();
+}
 function gardenHarvestBasket(berryId){
   const g=gardenEnsureState();gardenProcess(Date.now());
   const amount=Math.max(0,Math.floor(Number(g.basket[berryId])||0));
@@ -64,7 +75,7 @@ function gardenReplant(jarIndex){
 function gardenBuyJar(){
   const g=gardenEnsureState(),cost=gardenJarCost();
   if(g.jarCount>=GARDEN_MAX_JARS)return toast("Você já possui os 6 jarros disponíveis.");
-  if(S.co<cost)return toast(`Você precisa de 🪙 ${cost.toLocaleString("pt-BR")} para comprar este jarro.`);
+  if(S.co<cost)return toast(`Você precisa de 🪙 ${cost} para comprar este jarro.`);
   S.co-=cost;S.st.sp=(S.st.sp||0)+cost;g.jarCount++;g.jars.push(null);toast(`🏺 Jarro ${g.jarCount} comprado!`);saveNow();render();
 }
 function gardenProcess(now=Date.now()){
@@ -85,13 +96,13 @@ function gardenProcess(now=Date.now()){
 }
 function gardenJarView(jar,index){
   if(!jar)return `<div class="garden-jar garden-empty"><div class="garden-jar-icon">🏺</div><h3>Jarro ${index+1}</h3><p>Jarro vazio. Use o seletor acima e confirme o plantio.</p></div>`;
-  const berryName=IT[jar.berryId]?.[0]||"Berry",ready=!!jar.ready||Date.now()>=(jar.readyAt||0),pendingBerries=Math.max(0,Math.floor(Number(jar.pendingBerries)||0)),harvestBerryName=pendingBerries===1?berryName:gardenBerryPluralName(berryName),water=Math.max(0,Number(jar.water)||0),canWater=water<=90,lifeSpan=Math.max(1,Number(jar.lifespan)||1),lifePct=Math.round(Math.max(0,Math.min(100,(lifeSpan-(Number(jar.lifeUsed)||0))/lifeSpan*100))),dead=gardenJarDead(jar);
-  return `<div class="garden-jar ${ready?"garden-ready":"garden-growing"}"><div class="garden-jar-top"><div class="garden-jar-icon">🏺</div><div><h3>Jarro ${index+1}</h3><b>${gardenEscape(berryName)}</b><small class="garden-plant-state ${ready?"mature":"growing"}">${dead?"🍂 FIM DA VIDA ÚTIL":ready?"🌿 PLANTA MADURA":"🌱 EM CRESCIMENTO"}</small></div></div>${berrySpriteHtml(jar.berryId,"garden-berry-sprite")}<div class="garden-progress"><div class="garden-waterbar"><i style="width:${Math.max(0,Math.min(100,jar.water||0))}%"></i></div><b class="garden-water-icon" role="img" aria-label="Nível de água: ${Math.floor(jar.water||0)} de 100" title="Nível de água">💧</b></div><div class="garden-life-row"><div class="garden-lifebar" role="progressbar" aria-label="Vida útil da planta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lifePct}"><i style="width:${lifePct}%"></i></div><span class="garden-life-icon" aria-hidden="true">⏱️</span></div>${dead?"":`<button class="b garden-water-button" onclick="gardenWater(${index})"${canWater?"":" disabled"}>💧 Irrigar</button>`}</div>`;
+  const berryName=IT[jar.berryId]?.[0]||"Berry",ready=!!jar.ready||Date.now()>=(jar.readyAt||0),pendingBerries=Math.max(0,Math.floor(Number(jar.pendingBerries)||0)),harvestBerryName=pendingBerries===1?berryName:gardenBerryPluralName(berryName),water=Math.max(0,Number(jar.water)||0),canWater=water<=90,lifeSpan=Math.max(1,Number(jar.lifespan)||1),lifePct=Math.round(Math.max(0,Math.min(100,(lifeSpan-(Number(jar.lifeUsed)||0))/lifeSpan*100))),dead=gardenJarDead(jar),fertCost=gardenFertilizeCost(jar);
+  return `<div class="garden-jar ${ready?"garden-ready":"garden-growing"}"><div class="garden-jar-top"><div class="garden-jar-icon">🏺</div><div><h3>Jarro ${index+1}</h3><b>${gardenEscape(berryName)}</b><small class="garden-plant-state ${ready?"mature":"growing"}">${dead?"🍂 FIM DA VIDA ÚTIL":ready?"🌿 PLANTA MADURA":"🌱 EM CRESCIMENTO"}</small></div></div>${berrySpriteHtml(jar.berryId,"garden-berry-sprite")}<div class="garden-progress"><div class="garden-waterbar"><i style="width:${Math.max(0,Math.min(100,jar.water||0))}%"></i></div><b class="garden-water-icon" role="img" aria-label="Nível de água: ${Math.floor(jar.water||0)} de 100" title="Nível de água">💧</b></div><div class="garden-life-row"><div class="garden-lifebar" role="progressbar" aria-label="Vida útil da planta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lifePct}"><i style="width:${lifePct}%"></i></div><span class="garden-life-icon" aria-hidden="true">⏱️</span></div>${dead?"":`<button class="b garden-water-button" onclick="gardenWater(${index})"${canWater?"":" disabled"}>💧 Irrigar</button><button class="b garden-fertilize-button" onclick="gardenFertilize(${index})"${lifePct<100&&(Number(S.co)||0)>=fertCost?"":" disabled"}>🌿 Adubar (${fertCost} 🪙)</button>`}</div>`;
 }
 function renderGarden(){
   const root=$("GARDEN");if(!root)return;const selected=gardenSelectedSeed(),g=gardenEnsureState();gardenProcess(Date.now());
   const basketHtml=gardenBasketHtml(g);
   const free=g.jarCount<GARDEN_MAX_JARS,cost=gardenJarCost(),seeds=gardenAvailableSeeds(),hasPlantingSlot=g.jars.some(jar=>!jar),plantDisabled=hasPlantingSlot&&seeds.length?"":" disabled",plantStatus=!hasPlantingSlot?'<small class="mut">Limite de jarros ativos atingido.</small>':seeds.length?'':'<small class="mut">Você não possui sementes disponíveis.</small>';
-  root.innerHTML=`<header class="garden-heading"><h2>🌱 Jardim</h2><p>Plante sementes, irrigue e colha berries para seus pokémons!</p></header><div class="garden-plant-panel${hasPlantingSlot?"":" garden-plant-panel-disabled"}" aria-disabled="${!hasPlantingSlot}"><b>🌱 Nova plantação</b><select id="GARDEN_SEED_PICKER" aria-label="Semente para o novo jarro"${plantDisabled}><option value="">— Escolha uma semente —</option>${gardenSeedOptions()}</select><button class="b ok-b" onclick="gardenPlantSelected()"${plantDisabled}>🏺 Confirmar e criar jarro</button>${plantStatus}</div><div class="garden-summary"><b>🏺 Jarros: ${g.jarCount}/${GARDEN_MAX_JARS}</b>${free?`<button class="b ok-b" onclick="gardenBuyJar()"${S.co<cost?" disabled":""}>Comprar jarro · 🪙 ${cost.toLocaleString("pt-BR")}</button>`:`<span class="mut">Limite máximo alcançado</span>`}<small>Cada novo jarro custa 🪙 ${GARDEN_JAR_COST_STEP.toLocaleString("pt-BR")} a mais que o anterior.</small></div><p class="garden-irrigation-note">Cada irrigação custa 3⚡ do treinador.</p>${basketHtml}<div class="garden-grid">${g.jars.map((jar,i)=>jar?gardenJarView(jar,i):"").join("")}</div>`;
+  root.innerHTML=`<header class="garden-heading"><h2>🌱 Jardim</h2><p>Plante sementes, irrigue e colha berries para seus pokémons!</p></header><div class="garden-plant-panel${hasPlantingSlot?"":" garden-plant-panel-disabled"}" aria-disabled="${!hasPlantingSlot}"><b>🌱 Nova plantação</b><select id="GARDEN_SEED_PICKER" aria-label="Semente para o novo jarro"${plantDisabled}><option value="">— Escolha uma semente —</option>${gardenSeedOptions()}</select><button class="b ok-b" onclick="gardenPlantSelected()"${plantDisabled}>🏺 Confirmar e criar jarro</button>${plantStatus}</div><div class="garden-summary"><b>🏺 Jarros: ${g.jarCount}/${GARDEN_MAX_JARS}</b>${free?`<button class="b ok-b" onclick="gardenBuyJar()"${S.co<cost?" disabled":""}>Comprar jarro · 🪙 ${cost}</button>`:`<span class="mut">Limite máximo alcançado</span>`}<small>Cada novo jarro custa 🪙 ${GARDEN_JAR_COST_STEP} a mais que o anterior.</small></div><p class="garden-irrigation-note">Cada irrigação custa 3⚡ do treinador.</p>${basketHtml}<div class="garden-grid">${g.jars.map((jar,i)=>jar?gardenJarView(jar,i):"").join("")}</div>`;
   const picker=$("GARDEN_SEED_PICKER");if(picker&&[...picker.options].some(option=>option.value===selected))picker.value=selected;
 }
