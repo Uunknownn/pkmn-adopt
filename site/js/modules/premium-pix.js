@@ -7,13 +7,13 @@ const PREMIUM_CATALOG = [
     badgeBg: "#d97706",
     borderColor: "#f59e0b",
     icon: "🪙",
-    title: "3.000 Moedas",
-    desc: "Pacote de <b>3.000 moedas</b> para usar na Loja, Laboratório, Dungeons e Mini-Games.",
+    title: "20.000 Moedas",
+    desc: "Pacote de <b>20.000 moedas</b> para usar na Loja, Laboratório, Dungeons e Mini-Games.",
     price: 4.99,
     priceLabel: "R$ 4,99",
     grant: () => {
-      S.co = (S.co || 0) + 3000;
-      return "+🪙 3.000 Moedas adicionadas à sua conta!";
+      S.co = (S.co || 0) + 20000;
+      return "+🪙 20.000 Moedas adicionadas à sua conta!";
     }
   },
   {
@@ -22,13 +22,13 @@ const PREMIUM_CATALOG = [
     badgeBg: "#b45309",
     borderColor: "#f59e0b",
     icon: "💰",
-    title: "10.000 Moedas",
-    desc: "Pacote de <b>10.000 moedas</b> para usar na Loja, Laboratório, Dungeons e Mini-Games.",
+    title: "50.000 Moedas",
+    desc: "Pacote de <b>50.000 moedas</b> para usar na Loja, Laboratório, Dungeons e Mini-Games.",
     price: 9.99,
     priceLabel: "R$ 9,99",
     grant: () => {
-      S.co = (S.co || 0) + 10000;
-      return "+🪙 10.000 Moedas adicionadas à sua conta!";
+      S.co = (S.co || 0) + 50000;
+      return "+🪙 50.000 Moedas adicionadas à sua conta!";
     }
   },
   {
