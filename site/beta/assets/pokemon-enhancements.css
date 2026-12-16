@@ -1,0 +1,184 @@
+/* Caldeirão: 18 gemas ampliadas em órbita, tabuleiro responsivo e cronômetro. */
+.cauldron-stage{position:relative;isolation:isolate;width:100%;height:clamp(470px,56vw,560px);margin:8px auto 14px;overflow:visible;touch-action:manipulation}
+.cauldron-gem{position:absolute;z-index:2;left:var(--gem-x);top:var(--gem-y);display:flex;align-items:center;justify-content:center;width:84px;height:84px;padding:5px;transform:translate(-50%,-50%);border:2px solid #ffffffaa;border-radius:50%;background:#fff9;box-shadow:0 3px 10px #1113;cursor:pointer;touch-action:manipulation;transition:filter .12s,box-shadow .12s,scale .12s}
+.cauldron-gem:hover,.cauldron-gem.selected{scale:1.08;filter:brightness(1.08);box-shadow:0 0 0 4px #facc15aa,0 4px 14px #1114}
+.cauldron-gem img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.cauldron-drop-zone{position:absolute;z-index:1;left:50%;top:50%;display:block;width:250px;height:250px;padding:0;transform:translate(-50%,-50%);border:0;border-radius:0;background:transparent;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+.cauldron-drop-zone:hover{filter:brightness(1.06)}
+.cauldron-pot{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto;pointer-events:none}
+.cauldron-target{position:absolute;left:50%;top:43%;display:grid;width:48px;height:48px;place-items:center;transform:translate(-50%,-50%);border:2px solid #e9d5ff;border-radius:50%;background:#23143ccc;box-shadow:0 0 16px #c084fcaa;pointer-events:none}
+.cauldron-target img{width:38px;height:38px;object-fit:contain;image-rendering:pixelated}
+.cauldron-drop-hint{position:absolute;left:50%;top:79%;transform:translateX(-50%);padding:3px 8px;border-radius:999px;background:#20132ddd;color:#fff;font-size:11px;white-space:nowrap;pointer-events:none}
+.cauldron-timer{display:flex;align-items:center;justify-content:center;gap:12px;width:min(360px,100%);margin:4px auto 8px;padding:8px 14px;border:2px solid #f59e0b;border-radius:12px;background:#f59e0b20;font-weight:900}
+.cauldron-timer span{font-size:13px;letter-spacing:.04em}
+.cauldron-timer b{min-width:44px;font-size:26px;font-variant-numeric:tabular-nums;color:#b45309}
+.cauldron-timer.urgent{border-color:#ef4444;background:#ef444420;animation:cauldronTimerPulse .35s ease-in-out infinite alternate}
+.cauldron-timer.urgent b{color:#dc2626}
+@keyframes cauldronTimerPulse{to{box-shadow:0 0 0 4px #ef444433}}
+.cauldron-instruction{max-width:760px;margin:8px auto;line-height:1.5}
+@media(max-width:520px){.cauldron-stage{height:440px;margin:4px auto 12px}.cauldron-gem{width:68px;height:68px;padding:4px}.cauldron-drop-zone{width:190px;height:190px}.cauldron-target{width:42px;height:42px}.cauldron-target img{width:34px;height:34px}.cauldron-drop-hint{top:79%;font-size:10px}.cauldron-timer{margin-top:2px}.cauldron-timer b{font-size:23px}.cauldron-instruction{font-size:13px;line-height:1.45}.cauldron-progress{font-size:13px}}
+
+/* Ajustes de interface solicitados na beta. */
+.dot img{width:137.97%!important;height:auto!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
+.cauldron-target{width:128px;height:128px}
+.cauldron-target img{width:114px;height:114px}
+@media(max-width:520px){.cauldron-target{width:116px;height:116px}.cauldron-target img{width:102px;height:102px}}
+
+.cauldron-center-progress{position:absolute;z-index:4;left:50%;top:88%;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:140px;max-width:calc(100% - 8px);padding:4px 9px;transform:translate(-50%,-50%);border:2px solid #facc15;border-radius:11px;background:#211234f2;color:#fff;box-shadow:0 2px 12px #0009,0 0 12px #facc1580;line-height:1.05;white-space:nowrap;pointer-events:none}
+.cauldron-center-progress b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#fde68a}
+.cauldron-center-progress small{font-size:10px;font-weight:800;letter-spacing:.02em}
+@media(max-width:520px){.cauldron-center-progress{top:88%;min-width:136px;padding:4px 7px}.cauldron-center-progress b{font-size:19px}.cauldron-center-progress small{font-size:9px}}
+
+/* Texto branco nos botões de ação do topo, sem alterar os demais pills. */
+.hud-stats > button[data-t="MO"],.hud-stats > button[data-t="TR"]{color:#fff!important}
+
+/* HUD em três linhas: treinador/nível, energia/Treinador, moedas/Bag. */
+.hud-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;width:100%}
+.hud-stats>*{min-width:0;width:100%;box-sizing:border-box;justify-content:center;text-align:center}
+.trainer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Caldeirão: ação principal ocupa toda a largura disponível. */
+.cauldron-start{display:block;width:100%;box-sizing:border-box}
+.cauldron-cooldown-actions{display:grid;gap:8px;width:100%}
+.cauldron-rush{width:100%;box-sizing:border-box}
+
+/* Modal de interação: área do sprite ampliada em 20% (134 px → 160,8 px). */
+#MSPR_WRAP{width:160.8px!important;height:160.8px!important}
+#MSPR{object-fit:contain}
+
+/* Destaque do bloco de sequência concluída e recompensa do Caldeirão. */
+.cauldron-result.ok{display:block;max-width:760px;margin:18px auto;padding:18px 22px;border:3px solid #fbbf24;border-radius:18px;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 55%,#fde68a 100%);color:#78350f;font-size:clamp(16px,4vw,21px);font-weight:900;line-height:1.45;text-align:center;box-shadow:0 8px 24px rgba(180,83,9,.24),inset 0 1px 0 #fff}
+.cauldron-result.ok::before{content:none}
+
+/* Beta: oculta a linha de XP sob o botão de interação. */
+#M #MS{display:none!important}
+
+
+/* Card de destaque para a opção de previsão de cartas em Duelos. */
+.duel-prediction-highlight{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px;padding:14px 16px;border:2px solid #8b5cf6;border-left:6px solid #7c3aed;border-radius:14px;background:linear-gradient(110deg,rgba(124,58,237,.15),rgba(59,130,246,.09));box-shadow:0 5px 16px rgba(76,29,149,.14)}
+.duel-prediction-highlight>span{line-height:1.45}
+.duel-prediction-highlight>span>b{color:#6d28d9;font-size:15px}
+.duel-prediction-highlight>span>small{font-size:12px}
+.duel-prediction-highlight .duel-prediction-toggle{flex:0 0 auto}
+@media(max-width:520px){.duel-prediction-highlight{align-items:stretch;flex-direction:column;gap:9px;padding:12px}.duel-prediction-highlight .duel-prediction-toggle{width:100%}}
+
+
+/* Duelos: cards no tabuleiro usam azul para o jogador e vermelho para o oponente. */
+.duel-board-cell.player .duel-card.on-board{background:linear-gradient(145deg,#2563eb,#1e40af)!important;border:1px solid #60a5fa!important;color:#fff!important}
+.duel-board-cell.opponent .duel-card.on-board{background:linear-gradient(145deg,#ef4444,#991b1b)!important;border:1px solid #f87171!important;color:#fff!important}
+
+/* Toasts: affordance para dispensar e toggle de aparência. */
+.pk-toast{cursor:pointer}
+.pk-toast:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.appearance-toast-setting{display:flex;align-items:center;gap:8px;flex:1 1 100%;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:12px;font-weight:700;cursor:pointer}
+.appearance-toast-setting input{width:18px;height:18px;min-height:18px;margin:0;accent-color:var(--ac)}
+
+
+/* Beta: chances efetivas no laboratório. */
+.lab-chance-legend{margin:14px 0 4px;padding:13px;border:1.5px solid var(--bd);border-left:4px solid var(--ac);border-radius:12px;background:var(--card);color:var(--tx)}
+.lab-chance-legend h3{margin:0 0 9px;font-size:15px}
+.lab-chance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}
+.lab-chance-item{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;border:1px solid color-mix(in srgb,var(--egg-rarity,var(--bd)) 52%,var(--bd));border-radius:9px;background:color-mix(in srgb,var(--egg-rarity,var(--bg)) 10%,var(--bg));font-size:12px}
+.lab-chance-item b{color:var(--egg-rarity,var(--tx));font-size:13px;font-variant-numeric:tabular-nums}
+.lab-chance-item.shiny{border-color:#f59e0b77;background:#f59e0b12}.lab-chance-item.shiny b{color:#d97706}
+.lab-chance-item.fey{border-color:#d946ef77;background:#d946ef12}.lab-chance-item.fey b{color:#c026d3}
+.lab-chance-legend>small{display:block;margin-top:9px;color:var(--mut);font-size:11px;line-height:1.45}
+.store-equip-dialog .release-confirm-actions{flex-direction:column}
+.store-equip-dialog .release-confirm-actions .b,.store-equip-dialog>#STORE_EQUIP_CANCEL{width:100%;min-height:42px}
+
+
+/* Temas escuros adicionais para Aparência. */
+:root[data-skin="midnight"]{--bg:#080b18;--bg2:#11162a;--card:#191f38;--tx:#eef2ff;--mut:#a5b4fc;--ac:#6366f1;--ac2:#a5b4fc;--bd:#30395f;--sh:0 6px 18px #02061788}
+:root[data-skin="volcano"]{--bg:#170a08;--bg2:#2a100c;--card:#3b1710;--tx:#fff1eb;--mut:#fdba9a;--ac:#f97316;--ac2:#fb923c;--bd:#6b2b1b;--sh:0 6px 18px #12050399}
+:root[data-skin="aurora"]{--bg:#07131a;--bg2:#0b292d;--card:#12363a;--tx:#e6fffb;--mut:#99f6e4;--ac:#14b8a6;--ac2:#5eead4;--bd:#1e5a5a;--sh:0 6px 18px #02151699}
+:root[data-skin="obsidian"]{--bg:#09090b;--bg2:#18181b;--card:#27272a;--tx:#fafafa;--mut:#a1a1aa;--ac:#a1a1aa;--ac2:#e4e4e7;--bd:#3f3f46;--sh:0 6px 18px #0009}
+:root[data-skin="cyberpunk"]{--bg:#100817;--bg2:#1d0d29;--card:#29123a;--tx:#fdf4ff;--mut:#e879f9;--ac:#d946ef;--ac2:#22d3ee;--bd:#642a73;--sh:0 0 18px #c026d322}
+:root[data-skin="abyss"]{--bg:#04111c;--bg2:#082338;--card:#0d3048;--tx:#e0f2fe;--mut:#7dd3fc;--ac:#0284c7;--ac2:#38bdf8;--bd:#164e6d;--sh:0 6px 18px #020b13aa}
+:root[data-skin="crimson"]{--bg:#16070c;--bg2:#290b14;--card:#3a111e;--tx:#fff1f2;--mut:#fda4af;--ac:#e11d48;--ac2:#fb7185;--bd:#6b1d32;--sh:0 6px 18px #12030899}
+
+/* Modo de cantos quadrados: preserva elementos intencionalmente circulares, como sprites e marcadores. */
+:root[data-radius="square"] *:not(.dot):not(.dot-in):not(.dot-in img):not(.fey-sprite-wrap):not(.duel-wheel-value):not(.duel-wheel-pw):not(.cauldron-gem):not(.cauldron-target){border-radius:0!important}
+
+/* /beta: trainer equipment control below the HUD statistics */
+.trainer-equipment-top{display:grid;grid-template-columns:minmax(145px,auto) minmax(180px,1fr);align-items:center;gap:6px 12px;width:100%;padding-top:10px;border-top:1px solid var(--bd)}
+.trainer-equipment-top-title{font-size:13px;font-weight:900;color:var(--tx)}
+.trainer-equipment-top-control{min-width:0}
+.trainer-equipment-top-control select{width:100%;min-width:0}
+.trainer-equipment-top .trainer-equipment-effect{grid-column:1/-1;margin:0;padding:7px 10px;font-size:12px}
+@media(max-width:520px){.trainer-equipment-top{grid-template-columns:1fr;gap:5px}.trainer-equipment-top .trainer-equipment-effect{grid-column:1}}
+
+
+/* Pousada: mini game de memória 6x6. */
+.inn-memory-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;width:min(420px,100%);margin:14px auto;padding:10px;border:2px solid var(--bd);border-radius:16px;background:var(--bg);box-shadow:0 8px 22px #0002;touch-action:manipulation}
+.inn-memory-tile{aspect-ratio:1;display:grid;place-items:center;min-width:0;padding:0;border:2px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);font-size:clamp(16px,5vw,25px);font-weight:900;cursor:pointer;transition:transform .12s,background .12s,border-color .12s,box-shadow .12s;touch-action:manipulation}
+.inn-memory-tile:not(:disabled):hover{transform:scale(1.05);border-color:var(--ac)}
+.inn-memory-tile.is-lit{border-color:#f59e0b;background:linear-gradient(145deg,#fde68a,#f59e0b);color:#78350f;box-shadow:0 0 14px #f59e0b99}
+.inn-memory-tile.is-found{border-color:#22c55e;background:#22c55e;color:#fff;box-shadow:0 0 12px #22c55e88}
+.inn-memory-tile:disabled{opacity:1;cursor:default}
+@media(max-width:520px){.inn-memory-grid{gap:5px;padding:7px}.inn-memory-tile{border-radius:7px}}
+
+/* Jardim */
+.garden-heading{margin:0 0 14px;padding:16px;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(125deg,color-mix(in srgb,#16a34a 14%,var(--card)),var(--card))}.garden-heading h2{margin:0 0 5px;color:var(--tx);font-size:clamp(21px,3vw,28px)}.garden-heading p{margin:0;color:var(--mut);font-size:13px;line-height:1.5}.garden-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:11px 13px;border:1px solid color-mix(in srgb,#16a34a 35%,var(--bd));border-radius:12px;background:color-mix(in srgb,#16a34a 7%,var(--card));color:var(--tx)}.garden-summary small{flex-basis:100%;color:var(--mut);font-size:10px}.garden-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.garden-jar{display:flex;min-width:0;flex-direction:column;align-items:center;gap:8px;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card);box-shadow:var(--sh);text-align:center}.garden-jar.garden-ready{border-color:#22c55e;box-shadow:0 0 0 2px color-mix(in srgb,#22c55e 18%,transparent),var(--sh)}.garden-jar.garden-growing{border-color:#eab308}.garden-jar-icon{font-size:46px;line-height:1}.garden-jar h3{margin:0;color:var(--tx);font-size:16px}.garden-jar p{margin:0;color:var(--mut);font-size:11px;line-height:1.4}.garden-jar select{width:100%;min-width:0;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}.garden-jar .b{width:100%}.garden-jar-top{display:flex;align-items:center;justify-content:center;gap:9px;width:100%}.garden-jar-top .garden-jar-icon{font-size:34px}.garden-jar-top>div:last-child{display:flex;flex-direction:column;align-items:flex-start;text-align:left}.garden-jar-top small{color:var(--mut);font-size:10px}.garden-berry-sprite{width:48px;height:48px;object-fit:contain;image-rendering:auto}.garden-progress{display:flex;align-items:center;gap:8px;width:100%;font-size:11px;font-weight:800;color:var(--tx)}.garden-progress>b{min-width:4ch;text-align:right;white-space:nowrap}.garden-waterbar{flex:1;min-width:40px;width:auto;height:9px;overflow:hidden;border:1px solid var(--bd);border-radius:99px;background:var(--bg2)}.garden-waterbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .2s ease}.garden-status{min-height:31px}.garden-jar>small{color:var(--mut);font-size:10px}.garden-water-button{background:#2563eb!important;border-color:#60a5fa!important;color:#fff!important}.garden-fertilize-button{background:#15803d!important;border-color:#4ade80!important;color:#fff!important}.garden-empty .garden-jar-icon{filter:saturate(.65)}@media(max-width:600px){.garden-summary{align-items:stretch;flex-direction:column}.garden-summary .b{width:100%}.garden-grid{grid-template-columns:1fr 1fr;gap:8px}.garden-jar{padding:10px 8px}.garden-jar-icon{font-size:36px}.garden-jar-top .garden-jar-icon{font-size:28px}.garden-jar h3{font-size:13px}.garden-jar b{font-size:11px}.garden-jar p,.garden-jar select,.garden-jar .b{font-size:10px}}
+
+.garden-plant-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:13px;border:2px solid #16a34a;border-radius:14px;background:color-mix(in srgb,#16a34a 10%,var(--card));color:var(--tx)}.garden-plant-panel b{flex-basis:100%;font-size:14px}.garden-plant-panel select{flex:1 1 220px;width:auto}.garden-plant-panel .b{flex:1 1 190px}.garden-plant-panel small{flex-basis:100%}@media(max-width:600px){.garden-plant-panel{align-items:stretch;flex-direction:column}.garden-plant-panel select,.garden-plant-panel .b{width:100%;flex-basis:auto}}
+
+.garden-plant-state{display:inline-block;margin-top:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:900;letter-spacing:.04em}.garden-plant-state.growing{color:#854d0e;background:#fef3c7;border:1px solid #facc15}.garden-plant-state.mature{color:#14532d;background:#dcfce7;border:1px solid #22c55e;box-shadow:0 0 0 2px #22c55e33}
+
+.garden-summary .b:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed;box-shadow:none}
+
+
+/* Jardim: informar o custo de irrigação e destacar controles indisponíveis. */
+.garden-irrigation-note{margin:0 0 8px;padding:8px 12px;border:1px solid color-mix(in srgb,#2563eb 35%,var(--bd));border-radius:10px;background:color-mix(in srgb,#2563eb 8%,var(--card));color:var(--tx);font-size:12px;font-weight:700}.garden-plant-panel-disabled{opacity:.62;filter:saturate(.55)}.garden-plant-panel :disabled,.garden-water-button:disabled,.garden-fertilize-button:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed;box-shadow:none}
+
+/* Party e Box: sprites sem os discos coloridos, com aumento visual de 15%. */
+#P .dot,#B .dot{background:transparent!important;border-radius:0;padding:0;box-shadow:none}
+#P .dot-in,#B .dot-in{background:transparent!important;border-radius:0;box-shadow:none}
+#P .dot img,#B .dot img{width:150.4%;height:150.4%;left:-25.2%;top:-25.2%}
+
+/* Jardim: barra de vida útil da planta (sem texto) */
+.garden-lifebar{width:100%;height:9px;margin-top:4px;overflow:hidden;border:1px solid var(--bd);border-radius:99px;background:var(--bg2)}
+.garden-lifebar i{display:block;height:100%;border-radius:inherit;background:#22c55e;transition:width .2s ease}
+.garden-progress>b.garden-water-icon{min-width:0;width:20px;font-size:17px;line-height:1;text-align:center;white-space:nowrap}
+.garden-life-row{display:flex;align-items:center;gap:8px;width:100%;margin-top:4px}
+.garden-life-icon{flex:none;font-size:14px;line-height:1}
+.garden-life-row .garden-lifebar{flex:1;min-width:0;width:auto;margin-top:0}
+
+/* Jardim: Cesto de Berries */
+.garden-basket{display:flex;flex-direction:column;gap:8px;margin:0 0 14px;padding:12px 14px;border:2px solid #f59e0b;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(34,197,94,.10));box-shadow:0 0 0 3px rgba(245,158,11,.12);color:var(--tx)}
+.garden-basket h3{margin:0;font-size:17px}
+.garden-basket p{margin:0;font-size:13px}
+.garden-basket-button{width:100%}
+
+/* Party: sprites 10% menores (137.97% -> 124.17%) */
+#P .dot img{width:124.17%!important}
+
+
+/* Seletor de receitas consumíveis do Caldeirão. */
+.cauldron-recipe-backdrop{position:fixed;z-index:10020;inset:0;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.72);backdrop-filter:blur(3px)}
+.cauldron-recipe-modal{width:min(560px,100%);max-height:min(82vh,760px);overflow:auto;padding:18px;border:2px solid #a78bfa;border-radius:18px;background:var(--card,#fff);color:var(--tx,#111827);box-shadow:0 20px 60px #0006}
+.cauldron-recipe-modal>header{display:flex;align-items:center;justify-content:space-between;gap:12px}.cauldron-recipe-modal h2{margin:0;font-size:20px}
+.cauldron-recipe-list{display:grid;gap:8px;margin:12px 0}.cauldron-recipe-choice{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1.5px solid var(--bd,#d1d5db);border-radius:12px;background:var(--bg,#f8fafc);cursor:pointer}.cauldron-recipe-choice:has(input:checked){border-color:#8b5cf6;background:rgba(139,92,246,.1)}.cauldron-recipe-choice input{margin-top:4px;accent-color:#7c3aed}.cauldron-recipe-choice span{display:grid;gap:4px}.cauldron-recipe-choice small{line-height:1.4;color:var(--mut,#64748b)}
+.cauldron-recipe-modal>footer{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}.cauldron-active-recipe{max-width:760px;margin:8px auto;padding:8px 12px;border:1px solid #a78bfa;border-radius:10px;background:rgba(139,92,246,.1);text-align:center;font-size:13px}
+@media(max-width:520px){.cauldron-recipe-modal{padding:14px}.cauldron-recipe-modal>footer>*{flex:1}.cauldron-recipe-choice{padding:9px}}
+
+/* v1.13: Party e Bag lado a lado na primeira linha do menu (flex-fill) */
+nav .nav-top{grid-column:1/-1;display:flex;gap:inherit}
+nav .nav-top button{flex:1 1 0;min-width:0}
+
+/* v1.13: resultado do Caldeirão com título de parabenização */
+.cauldron-result.ok{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cauldron-result-title{font-size:1.15em;font-weight:900}
+.cauldron-result-reward{font-weight:700}
+
+/* v1.13: Tall Grass - emoji de moeda visível na grama revelada */
+.tg-tile.tg-picked .tg-reveal-emoji{display:grid;place-items:center;width:100%;height:100%;color:initial;font-size:clamp(26px,8vw,44px);line-height:1}
+
+/* v1.13: tela de criação de perfil com imagem de fundo (estilo login) */
+#NM:not(.edit){background:linear-gradient(rgba(9,13,22,.2),rgba(9,13,22,.55)),url("login-bg.jpg") center/cover no-repeat;-webkit-backdrop-filter:none;backdrop-filter:none}
+#NM:not(.edit) .box{background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* Fey: sprite em tons de roxo com máscara de galáxia recortada no formato do sprite. */
+.fey-sprite-wrap::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url(fey-galaxy.jpg?v=1.16) 50% 18%/cover no-repeat;-webkit-mask:var(--fey-mask) center/contain no-repeat;mask:var(--fey-mask) center/contain no-repeat;mix-blend-mode:hard-light;opacity:.85;image-rendering:pixelated}
+.dot-in.fey-sprite-wrap::after{inset:-23%}
+.ts-sprite-stage.fey-sprite-wrap::after{inset:0}
+.fey-sprite-wrap:not([style*="--fey-mask"])::after{content:none}

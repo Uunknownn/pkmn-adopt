@@ -1,0 +1,165 @@
+// @part Ovos, laboratório, renderização de Lab/Party/Box
+
+function egg(){
+  const b=tb("r")+(S.bu>Date.now()?20:0),x=Math.random()*100,r=x<1+b*.05?4:x<6+b*.12?3:x<16+b*.5?2:x<46+b?1:0,p=POOL[r];
+  return{t:"egg",d:p[Math.random()*p.length|0],r,need:NEED[r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0}
+}
+function newLab(){const cap=Math.min(6,Math.max(3,S.labCap||3));S.lab=Array.from({length:cap},()=>egg());S.lt=Date.now()+30000;render()}
+const xn=lv=>{
+  const current=Math.max(1,Math.floor(+lv||1)),steps=current-1,base=Math.max(1,Math.floor((5+1.2+1/20)/2));
+  return Math.ceil((base+Math.floor(steps*steps/4)+steps)*1.3);
+};
+
+function mon(c,i,w){
+  const rar=(c.t==="mon"&&isMega(c.d))?5:c.r;
+  const x=Math.min(100,(c.xp/xn(c.lv))*100);
+  return`<div class="card${c.t==="mon"?(c.fey?" is-fey":c.s?" is-shiny":""):""}${c.mn?" is-main":""}${isLegGlow(c)?" is-leg":""}" ${w=="party"?`onclick="play(${i})"`:""} style="border-color:${RC[rar]}">
+    ${c.mn?'<span class="mn-tag">⭐ Main</span>':""}<span class="dex-tag">${dexLabel(c)}</span>
+    <span class="rar-tag" style="background:${RC[rar]}">${RN[rar]}</span>
+    <div class="dot" style="background:${RC[rar]}"><div class="dot-in${c.fey?" fey-sprite-wrap":""}" style="background:${TC[TYP[c.d-1][0]]}"><img crossorigin="anonymous" loading="lazy" decoding="async" src="${creatureSpriteUrl(c)}" alt="" onload="applySpriteBgColor(this,${c.d},${c.s?1:0})" onerror="fallbackCreatureSprite(this,${c.d},${c.s?1:0})"></div></div>
+    <b>${monNameHtml(c)} ${genderBadge(c)}${c.nh?ownDot(c.had):""}</b>
+    <div class="ty">${tyi(c.d)}</div>
+    ${c.it&&IT[c.it]?`<small title="${esc(formatItemDescription(IT[c.it][2],IT[c.it][3]))}">🎒 ${IT[c.it][0]}</small>`:""}
+    <div style="width:100%;background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:5px 8px;display:flex;flex-direction:column;gap:4px">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px">
+        <b style="color:var(--ac);font-size:13.5px">Nv ${c.lv}</b>
+        <b style="font-size:11.5px;color:var(--tx)">${c.xp||0}/${xn(c.lv)} XP</b>
+      </div>
+      <div class="bar" style="height:9px"><i style="width:${x}%"></i></div>
+    </div>
+    ${adm()?`<div class="adm"><button class="b" title="Diminuir 10 níveis" onclick="event.stopPropagation();lvl('${w}',${i},-10)">−10</button><button class="b" title="Diminuir 1 nível" onclick="event.stopPropagation();lvl('${w}',${i},-1)">−</button><button class="b" title="Aumentar 1 nível" onclick="event.stopPropagation();lvl('${w}',${i},1)">+</button><button class="b" title="Aumentar 10 níveis" onclick="event.stopPropagation();lvl('${w}',${i},10)">+10</button></div>`:""}
+    ${evb(c,w,i)}
+    ${w=="box"?`<select onclick="event.stopPropagation()" onchange="eqP('box',${i},this.value)" style="width:100%;font-size:11px;padding:4px">${opts(["x","xm","w","dx","bx","gift","br","ev"],c.it)}</select>`:""}
+    ${w=="party"?`<div class="btn-row">${mainBtn(c,"party",i,"sec-b")}${c.mn?"":`<button class="b sec-b" onclick="event.stopPropagation();store(${i})">Guardar</button>`}</div>`:`<div class="btn-row"><button class="b" onclick="event.stopPropagation();take(${i})"${S.party.length>=6?" disabled":""}>Transferir</button></div>`}
+  </div>`
+}
+
+const boxRarityValue=c=>c&&c.t==="mon"&&isMega(c.d)?5:Math.max(0,Math.floor(Number(c&&c.r)||0));
+
+function sortBoxList(list,mode){
+  const mapped=list.map((c,i)=>({c,i}));
+  if(mode=="level")return mapped.sort((a,b)=>(b.c.lv||1)-(a.c.lv||1)||(b.c.xp||0)-(a.c.xp||0)||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
+  if(mode=="shiny")return mapped.sort((a,b)=>(b.c.s?1:0)-(a.c.s?1:0)||(a.c.d||9999)-(b.c.d||9999)||(b.c.lv||1)-(a.c.lv||1)||a.i-b.i);
+  if(mode=="fey")return mapped.sort((a,b)=>(b.c.fey?1:0)-(a.c.fey?1:0)||(a.c.d||9999)-(b.c.d||9999)||(b.c.lv||1)-(a.c.lv||1)||a.i-b.i);
+  if(mode=="alpha")return mapped.sort((a,b)=>(N[a.c.d-1]||"").localeCompare(N[b.c.d-1]||"","pt-BR")||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
+  if(mode=="rarity")return mapped.sort((a,b)=>boxRarityValue(b.c)-boxRarityValue(a.c)||(b.c.lv||1)-(a.c.lv||1)||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
+  return mapped.sort((a,b)=>(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
+}
+
+function boxEgg(c,i){
+  const rarity=Math.max(0,Math.min(4,Math.floor(+c.r||0))),req=Math.max(1,+c.need||NEED[rarity]||4),progress=Math.max(0,Math.min(100,(+c.p||0)/req*100)),revealed=!!c.rv||S.va>Date.now();
+  let info="<small>Ovo misterioso</small>";
+  if(revealed)info=`<small style="color:${RC[rarity]}"><b>${esc(N[c.d-1]||"Pokémon")}</b> · ${RN[rarity]}</small>${tyi(c.d)}`;
+  else{const parts=[];if(S.vr>Date.now())parts.push(`<small style="color:${RC[rarity]}"><b>${RN[rarity]}</b></small>`);if(S.vt>Date.now())parts.push(tyi(c.d));if(parts.length)info=parts.join("")}
+  return`<div class="card box-egg-card" style="border-color:${RC[rarity]};cursor:default">${c.mn?'<span class="mn-tag">⭐ Main</span>':""}<span class="rar-tag" style="background:${RC[rarity]}">${RN[rarity]}</span><div style="font-size:42px;line-height:1.1;margin:8px 0">${eg(c)}</div>${info}<div style="width:100%;background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:5px 8px;display:flex;flex-direction:column;gap:4px"><b style="font-size:12px">🥚 Aquecimento: ${c.p||0}/${req}</b><div class="bar" style="height:9px"><i style="width:${progress}%"></i></div></div><button class="b" onclick="event.stopPropagation();take(${i})"${S.party.length>=6?" disabled":""}>🥚 Transferir Ovo para Party</button></div>`;
+}
+function boxItem(c,i){if(c&&c.t==="egg")return boxEgg(c,i);if(c&&c.t==="mon")return mon(c,i,"box");return'<div class="card" style="cursor:default"><b>⚠ Registro não identificado</b><small>Este registro não pode ser transferido.</small></div>'}
+
+function renderBox(){
+  if(!$("B").classList.contains("on"))return;
+  const q=($("BXQ")?.value||"").trim().toLowerCase(),f=$("BXF")?.value||"all",sMode=$("BXS")?.value||"dex",onlyDup=!!$("BX_DUP")?.checked,counts={};
+  if(onlyDup)[...S.party,...S.box].forEach(c=>{if(c&&c.t=="mon")counts[c.d]=(counts[c.d]||0)+1});
+  const a=sortBoxList(S.box,sMode).filter(({c})=>{
+    const name=(N[c.d-1]||"").toLowerCase(),num=String(c.d),rarity=boxRarityValue(c);
+    return(!q||name.includes(q)||num.includes(q.replace(/^#/,"")))&&(f=="all"||(f=="common"&&rarity==0)||(f=="uncommon"&&rarity==1)||(f=="rare"&&rarity==2)||(f=="epic"&&rarity==3)||(f=="legend"&&rarity==4)||(f=="mega"&&c.t==="mon"&&isMega(c.d))||(f=="shiny"&&c.s)||(f=="fey"&&c.fey))&&(!onlyDup||counts[c.d]>1)
+  });
+  const mi=S.box.findIndex(c=>c&&c.mn);
+  if(mi>=0){const k=a.findIndex(x=>x.i===mi);if(k>=0)a.splice(k,1);a.unshift({c:S.box[mi],i:mi})}
+  const cap=S.boxCap||100,tiers=[250,500,750,1000,1500,2000],costs=[1000,1500,2000,2500,3000,3500],pokemonCount=S.box.filter(c=>c&&c.t==="mon").length,eggCount=S.box.filter(c=>c&&c.t==="egg").length;
+  const next=tiers.findIndex(v=>v>cap),el=$("BOX_CAPACITY");
+  if(el)el.innerHTML=`<b>📦 Box: ${pokemonCount} Pokémon${eggCount?` · ${eggCount} ovo${eggCount===1?"":"s"}`:""} (${S.box.length}/${cap} espaços)</b>${next>=0?`<button class="b sec-b" onclick="upgradeBoxCapacity()"${S.co<costs[next]?" disabled":""}>⬆️ Aumentar para ${tiers[next]} · 🪙 ${costs[next]}</button>`:`<span class="mut">✓ Capacidade máxima</span>`}`;
+  $("box").innerHTML=a.length?a.map(({c,i})=>boxItem(c,i)).join(""):'<p class="mut">Nenhum Pokémon encontrado.</p>';
+}
+
+function renderHeader(){
+  if(typeof admRefreshAccess==="function")admRefreshAccess();
+  const readyOffers=(S.tr||[]).filter(t=>Date.now()>=t.end).length;
+  const isAdminName=adminNameCandidate(),isAdm=adm();
+  const tName=(S.name||"").trim()||"Pokémon Explorers";
+  $("pc").textContent=`(${S.party.length}/6)`;
+  $("tsc").textContent=(S.tr||[]).length?`(${S.tr.length}/${maxTradeSlots()}${readyOffers?" 🔔":""})`:"";
+  document.title=tName;
+  $("TN").textContent=S.name||"";
+  $("AB").textContent=isAdm?"🛡️":"";
+  $("AT").hidden=!isAdm;
+  $("AT").style.display=isAdm?"":"none";
+  $("A").hidden=!isAdm;
+  if(!isAdm&&$("A").classList.contains("on"))$("L").click();
+  $("CO").textContent=S.co;
+  if($("TLV"))$("TLV").textContent=`Nv ${S.tlv||1}`;
+  if($("TLX"))$("TLX").textContent=`(${S.txp||0}/${trainerXn(S.tlv||1)})`;
+  const mxEn=maxEnergy();
+  if(S.en>mxEn)S.en=mxEn;
+  $("EN").textContent=`${S.en}/${mxEn}`;
+  $("ENT").textContent=(S.enMaxExp>Date.now())?`(+${S.enMaxBonus} · ${fmt(S.enMaxExp-Date.now())})`:"";
+}
+
+function labEggChanceData(){
+  const bonus=Math.max(0,Number(tb("r")||0)+(S.bu>Date.now()?20:0));
+  const cutoffs=[46+bonus,16+bonus*.5,6+bonus*.12,1].map(x=>Math.max(0,Math.min(100,x)));
+  for(let i=1;i<cutoffs.length;i++)cutoffs[i]=Math.min(cutoffs[i],cutoffs[i-1]);
+  const rarity=[100-cutoffs[0],cutoffs[0]-cutoffs[1],cutoffs[1]-cutoffs[2],cutoffs[2]-cutoffs[3],cutoffs[3]].map(x=>Math.max(0,x));
+  const shiny=Math.max(0,Math.min(100,1+Number(tb("s")||0)));
+  const fey=(100-shiny)*.01;
+  return{rarity,shiny,fey,rarityBonus:bonus,shinyBonus:Number(tb("s")||0)};
+}
+function renderLabChanceLegend(){
+  const el=$("LB_CHANCES");if(!el)return;
+  const p=labEggChanceData(),fmtChance=n=>`${n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}%`;
+  el.innerHTML=`<h3>📊 Chances dos ovos</h3><div class="lab-chance-grid">${["Comum","Incomum","Raro","Épico","Lendário"].map((name,i)=>`<div class="lab-chance-item" style="--egg-rarity:${RC[i]}"><span>${name}</span><b>${fmtChance(p.rarity[i])}</b></div>`).join("")}<div class="lab-chance-item shiny"><span>✨ Shiny</span><b>${fmtChance(p.shiny)}</b></div><div class="lab-chance-item fey"><span>Fey</span><b>${fmtChance(p.fey)}</b></div></div><small>Probabilidades atuais na geração/eclosão. Bônus de raridade (não afeta Lendários): +${p.rarityBonus}%${p.shinyBonus?` · Bônus Shiny: +${p.shinyBonus}%`:""}. Shiny e Fey não podem ocorrer juntos.</small>`;
+}
+
+function renderLab(){
+  if(!$("L").classList.contains("on"))return;
+  const nowR=Date.now(),allVis=S.va>nowR,showTy=S.vt>nowR,showRa=S.vr>nowR,ownedLab=ownedSpecies();
+  $("lab").innerHTML=S.lab.map((e,i)=>{
+    if(e.a)return`<div class="card empty">Adotado</div>`;
+    const rev=e.rv||allVis;
+    let info="<small>Ovo misterioso</small>";
+    if(rev)info=`<small style="color:${RC[e.r]}"><b>${N[e.d-1]}</b>${ownDot(ownedLab.has(isMega(e.d)?MEGA_BASE[e.d]:e.d))} · ${RN[e.r]}</small>${tyi(e.d)}`;
+    else{
+      const parts=[];
+      if(showRa)parts.push(`<small style="color:${RC[e.r]}"><b>${RN[e.r]}</b></small>`);
+      if(showTy)parts.push(tyi(e.d));
+      if(parts.length)info=parts.join("");
+    }
+    return`<div class="card" style="cursor:default">${eg(e)}${info}${!rev&&vk()?`<button class="b sec-b" onclick="reveal(${i})">🔍 Revelar</button>`:""}<button class="b" onclick="adopt(${i})"${S.party.length>=6?" disabled":""}>Adotar</button></div>`;
+  }).join("");
+  const cap=S.labCap||3;
+  $("LB_UPG").innerHTML=cap<6?`<button class="b sec-b" onclick="upgradeLabSlots()"${S.co<labSlotCost()?" disabled":""}>➕ Slot (${cap}/6) · 🪙 ${labSlotCost()}</button>`:`<span class="mut">✓ Máx. 6</span>`;
+  const labItems=[...Object.keys(S.inv).filter(k=>S.inv[k]>0&&IT[k]&&IT[k][2]=="b").map(k=>`<button class="b" onclick="boost('${k}')">✨ ${IT[k][0]} (×${S.inv[k]})</button>`),...Object.keys(S.inv).filter(k=>S.inv[k]>0&&IT[k]&&IT[k][2]=="z").map(k=>`<button class="b" onclick="revealAll('${k}')">🔮 ${IT[k][0]} (×${S.inv[k]})</button>`)];
+  $("LB_IT").innerHTML=labItems.join("");
+  renderLabChanceLegend();
+  $("BU").textContent=S.bu>Date.now()?"✨ Boost de raridade: "+fmt(S.bu-Date.now()):"";
+  const rstCost=getResetLabCost(),rstBtn=$("RST_BTN");
+  if(rstBtn){
+    const rem=S.labRstExp&&S.labRstExp>Date.now()?` · ${fmt(S.labRstExp-Date.now())}`:"";
+    rstBtn.textContent=`🔄 Renovar (🪙 ${rstCost}${rem})`;
+    rstBtn.disabled=S.co<rstCost;
+  }
+}
+
+function renderParty(){
+  if(!$("P").classList.contains("on"))return;
+  $("ORD_BTN").textContent=REORDER_MODE?"✓ Concluir":"↕️ Reordenar";
+  $("ORD_MSG").textContent=REORDER_MODE?(ORD_PICK>=0?`Slot #${ORD_PICK+1} selecionado. Toque no destino.`:"Toque em dois slots para trocar."):"";
+  $("party").innerHTML=Array.from({length:6},(_,i)=>{
+    const c=S.party[i];
+    if(!c||typeof c!=="object"||(c.t!=="egg"&&c.t!=="mon"))return`<div class="card empty">Slot vazio</div>`;
+    const onClk=REORDER_MODE?`onclick="swapParty(${i})"`:`onclick="play(${i})"`;
+    const selCls=REORDER_MODE&&ORD_PICK===i?" sel-ord":"";
+    if(c.t=="egg"){
+      const req=c.need||NEED[c.r]||4,pct=Math.min(100,((c.p||0)/req)*100);
+      return`<div class="card${selCls}${c.mn?" is-main":""}" ${onClk}>${c.mn?'<span class="mn-tag">⭐ Main</span>':""}${eg(c)}<div style="width:100%;background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:5px 8px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><b style="color:var(--ac)">Ovo</b><b style="color:var(--tx)">${c.p||0}/${req} XP</b></div><div class="bar" style="height:9px"><i style="width:${pct}%"></i></div></div>${REORDER_MODE?`<small>Slot ${i+1}</small>`:`<button class="b">🔥 Aquecer</button>${adm()?`<button class="b ok-b" onclick="event.stopPropagation();hatch(${i})">⚡ Eclodir</button>`:""}`}</div>`;
+    }
+    return mon(c,i,"party").replace('<div class="card',`<div class="card${selCls}`).replace(`onclick="play(${i})"`,onClk);
+  }).join("");
+}
+
+// Fey: aplica a máscara de galáxia no formato exato de cada sprite (usa o próprio sprite como mask-image).
+(function feyGalaxyMask(){
+  const sync=w=>{const img=w.querySelector("img");const src=img&&img.getAttribute("src");if(!src){w.style.removeProperty("--fey-mask");return}const v=`url("${new URL(src,location.href).href.replace(/"/g,"%22")}")`;if(w.style.getPropertyValue("--fey-mask")!==v)w.style.setProperty("--fey-mask",v)};
+  const scan=root=>{if(!root||root.nodeType!==1)return;if(root.classList.contains("fey-sprite-wrap"))sync(root);root.querySelectorAll(".fey-sprite-wrap").forEach(sync)};
+  const start=()=>{scan(document.body);new MutationObserver(list=>{for(const m of list){if(m.type==="childList")m.addedNodes.forEach(scan);else{const t=m.target,w=t.classList&&t.classList.contains("fey-sprite-wrap")?t:t.closest&&t.closest(".fey-sprite-wrap");if(w)sync(w)}}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src","class"]})};
+  document.body?start():document.addEventListener("DOMContentLoaded",start);
+})();
