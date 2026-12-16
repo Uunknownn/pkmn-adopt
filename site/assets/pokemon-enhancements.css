@@ -160,3 +160,8 @@
 .cauldron-recipe-list{display:grid;gap:8px;margin:12px 0}.cauldron-recipe-choice{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1.5px solid var(--bd,#d1d5db);border-radius:12px;background:var(--bg,#f8fafc);cursor:pointer}.cauldron-recipe-choice:has(input:checked){border-color:#8b5cf6;background:rgba(139,92,246,.1)}.cauldron-recipe-choice input{margin-top:4px;accent-color:#7c3aed}.cauldron-recipe-choice span{display:grid;gap:4px}.cauldron-recipe-choice small{line-height:1.4;color:var(--mut,#64748b)}
 .cauldron-recipe-modal>footer{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}.cauldron-active-recipe{max-width:760px;margin:8px auto;padding:8px 12px;border:1px solid #a78bfa;border-radius:10px;background:rgba(139,92,246,.1);text-align:center;font-size:13px}
 @media(max-width:520px){.cauldron-recipe-modal{padding:14px}.cauldron-recipe-modal>footer>*{flex:1}.cauldron-recipe-choice{padding:9px}}
+
+/* v1.12: Bag ocupa uma linha inteira do menu de abas, com cor de destaque da paleta */
+nav{grid-auto-flow:row dense}
+nav button[data-t="MO"]{grid-column:1/-1;font-size:15px;letter-spacing:.2px}
+nav button[data-t="MO"]:not(.on){background:var(--r4);color:#fff;border-color:#00000040;box-shadow:0 3px 10px #d9770647}

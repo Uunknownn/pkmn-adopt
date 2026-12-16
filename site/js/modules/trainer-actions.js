@@ -42,7 +42,7 @@ function upd(){
   if(men){
     const lowE=S.en<=Math.ceil(mxEn*.2);
     men.className=S.en<=0?"empty":(lowE?"low":"");
-    const energyStatus=S.en<=0?"Sem energia — aguarde recuperar ou use um item de ⚡":(lowE?"Energia baixa":"");
+    const energyStatus=S.en<mxEn*.1?"Energia abaixo de 10% — visite a 🏨 Pousada ou use itens de ⚡ para recuperar energia":(lowE?"Energia baixa":"");
     men.innerHTML=`<b class="trainer-energy-value">${S.en}/${mxEn}</b><br><span>⚡ Energia do Treinador</span>${energyStatus?`<small class="trainer-energy-status">${energyStatus}</small>`:""}`;
   }
   const btn=$("ACT_BTN");
