@@ -155,3 +155,11 @@ function renderParty(){
     return mon(c,i,"party").replace('<div class="card',`<div class="card${selCls}`).replace(`onclick="play(${i})"`,onClk);
   }).join("");
 }
+
+// Fey: aplica a máscara de galáxia no formato exato de cada sprite (usa o próprio sprite como mask-image).
+(function feyGalaxyMask(){
+  const sync=w=>{const img=w.querySelector("img");const src=img&&img.getAttribute("src");if(!src){w.style.removeProperty("--fey-mask");return}const v=`url("${new URL(src,location.href).href.replace(/"/g,"%22")}")`;if(w.style.getPropertyValue("--fey-mask")!==v)w.style.setProperty("--fey-mask",v)};
+  const scan=root=>{if(!root||root.nodeType!==1)return;if(root.classList.contains("fey-sprite-wrap"))sync(root);root.querySelectorAll(".fey-sprite-wrap").forEach(sync)};
+  const start=()=>{scan(document.body);new MutationObserver(list=>{for(const m of list){if(m.type==="childList")m.addedNodes.forEach(scan);else{const t=m.target,w=t.classList&&t.classList.contains("fey-sprite-wrap")?t:t.closest&&t.closest(".fey-sprite-wrap");if(w)sync(w)}}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src","class"]})};
+  document.body?start():document.addEventListener("DOMContentLoaded",start);
+})();
