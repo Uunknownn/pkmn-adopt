@@ -251,7 +251,8 @@ function exploreAreaClick(id){
   if(S.en<EXP_CLICK_COST){s.events[id]={text:"Energia insuficiente para explorar.",detail:`São necessários ${EXP_CLICK_COST} ⚡.`,at:Date.now(),kind:"blocked"};save();renderExplore();toast(`⚡ São necessários ${EXP_CLICK_COST} de energia para explorar.`);return}
   S.en=Math.max(0,S.en-EXP_CLICK_COST);s.nextClickAt=Date.now()+1500;s.cooldownArea=id;exploreStartCooldownTicker();renderHeader();
   const roll=Math.random();
-  if(roll<.4){s.events[id]={text:"Você não encontrou nada desta vez.",at:Date.now(),kind:"empty"}}
+  if(roll<.32){s.events[id]={text:"Você não encontrou nada desta vez.",at:Date.now(),kind:"empty"}}
+  else if(roll<.4){const qty=exploreRandomInt(1,3);S.inv.sugar=(S.inv.sugar||0)+qty;s.events[id]={text:`🧊 Encontrou ${qty} Cubo${qty>1?"s":""} de Açúcar!`,detail:"Use no Mixer para turbinar seus Sucos de Frutas.",at:Date.now(),kind:"sugar"}}
   else if(roll<.6){const berry=["ba1","ba2","ba3","ba4"][exploreRandomInt(0,3)],qty=exploreRandomInt(1,10)*2;S.inv[berry]=(S.inv[berry]||0)+qty;s.events[id]={text:`🍓 Encontrou ${qty} ${IT[berry][0]}!`,at:Date.now(),kind:"berry"}}
   else if(roll<.7){const coins=exploreRandomInt(1,100)*2;S.co+=coins;s.events[id]={text:`🪙 Encontrou ${coins} moeda${coins>1?"s":""}!`,at:Date.now(),kind:"coin"}}
   else{

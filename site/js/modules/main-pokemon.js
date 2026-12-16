@@ -81,6 +81,7 @@ function renderCurrent(){
   if($("TG").classList.contains("on"))renderTallGrass();
   if($("EXP").classList.contains("on"))renderExplore();
   if($("CLD").classList.contains("on"))renderCauldron();
+  if($("MIX")&&$("MIX").classList.contains("on")&&typeof renderMixer==="function")renderMixer();
   if($("DU").classList.contains("on"))renderDuels();
   if($("INN").classList.contains("on"))renderInn();
   if($("PR").classList.contains("on"))premiumUi();

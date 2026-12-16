@@ -143,14 +143,15 @@ function bag(){
     seen.add(k);
     const t=IT[k][2],q=S.inv[k],u=sp(k);
     return`<div class="card" style="cursor:default;align-items:stretch;text-align:left">
-      <span><b>${t==="y"?`<span class="berry-label">${berrySpriteHtml(k)}${IT[k][0]}</span>`:IT[k][0]}</b> <small>×${q}</small><br><small>${formatItemDescription(t,IT[k][3])}</small></span>
+      <span><b>${t==="y"?`<span class="berry-label">${berrySpriteHtml(k)}${IT[k][0]}</span>`:t==="fj"?`<span class="berry-label"><span class="mixer-ico" aria-hidden="true">🧃</span>${IT[k][0]}</span>`:t==="sg"?`<span class="berry-label"><span class="mixer-ico" aria-hidden="true">🧊</span>${IT[k][0]}</span>`:IT[k][0]}</b> <small>×${q}</small><br><small>${formatItemDescription(t,IT[k][3])}</small></span>
       ${t==="gift"?`<button class="b ok-b" onclick="openGift('${k}')">🎁 Abrir Presente</button>`:""}
       ${t=="c"?`<select id="U${k}">${mopts("")}</select><button class="b" onclick="use('${k}')">Usar</button><small id="US${k}" style="font-size:14.5px;font-weight:700;color:var(--tx)"></small>`:""}
       ${t=="shz"?`<select id="SHZ_${k}">${mopts("")}</select><button class="b ok-b" onclick="useShinizer('${k}')">✨ Tornar Shiny</button><small id="SHZS_${k}" style="font-size:14.5px;font-weight:700;color:var(--tx)"></small>`:""}
       ${t=="en"?`<button class="b ok-b" onclick="useEnergyItem('${k}')">⚡ Consumir</button>`:""}
       ${t=="em"?`<button class="b" onclick="useEnergyItem('${k}')">🔋 Ativar</button>`:""}
       ${t=="z"?`<button class="b" onclick="revealAll('${k}')">Usar</button>`:""}
-      ${t=="y"?`<small>Selecione na janela de treino.</small>`:""}
+      ${t=="y"||t=="fj"?`<small>Selecione na janela de treino.</small>`:""}
+      ${t=="sg"?`<button class="b ok-b" onclick="openMixerTab()">🧃 Usar no Mixer</button>`:""}
       ${t=="b"?`<button class="b" onclick="boost('${k}')">Ativar</button>`:""}
       ${t=="v"?"<small>Use nos ovos do Laboratório.</small>":""}
       ${t=="ball"?"<small>Use durante uma batalha na aba Explorar.</small>":""}
@@ -183,6 +184,8 @@ function bag(){
     ["Poções",["potion"]],
     ["Pokébolas",["ball"]],
     ["Berries",["y"]],
+    ["Suco de Frutas",["fj"]],
+    ["Açúcar",["sg"]],
     ["Mega Stones",["mgs"]],
     ["Presentes",["gift"]],
     ["Tesouros",["g"]]

@@ -68,7 +68,7 @@ function upd(){
   }
   const enQuick=Object.keys(IT).filter(k=>IT[k][2]==="en"&&S.inv[k]>0).map(k=>`<button class="b ok-b" style="font-size:11.5px;padding:5px 8px" onclick="useEnergyItem('${k}')">⚡ ${IT[k][0]} (+${IT[k][3]}) ×${S.inv[k]}</button>`).join("");
   const shzQuick=(!e&&c.t==="mon"&&!c.s)?Object.keys(IT).filter(k=>IT[k][2]==="shz"&&S.inv[k]>0).map(k=>`<button class="b ok-b" style="font-size:11.5px;padding:5px 8px" onclick="useShinizerOnCurrent('${k}')">✨ ${IT[k][0]} ×${S.inv[k]}</button>`).join(""):"";
-  $("MI").innerHTML=(enQuick?`<div class="ap" style="justify-content:center;width:100%">${enQuick}</div>`:"")+(shzQuick?`<div class="ap" style="justify-content:center;width:100%">${shzQuick}</div>`:"")+(e?"":`<select onchange="eqP('party',cur,this.value)">${opts(["x","xm","w","dx","bx","gift","br","ev"],c.it)}</select><div class="berry-tools">${(()=>{const bKeys=Object.keys(IT).filter(k=>IT[k][2]=="y"&&S.inv[k]>0);return`<select aria-label="Berry para o próximo treino" onchange="setBerrySelection(this.value)"><option value="" ${!BERRY_SEL?"selected":""}>— Sem berries —</option>`+bKeys.map(k=>`<option value="${k}" ${BERRY_SEL===k?"selected":""}>${IT[k][0]} ×${S.inv[k]} (+${IT[k][3]} XP)</option>`).join("")+`</select>`})()}</div><button class="b dn-b" onclick="rel()">Soltar</button>`);
+  $("MI").innerHTML=(enQuick?`<div class="ap" style="justify-content:center;width:100%">${enQuick}</div>`:"")+(shzQuick?`<div class="ap" style="justify-content:center;width:100%">${shzQuick}</div>`:"")+(e?"":`<select onchange="eqP('party',cur,this.value)">${opts(["x","xm","w","dx","bx","gift","br","ev"],c.it)}</select><div class="berry-tools">${(()=>{const bKeys=Object.keys(IT).filter(k=>(IT[k][2]=="y"||IT[k][2]=="fj")&&S.inv[k]>0).sort((a,b)=>(IT[a][2]=="fj")-(IT[b][2]=="fj")||IT[a][3]-IT[b][3]);return`<select aria-label="Berry para o próximo treino" onchange="setBerrySelection(this.value)"><option value="" ${!BERRY_SEL?"selected":""}>— Sem berries —</option>`+bKeys.map(k=>`<option value="${k}" ${BERRY_SEL===k?"selected":""}>${IT[k][2]=="fj"?"🧃 Suco de Frutas":IT[k][0]} ×${S.inv[k]} (+${IT[k][3]} XP)</option>`).join("")+`</select>`})()}</div><button class="b dn-b" onclick="rel()">Soltar</button>`);
 }
 
 function setBerrySelection(id){BERRY_SEL=id||"";if(cur>=0&&S.party[cur])upd()}
@@ -320,5 +320,6 @@ document.querySelectorAll('nav button,[data-t="MO"],[data-t="TR"]').forEach(b=>b
   else if(t=="PR"){premiumUi()}
   else if(t=="INN")renderInn();
   else if(t=="CLD")renderCauldron();
+  else if(t=="MIX")renderMixer();
   else if(t=="A")fillAdm();
 });

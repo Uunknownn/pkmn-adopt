@@ -21,6 +21,12 @@ ITEM_CATALOG_DATA.descriptionTemplates.d="Equipe para conseguir #% mais itens na
 ITEM_CATALOG_DATA.descriptionTemplates.caur="Aumenta a quantidade de Berries e Moedas (apenas) obtidas no caldeirão em #%";
 ITEM_CATALOG_DATA.descriptionTemplates.caus="Aumenta a chance de obter uma Mega Stone em #%";
 
+// Mixer (v1.19): Cubo de Açúcar (categoria Açúcar, sem variantes) e Suco de Frutas (categoria própria, funciona como berry).
+if(!ITEM_CATALOG_DATA.items.sugar)ITEM_CATALOG_DATA.items.sugar={name:"Cubo de Açúcar",price:0,type:"sg",value:10,storeFlag:1,sellPrice:15};
+ITEM_CATALOG_DATA.typeDescriptions.sg="Açúcar";ITEM_CATALOG_DATA.typeDescriptions.fj="Suco de Frutas";
+ITEM_CATALOG_DATA.descriptionTemplates.sg="Use no Mixer: +#% de XP no Suco de Frutas por cubo (máx. 5 por suco)";
+ITEM_CATALOG_DATA.descriptionTemplates.fj="+# XP adicional ao treinar (funciona como uma berry)";
+
 const IT=Object.fromEntries(Object.entries(ITEM_CATALOG_DATA.items).map(([id,item])=>{
   const row=[item.name,item.price,item.type,item.value];
   if(Object.prototype.hasOwnProperty.call(item,"storeFlag"))row[4]=item.storeFlag;
@@ -30,6 +36,10 @@ const IT=Object.fromEntries(Object.entries(ITEM_CATALOG_DATA.items).map(([id,ite
 const BERRY_SPRITE_BY_ID=ITEM_CATALOG_DATA.berries.spriteSlugs;
 const berrySpriteUrl=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${BERRY_SPRITE_BY_ID[id]||"cheri"}-berry.png`;
 const berrySpriteHtml=(id,cls="berry-sprite")=>`<img class="${cls}" src="${berrySpriteUrl(id)}" alt="${IT[id]?.[0]||"Berry"}" loading="lazy" onerror="this.style.display='none'">`;
+const JUICE_RE=/^fj(\d+)$/;
+function juiceId(xp){return"fj"+Math.max(1,Math.floor(Number(xp)||1))}
+function ensureJuiceItem(id){const m=JUICE_RE.exec(String(id||""));if(!m)return false;const xp=Number(m[1]);if(!IT[id])IT[id]=[`Suco de Frutas (+${xp} XP)`,0,"fj",xp,1,3];return true}
+Object.keys(S.inv||{}).forEach(ensureJuiceItem);
 Object.entries(S.ci||{}).forEach(([id,row])=>{if(!Object.prototype.hasOwnProperty.call(IT,id))IT[id]=row});
 for(const legacy of ["dg_en1","dg_en2"]){
   const qty=Math.max(0,Math.floor(S.inv[legacy]||0));

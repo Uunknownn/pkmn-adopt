@@ -148,7 +148,10 @@ function dungeonRollItemEvent(e,index,cfg){
   }
   if(index<totalDrops+extraBerryRolls){
     const pool=df>=10?["ba4","ba5","ba6","bd1","bd2","bd3"]:df>=8?["ba3","ba4","ba5","ba6","bd1","bd2"]:df>=6?["ba2","ba3","ba4","ba5","ba6"]:df>=4?["ba1","ba2","ba3","ba4"]:["ba1","ba2","ba3"];
-    const id=pool[Math.floor(Math.pow(Math.random(),1.35/(1+scarcity*.35))*pool.length)],qty=Math.max(1,Math.round((1+Math.floor(Math.random()*(1+Math.ceil(df/3))))*teamFactor));return dungeonAddItem(e,id,qty);
+    const id=pool[Math.floor(Math.pow(Math.random(),1.35/(1+scarcity*.35))*pool.length)],qty=Math.max(1,Math.round((1+Math.floor(Math.random()*(1+Math.ceil(df/3))))*teamFactor));const berryGot=dungeonAddItem(e,id,qty);
+    // v1.19: Cubos de Açúcar (exclusivos de Dungeons e Explorar)
+    const sugarGot=Math.random()<Math.min(.35,.10+df*.02)?dungeonAddItem(e,"sugar",Math.max(1,Math.round((1+Math.floor(Math.random()*2))*teamFactor))):false;
+    return berryGot||sugarGot;
   }
   if(index===totalDrops+extraBerryRolls){const chance=Math.min(.02,.01+((Math.max(1,Math.min(10,df))-1)/9)*.01);return Math.random()<chance?dungeonAddItem(e,"mg1",1):false}
   if(index===totalDrops+extraBerryRolls+1){const chance=Math.min(.9,(.16+df*.07+(m>=10?.20:m>=2?.08:0))*(1+scarcity*.35));return Math.random()<chance?dungeonAddItem(e,rollValuable(df,e.du),1):false}

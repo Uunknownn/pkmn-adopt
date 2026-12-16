@@ -111,6 +111,24 @@ function updatePartyXpOnly(){
   }
 }
 
+// v1.19: cada ovo da Party recebe 1 clique automático a cada 2 segundos (sem custo de energia)
+function processPartyEggTicks(ticks,silent=false){
+  if(ticks<=0||!S.party||!S.party.length)return 0;
+  let hatched=0;const msgs=[];
+  for(let idx=0;idx<S.party.length;idx++){
+    const c=S.party[idx];if(!c||c.t!="egg")continue;
+    const req=c.need||NEED[c.r]||4;
+    c.p=Math.min(req,(c.p||0)+ticks);
+    if(c.p>=req){
+      const n=born(c),hXp=10+Math.floor(Math.random()*11);gain(n,hXp);gainTrainerXp(hXp);S.party[idx]=n;S.co+=10;hatched++;
+      const m=`🎉 Nasceu ${n.fey?"Fey ":""}${n.s?"✨ ":""}${N[n.d-1]} (${RN[n.r]})! +${hXp} XP`;msgs.push(m);
+      if(cur===idx&&$("MS"))$("MS").textContent=m;
+    }
+  }
+  if(hatched)toast(hatched===1?msgs[0]:`🎉 ${hatched} ovos chocaram na Party!`);
+  return hatched;
+}
+
 function processPartyMinutes(ticks,silent=false){
   if(ticks<=0||!S.party||!S.party.length)return;
   const onPartyTab=$("P")&&$("P").classList.contains("on");
@@ -120,10 +138,7 @@ function processPartyMinutes(ticks,silent=false){
       const c=S.party[idx];if(!c)continue;
       S.co++;S.st.w++;
       if(c.t=="egg"){
-        c.p=(c.p||0)+1;const req=c.need||NEED[c.r]||4;
-        if(c.p>=req){
-          const n=born(c),hXp=10+Math.floor(Math.random()*11);gain(n,hXp);gainTrainerXp(hXp);S.party[idx]=n;S.co+=10;hatched++;
-        }
+        // v1.19: ovos agora recebem 1 clique automático a cada 2s (processPartyEggTicks)
       }else{
         let bx=0;
         if(BERRY_SEL&&IT[BERRY_SEL]&&S.inv[BERRY_SEL]>0){bx=IT[BERRY_SEL][3];S.inv[BERRY_SEL]--;if(S.inv[BERRY_SEL]<=0)BERRY_SEL=""}

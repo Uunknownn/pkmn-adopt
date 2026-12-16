@@ -18,6 +18,14 @@ else{
     processPartyXmSeconds(offlineXmSecs);
   }
 }
+if(!S.lastEggTick||typeof S.lastEggTick!=="number")S.lastEggTick=Date.now();
+else{
+  const offlineEggTicks=Math.min(302400,Math.floor((Date.now()-S.lastEggTick)/2000));
+  if(offlineEggTicks>0){
+    S.lastEggTick+=offlineEggTicks*2000;
+    processPartyEggTicks(offlineEggTicks,true);
+  }
+}
 if(!S.lastAutoTick||typeof S.lastAutoTick!=="number")S.lastAutoTick=Date.now();
 else{
   const offlineTicks=Math.min(10080,Math.floor((Date.now()-S.lastAutoTick)/60000));
@@ -115,6 +123,19 @@ setInterval(()=>{
     if(processPartyXmSeconds(xmSecs)){
       if($("P").classList.contains("on")&&!REORDER_MODE)updatePartyXpOnly();
       else if($("P").classList.contains("on"))renderParty();
+      if(cur>=0&&S.party[cur])upd();
+      save();
+    }
+  }
+
+  // Clique automático nos ovos da Party (1 a cada 2s)
+  if(now-S.lastEggTick>=2000){
+    const eggTicks=Math.min(302400,Math.floor((now-S.lastEggTick)/2000));
+    S.lastEggTick+=eggTicks*2000;
+    if(S.party&&S.party.some(c=>c&&c.t=="egg")){
+      const hatchedNow=processPartyEggTicks(eggTicks);
+      if($("P").classList.contains("on")&&!REORDER_MODE)preserveUiState(renderParty);
+      if(hatchedNow)renderHeader();
       if(cur>=0&&S.party[cur])upd();
       save();
     }
