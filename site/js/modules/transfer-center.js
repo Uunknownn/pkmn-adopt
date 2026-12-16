@@ -11,7 +11,7 @@ function tcMonOpts(sel){
   S.party.forEach((c,i)=>c&&c.t==="mon"&&a.push(["p:"+i,c]));
   S.box.forEach((c,i)=>c&&c.t==="mon"&&a.push(["b:"+i,c]));
   a.sort(([,x],[,y])=>(x.d||9999)-(y.d||9999)||(y.lv||1)-(x.lv||1));
-  return '<option value="">— Escolher Pokémon —</option>'+a.map(([v,c])=>`<option value="${v}"${v===sel?" selected":""}>${dexLabel(c)} ${v[0]==="p"?"Party":"Box"} · ${c.fey?"💢 Fey ":""}${c.s?"✨ ":""}${N[c.d-1]} (${ensureGender(c)}) Nv ${c.lv}${c.it&&IT[c.it]?` [${IT[c.it][0]}]`:""}</option>`).join("");
+  return '<option value="">— Escolher Pokémon —</option>'+a.map(([v,c])=>`<option value="${v}"${v===sel?" selected":""}>${dexLabel(c)} ${v[0]==="p"?"Party":"Box"} · ${c.fey?"Fey ":""}${c.s?"✨ ":""}${N[c.d-1]} (${ensureGender(c)}) Nv ${c.lv}${c.it&&IT[c.it]?` [${IT[c.it][0]}]`:""}</option>`).join("");
 }
 function tcXorCipher(bytes, keyStr){
   const k=[];

@@ -221,4 +221,4 @@ const sprUrl=(d,s)=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sp
 const creatureSpriteUrl=c=>sprUrl(c?.d,c?.s);
 function fallbackCreatureSprite(img,d,s){if(!img)return;const fallback=sprUrl(d,s);if(img.dataset.spriteFallback==="1"){if(img.id==="MSPR"){img.style.display="none";return}img.remove();return}img.dataset.spriteFallback="1";img.src=fallback}
 const rollFey=(isShiny=false)=>!isShiny&&Math.random()<0.01?1:0;
-const monNameHtml=c=>{const n=N[c.d-1]||"Pokémon",isFey=!!c.fey,isShiny=!isFey&&!!c.s,shown=isFey?`Fey ${n}`:isShiny?`Shiny ${n}`:n,cls=isFey?(isShiny?"fey-shiny-name":"fey-name"):isShiny?"shiny-name":"",icons=(isFey?"💢 ":"")+(isShiny?"✨ ":"");return`${icons}${cls?`<span class="${cls}"${isShiny?` title="Shiny"`:""}>${shown}</span>`:shown}`};
+const monNameHtml=c=>{const n=N[c.d-1]||"Pokémon",isFey=!!c.fey,isShiny=!isFey&&!!c.s,shown=isFey?`Fey ${n}`:isShiny?`Shiny ${n}`:n,cls=isFey?(isShiny?"fey-shiny-name":"fey-name"):isShiny?"shiny-name":"",icons=(isShiny?"✨ ":"");return`${icons}${cls?`<span class="${cls}"${isShiny?` title="Shiny"`:""}>${shown}</span>`:shown}`};

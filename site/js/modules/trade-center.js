@@ -146,7 +146,7 @@ function legOpts(sel,onlyDup=false){
   S.party.forEach((c,i)=>isLegendMon(c)&&(!onlyDup||counts[c.d]>1)&&a.push(["p:"+i,c]));
   S.box.forEach((c,i)=>isLegendMon(c)&&(!onlyDup||counts[c.d]>1)&&a.push(["b:"+i,c]));
   a.sort(([,x],[,y])=>(x.d||9999)-(y.d||9999)||(y.lv||1)-(x.lv||1));
-  return'<option value="">— Escolher Lendário —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"💢 Fey ":""}${c.s?"✨ ":""}${N[c.d-1]} Nv ${c.lv}${c.it&&IT[c.it]?` [${IT[c.it][0]}]`:""}</option>`).join("");
+  return'<option value="">— Escolher Lendário —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"Fey ":""}${c.s?"✨ ":""}${N[c.d-1]} Nv ${c.lv}${c.it&&IT[c.it]?` [${IT[c.it][0]}]`:""}</option>`).join("");
 }
 function rollEggFavoringMissing(){
   const owned=ownedSpecies();
