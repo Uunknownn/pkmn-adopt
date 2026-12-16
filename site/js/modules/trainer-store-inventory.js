@@ -31,29 +31,7 @@ function trainer(){
     <h3>Aparência</h3>
     <div class="ap">
       <select onchange="setTheme('skin',this.value)">
-        <option value="auto"${thm.skin=="auto"?" selected":""}>Automático</option>
-        <option value="light"${thm.skin=="light"?" selected":""}>Claro</option>
-        <option value="dark"${thm.skin=="dark"?" selected":""}>Escuro</option>
-        <option value="ocean"${thm.skin=="ocean"?" selected":""}>Oceano</option>
-        <option value="forest"${thm.skin=="forest"?" selected":""}>Floresta</option>
-        <option value="royal"${thm.skin=="royal"?" selected":""}>Real</option>
-        <option value="sunset"${thm.skin=="sunset"?" selected":""}>Pôr do Sol</option>
-        <option value="sakura"${thm.skin=="sakura"?" selected":""}>Sakura</option>
-        <option value="midnight"${thm.skin=="midnight"?" selected":""}>Meia-noite (escuro)</option>
-        <option value="volcano"${thm.skin=="volcano"?" selected":""}>Vulcânico (escuro)</option>
-        <option value="aurora"${thm.skin=="aurora"?" selected":""}>Aurora (escuro)</option>
-        <option value="obsidian"${thm.skin=="obsidian"?" selected":""}>Obsidiana (escuro)</option>
-        <option value="cyberpunk"${thm.skin=="cyberpunk"?" selected":""}>Cyberpunk (escuro)</option>
-        <option value="abyss"${thm.skin=="abyss"?" selected":""}>Abissal (escuro)</option>
-        <option value="crimson"${thm.skin=="crimson"?" selected":""}>Carmesim (escuro)</option>
-        <option value="pokeball"${thm.skin=="pokeball"?" selected":""}>Poké Bola (vermelho e branco)</option>
-        <option value="pikachu"${thm.skin=="pikachu"?" selected":""}>Pikachu (amarelo e preto)</option>
-        <option value="bulbasaur"${thm.skin=="bulbasaur"?" selected":""}>Bulbasaur (verde e azul)</option>
-        <option value="charmander"${thm.skin=="charmander"?" selected":""}>Charmander (laranja e creme)</option>
-        <option value="squirtle"${thm.skin=="squirtle"?" selected":""}>Squirtle (azul e creme)</option>
-        <option value="lavender"${thm.skin=="lavender"?" selected":""}>Lavanda</option>
-        <option value="mint"${thm.skin=="mint"?" selected":""}>Menta</option>
-        <option value="custom"${thm.skin=="custom"?" selected":""}>Personalizado</option>
+        <optgroup label="Básicos"><option value="auto"${thm.skin=="auto"?" selected":""}>Automático</option><option value="light"${thm.skin=="light"?" selected":""}>Claro</option><option value="dark"${thm.skin=="dark"?" selected":""}>Escuro</option><option value="ocean"${thm.skin=="ocean"?" selected":""}>Oceano</option><option value="forest"${thm.skin=="forest"?" selected":""}>Floresta</option><option value="royal"${thm.skin=="royal"?" selected":""}>Real</option><option value="sunset"${thm.skin=="sunset"?" selected":""}>Pôr do Sol</option><option value="sakura"${thm.skin=="sakura"?" selected":""}>Sakura</option><option value="lavender"${thm.skin=="lavender"?" selected":""}>Lavanda</option><option value="mint"${thm.skin=="mint"?" selected":""}>Menta</option></optgroup><optgroup label="Escuros"><option value="midnight"${thm.skin=="midnight"?" selected":""}>Meia-noite</option><option value="volcano"${thm.skin=="volcano"?" selected":""}>Vulcânico</option><option value="aurora"${thm.skin=="aurora"?" selected":""}>Aurora</option><option value="obsidian"${thm.skin=="obsidian"?" selected":""}>Obsidiana</option><option value="cyberpunk"${thm.skin=="cyberpunk"?" selected":""}>Cyberpunk</option><option value="abyss"${thm.skin=="abyss"?" selected":""}>Abissal</option><option value="crimson"${thm.skin=="crimson"?" selected":""}>Carmesim</option></optgroup><optgroup label="✨ Pokémon (escuros)"><option value="gengar"${thm.skin=="gengar"?" selected":""}>Gengar (Sombra)</option><option value="umbreon"${thm.skin=="umbreon"?" selected":""}>Umbreon (Lua)</option><option value="rayquaza"${thm.skin=="rayquaza"?" selected":""}>Rayquaza (Céu)</option><option value="mewtwo"${thm.skin=="mewtwo"?" selected":""}>Mewtwo (Psíquico)</option><option value="lucario"${thm.skin=="lucario"?" selected":""}>Lucario (Aura)</option><option value="darkrai"${thm.skin=="darkrai"?" selected":""}>Darkrai (Pesadelo)</option></optgroup><optgroup label="🌌 Galáxias (escuros)"><option value="nebula"${thm.skin=="nebula"?" selected":""}>Nebulosa</option><option value="milkyway"${thm.skin=="milkyway"?" selected":""}>Via Láctea</option><option value="blackhole"${thm.skin=="blackhole"?" selected":""}>Buraco Negro</option><option value="andromeda"${thm.skin=="andromeda"?" selected":""}>Andrômeda</option></optgroup><optgroup label="🔥 Elementos (escuros)"><option value="inferno"${thm.skin=="inferno"?" selected":""}>Fogo (Inferno)</option><option value="tide"${thm.skin=="tide"?" selected":""}>Água (Maré)</option><option value="jungle"${thm.skin=="jungle"?" selected":""}>Planta (Selva)</option><option value="storm"${thm.skin=="storm"?" selected":""}>Elétrico (Tempestade)</option><option value="glacier"${thm.skin=="glacier"?" selected":""}>Gelo (Glacial)</option><option value="dragon"${thm.skin=="dragon"?" selected":""}>Dragão</option></optgroup><optgroup label="Pokémon (claros)"><option value="pokeball"${thm.skin=="pokeball"?" selected":""}>Poké Bola (vermelho e branco)</option><option value="pikachu"${thm.skin=="pikachu"?" selected":""}>Pikachu (amarelo e preto)</option><option value="bulbasaur"${thm.skin=="bulbasaur"?" selected":""}>Bulbasaur (verde e azul)</option><option value="charmander"${thm.skin=="charmander"?" selected":""}>Charmander (laranja e creme)</option><option value="squirtle"${thm.skin=="squirtle"?" selected":""}>Squirtle (azul e creme)</option></optgroup><option value="custom"${thm.skin=="custom"?" selected":""}>Personalizado</option>
       </select>
       <label class="appearance-toast-setting"><input type="checkbox" ${thm.hideToasts?"checked":""} onchange="setTheme('hideToasts',this.checked)"> Desativar todas as mensagens flutuantes</label>
       <select aria-label="Formato das bordas" onchange="setTheme('radius',this.value)">
