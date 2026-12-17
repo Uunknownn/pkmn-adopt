@@ -275,6 +275,20 @@ const TICKET_SHOP_CATALOG = [
     }
   },
   {
+    id: "breeder",
+    badge: "EQUIPAMENTO",
+    badgeBg: "#7c3aed",
+    borderColor: "#8b5cf6",
+    icon: "🥚",
+    title: "Breeder",
+    desc: "Equipamento para Pokémon: o Pokémon equipado coloca <b>2 ovos por vez</b> (em vez de 1) quando é colocado na aba <b>Breeding</b>.",
+    tickets: 50,
+    grant: () => {
+      S.inv["br1"] = (S.inv["br1"] || 0) + 1;
+      return "🥚 +1× Breeder adicionado ao seu Inventário! Equipe em um Pokémon antes de colocá-lo no Breeding.";
+    }
+  },
+  {
     id: "sugar_200",
     badge: "AÇÚCAR",
     badgeBg: "#0891b2",
@@ -331,17 +345,33 @@ const TICKET_SHOP_CATALOG = [
     }
   },
   {
-    id: "breeder",
-    badge: "EQUIPAMENTO",
-    badgeBg: "#7c3aed",
-    borderColor: "#8b5cf6",
-    icon: "🥚",
-    title: "Breeder",
-    desc: "Equipamento para Pokémon: o Pokémon equipado coloca <b>2 ovos por vez</b> (em vez de 1) quando é colocado na aba <b>Breeding</b>.",
-    tickets: 50,
+    id: "battle_booster_1",
+    badge: "PERMANENTE",
+    badgeBg: "#ea580c",
+    borderColor: "#f97316",
+    icon: "⚔️",
+    title: "Battle Booster I",
+    desc: "Aumenta <b>permanentemente em 50%</b> as recompensas de batalha (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer Pokémon selvagens na aba <b>Explorar</b>.",
+    tickets: 20,
+    owned: () => (S.battleBoost || 0) >= 50,
     grant: () => {
-      S.inv["br1"] = (S.inv["br1"] || 0) + 1;
-      return "🥚 +1× Breeder adicionado ao seu Inventário! Equipe em um Pokémon antes de colocá-lo no Breeding.";
+      S.battleBoost = Math.max(S.battleBoost || 0, 50);
+      return "⚔️ Battle Booster I ativado! Recompensas de batalha no Explorar +50%!";
+    }
+  },
+  {
+    id: "battle_booster_2",
+    badge: "PERMANENTE",
+    badgeBg: "#dc2626",
+    borderColor: "#ef4444",
+    icon: "🔥",
+    title: "Battle Booster II",
+    desc: "Aumenta <b>permanentemente em 100%</b> as recompensas de batalha (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer Pokémon selvagens na aba <b>Explorar</b>. Substitui o Battle Booster I.",
+    tickets: 30,
+    owned: () => (S.battleBoost || 0) >= 100,
+    grant: () => {
+      S.battleBoost = Math.max(S.battleBoost || 0, 100);
+      return "🔥 Battle Booster II ativado! Recompensas de batalha no Explorar +100%!";
     }
   }
 ];
@@ -522,6 +552,7 @@ function confirmTicketPixPayment(){
 
 // Evita gastar Tickets em compras que não teriam efeito
 function ticketPurchaseBlocker(item){
+  if (typeof item.owned === "function" && item.owned()) return `${item.title} já está ativo na sua conta.`;
   if (/egg/.test(item.id)) {
     cleanParty();
     if (S.party.length >= 6 && !boxHasRoom()) return "Party e Box cheias: libere espaço antes de comprar um ovo.";
@@ -651,7 +682,8 @@ function ticketShopUi(){
 
   const itemsHtml = TICKET_SHOP_CATALOG.map(it => {
     const cost = it.tickets;
-    const canBuy = balance >= cost;
+    const owned = typeof it.owned === "function" && it.owned();
+    const canBuy = !owned && balance >= cost;
     return `
     <div class="card" style="cursor:default;border-color:${it.borderColor};align-items:stretch;text-align:center;gap:8px">
       <span class="rar-tag" style="background:${it.badgeBg}">${it.badge}</span>
@@ -661,7 +693,7 @@ function ticketShopUi(){
       <div style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:6px 8px;font-size:12px;text-align:center">
         <b>Preço:</b> <span style="color:#d97706;font-weight:900">🎟️ ${fmtTickets(cost)} Tickets</span>
       </div>
-      <button type="button" class="b ${canBuy ? "ok-b" : "sec-b"} ticket-item-button" data-ticket-item="${esc(it.id)}" ${canBuy ? "" : "disabled"}>🎟️ Comprar por ${fmtTickets(cost)}</button>
+      <button type="button" class="b ${canBuy ? "ok-b" : "sec-b"} ticket-item-button" data-ticket-item="${esc(it.id)}" ${canBuy ? "" : "disabled"}>${owned ? "✅ Adquirido" : `🎟️ Comprar por ${fmtTickets(cost)}`}</button>
     </div>
   `;
   }).join("");

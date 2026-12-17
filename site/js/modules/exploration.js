@@ -238,7 +238,9 @@ function renderExplore(){
   exploreRenderParty();exploreRenderRecovery();exploreRenderEncounter();exploreRenderEnergy();exploreCachePartyAsync();exploreUpdateAreaLocks();if(s.encounter?.phase==="choose"&&s.encounter.replacing)exploreOpenReplacementModal(s.encounter);
 }
 // v1.25: vitória contra selvagens concede moedas, berries e Cubos de Açúcar em dobro (2× os achados normais do Explorar)
-function exploreVictoryLoot(){const coins=exploreRandomInt(1,100)*2*2,berry=["ba1","ba2","ba3","ba4"][exploreRandomInt(0,3)],berryQty=exploreRandomInt(1,10)*2*2,sugar=exploreRandomInt(1,3)*2;S.co=(S.co||0)+coins;S.inv[berry]=(S.inv[berry]||0)+berryQty;S.inv.sugar=(S.inv.sugar||0)+sugar;return{coins,berry,berryQty,sugar}}
+// v1.32: Battle Booster (Ticket Shop) multiplica as recompensas de vitória: +50% (I) ou +100% (II)
+function exploreBattleBoostMult(){return 1+Math.max(0,Math.min(100,Number(S.battleBoost)||0))/100}
+function exploreVictoryLoot(){let coins=exploreRandomInt(1,100)*2*2,berry=["ba1","ba2","ba3","ba4"][exploreRandomInt(0,3)],berryQty=exploreRandomInt(1,10)*2*2,sugar=exploreRandomInt(1,3)*2,boostMult=exploreBattleBoostMult();coins=Math.round(coins*boostMult);berryQty=Math.round(berryQty*boostMult);sugar=Math.round(sugar*boostMult);S.co=(S.co||0)+coins;S.inv[berry]=(S.inv[berry]||0)+berryQty;S.inv.sugar=(S.inv.sugar||0)+sugar;return{coins,berry,berryQty,sugar}}
 async function explorePrepareWild(e,data){
   if(!e||exploreState().encounter!==e||e.phase!=="loading"||EXP_WILD_PENDING.has(e))return;EXP_WILD_PENDING.add(e);
   const stats=exploreCalcStats(data.stats,e.lv);e.baseStats=data.stats;e.types=data.types;e.maxHp=stats.hp;if(!Number.isFinite(+e.hp)||+e.hp<=0)e.hp=e.maxHp;
