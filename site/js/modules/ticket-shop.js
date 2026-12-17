@@ -3,6 +3,13 @@
 // Saldo S.tk (inicia em 0). Promoção diária (50%, 75% ou 100% de Tickets a mais) troca a cada 24h
 // (meia-noite de Brasília) e a primeira recarga do jogador recebe +100% adicional sobre a promoção vigente.
 S.tk = (typeof S.tk === "number" && isFinite(S.tk) && S.tk >= 0) ? Math.floor(S.tk) : 0;
+// v1.34: Battle Booster virou equipamento do Treinador; quem comprou a versão permanente recebe o item na Bag
+if (typeof S.battleBoost === "number") {
+  S.inv = S.inv || {};
+  const bbId = S.battleBoost >= 100 ? "bb2" : S.battleBoost >= 50 ? "bb1" : "";
+  if (bbId && !((S.inv[bbId] || 0) > 0) && !(S.eq && S.eq[0] === bbId)) S.inv[bbId] = (S.inv[bbId] || 0) + 1;
+  delete S.battleBoost;
+}
 if (S.tkFirstDone !== 1 && S.st && (S.st.ticketsBought || 0) > 0) S.tkFirstDone = 1;
 
 const TICKET_PACKS = [
@@ -346,32 +353,32 @@ const TICKET_SHOP_CATALOG = [
   },
   {
     id: "battle_booster_1",
-    badge: "PERMANENTE",
+    badge: "EQUIP. TREINADOR",
     badgeBg: "#ea580c",
     borderColor: "#f97316",
     icon: "⚔️",
     title: "Battle Booster I",
-    desc: "Aumenta <b>permanentemente em 50%</b> o XP e as recompensas de batalha (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer Pokémon selvagens na aba <b>Explorar</b>.",
+    desc: "<b>Equipamento do Treinador</b>: enquanto equipado, seus Pokémon ganham <b>+50%</b> de XP e recompensas (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer batalhas na aba <b>Explorar</b>.",
     tickets: 20,
-    owned: () => (S.battleBoost || 0) >= 50,
+    owned: () => (S.inv.bb1 || 0) > 0 || (S.eq && S.eq[0] === "bb1"),
     grant: () => {
-      S.battleBoost = Math.max(S.battleBoost || 0, 50);
-      return "⚔️ Battle Booster I ativado! XP e recompensas de batalha no Explorar +50%!";
+      S.inv.bb1 = (S.inv.bb1 || 0) + 1;
+      return "⚔️ +1× Battle Booster I adicionado à Bag! Equipe no Treinador para ativar o bônus.";
     }
   },
   {
     id: "battle_booster_2",
-    badge: "PERMANENTE",
+    badge: "EQUIP. TREINADOR",
     badgeBg: "#dc2626",
     borderColor: "#ef4444",
     icon: "🔥",
     title: "Battle Booster II",
-    desc: "Aumenta <b>permanentemente em 100%</b> o XP e as recompensas de batalha (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer Pokémon selvagens na aba <b>Explorar</b>. Substitui o Battle Booster I.",
+    desc: "<b>Equipamento do Treinador</b>: enquanto equipado, seus Pokémon ganham <b>+100%</b> de XP e recompensas (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer batalhas na aba <b>Explorar</b>.",
     tickets: 30,
-    owned: () => (S.battleBoost || 0) >= 100,
+    owned: () => (S.inv.bb2 || 0) > 0 || (S.eq && S.eq[0] === "bb2"),
     grant: () => {
-      S.battleBoost = Math.max(S.battleBoost || 0, 100);
-      return "🔥 Battle Booster II ativado! XP e recompensas de batalha no Explorar +100%!";
+      S.inv.bb2 = (S.inv.bb2 || 0) + 1;
+      return "🔥 +1× Battle Booster II adicionado à Bag! Equipe no Treinador para ativar o bônus.";
     }
   }
 ];

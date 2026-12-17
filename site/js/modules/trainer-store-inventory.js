@@ -4,7 +4,7 @@ function renderTrainerEquipmentTop(){
   const box=$("TEQ_TOP");
   if(!box)return;
   const item=S.eq[0]&&IT[S.eq[0]];
-  box.innerHTML=`<div class="trainer-equipment-top-control"><select aria-label="Equipamento do Treinador" onchange="eqT(0,this.value)">${opts(["r","s","t","m","d","tx","hc"],S.eq[0])}</select></div>${item?`<p class="trainer-equipment-effect" role="status">${formatItemDescription(item[2],item[3])}</p>`:""}`;
+  box.innerHTML=`<div class="trainer-equipment-top-control"><select aria-label="Equipamento do Treinador" onchange="eqT(0,this.value)">${opts(["r","s","t","m","d","tx","hc","bb"],S.eq[0])}</select></div>${item?`<p class="trainer-equipment-effect" role="status">${formatItemDescription(item[2],item[3])}</p>`:""}`;
 }
 
 function trainer(){
@@ -157,7 +157,7 @@ function bag(){
       ${t=="ball"?"<small>Use durante uma batalha na aba Explorar.</small>":""}
       ${t=="potion"?"<small>Use durante uma batalha na aba Explorar para recuperar HP.</small>":""}
       ${["x","xm","w","dx","bx","gift","br","ev"].includes(t)?`<select id="EP_${k}">${mopts("")}</select><button class="b ok-b" onclick="equipMonFromBag('${k}')">🎒 Equipar no Pokémon</button>`:""}
-      ${"rstmd".includes(t)||t=="tx"||t=="hc"?`<button class="b ok-b" onclick="equipTrainerFromBag('${k}')">${S.eq[0]===k?"✓ Equipado no Treinador":"🏅 Equipar no Treinador"}</button>`:""}
+      ${"rstmd".includes(t)||t=="tx"||t=="hc"||t=="bb"?`<button class="b ok-b" onclick="equipTrainerFromBag('${k}')">${S.eq[0]===k?"✓ Equipado no Treinador":"🏅 Equipar no Treinador"}</button>`:""}
       ${t=="g"?"<small>Item valioso para venda.</small>":""}
       ${t=="mgs"?"<small>Use no card de um Pokémon em sua forma final (Party ou Box).</small>":""}
       <div class="sell-row">
@@ -179,6 +179,7 @@ function bag(){
     ["Equipamento (Pokémon) · Trade Station",["w"]],
     ["Pokémon · Breeding",["br"]],
     ["Equipamentos (Treinador)",["hc"]],
+    ["Equipamentos (Treinador) · Batalha",["bb"]],
     ["Consumíveis de XP",["c"]],
     ["Laboratório & Exploração",["v","b","z"]],
     ["Poções",["potion"]],

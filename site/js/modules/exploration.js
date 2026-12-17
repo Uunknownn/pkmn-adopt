@@ -238,8 +238,8 @@ function renderExplore(){
   exploreRenderParty();exploreRenderRecovery();exploreRenderEncounter();exploreRenderEnergy();exploreCachePartyAsync();exploreUpdateAreaLocks();if(s.encounter?.phase==="choose"&&s.encounter.replacing)exploreOpenReplacementModal(s.encounter);
 }
 // v1.25: vitória contra selvagens concede moedas, berries e Cubos de Açúcar em dobro (2× os achados normais do Explorar)
-// v1.32/v1.33: Battle Booster (Ticket Shop) multiplica as recompensas de vitória e o XP de batalha: +50% (I) ou +100% (II)
-function exploreBattleBoostMult(){return 1+Math.max(0,Math.min(100,Number(S.battleBoost)||0))/100}
+// v1.34: Battle Booster (equipamento do Treinador, Ticket Shop) multiplica o XP e as recompensas de vitória dos Pokémon: +50% (I) ou +100% (II)
+function exploreBattleBoostMult(){const it=S.eq&&S.eq[0]&&IT[S.eq[0]];return it&&it[2]==="bb"?1+Math.max(0,Number(it[3])||0)/100:1}
 function exploreVictoryLoot(){let coins=exploreRandomInt(1,100)*2*2,berry=["ba1","ba2","ba3","ba4"][exploreRandomInt(0,3)],berryQty=exploreRandomInt(1,10)*2*2,sugar=exploreRandomInt(1,3)*2,boostMult=exploreBattleBoostMult();coins=Math.round(coins*boostMult);berryQty=Math.round(berryQty*boostMult);sugar=Math.round(sugar*boostMult);S.co=(S.co||0)+coins;S.inv[berry]=(S.inv[berry]||0)+berryQty;S.inv.sugar=(S.inv.sugar||0)+sugar;return{coins,berry,berryQty,sugar}}
 async function explorePrepareWild(e,data){
   if(!e||exploreState().encounter!==e||e.phase!=="loading"||EXP_WILD_PENDING.has(e))return;EXP_WILD_PENDING.add(e);

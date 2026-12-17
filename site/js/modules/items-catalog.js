@@ -27,6 +27,12 @@ ITEM_CATALOG_DATA.typeDescriptions.sg="Açúcar";ITEM_CATALOG_DATA.typeDescripti
 ITEM_CATALOG_DATA.descriptionTemplates.sg="Use para potencializar Sucos de Frutas.";
 ITEM_CATALOG_DATA.descriptionTemplates.fj="+# XP adicional ao treinar";
 
+// v1.34: Battle Booster I/II (Ticket Shop) — equipamentos do Treinador que aumentam XP e recompensas dos Pokémon nas batalhas do Explorar.
+if(!ITEM_CATALOG_DATA.items.bb1)ITEM_CATALOG_DATA.items.bb1={name:"Battle Booster I",price:0,type:"bb",value:50,storeFlag:1,sellPrice:1};
+if(!ITEM_CATALOG_DATA.items.bb2)ITEM_CATALOG_DATA.items.bb2={name:"Battle Booster II",price:0,type:"bb",value:100,storeFlag:1,sellPrice:1};
+ITEM_CATALOG_DATA.typeDescriptions.bb="equipamento do treinador: XP e recompensas de batalha no Explorar";
+ITEM_CATALOG_DATA.descriptionTemplates.bb="Seus Pokémon ganham +#% de XP e recompensas (Moedas, Berries e Cubos de Açúcar) ao vencer batalhas no Explorar";
+
 const IT=Object.fromEntries(Object.entries(ITEM_CATALOG_DATA.items).map(([id,item])=>{
   const row=[item.name,item.price,item.type,item.value];
   if(Object.prototype.hasOwnProperty.call(item,"storeFlag"))row[4]=item.storeFlag;
