@@ -8,7 +8,7 @@ function renderTrainerEquipmentTop(){
 }
 
 function trainer(){
-  const mons=[...S.party.filter(c=>c.t=="mon"),...S.box,...S.ex.flatMap(e=>e.ms),...(S.tr||[]).map(t=>t.mon)].filter(c=>c&&c.t=="mon"),
+  const mons=allMonObjs().filter(c=>c&&c.t=="mon"),
     unique=new Set(mons.map(c=>isMega(c.d)?MEGA_BASE[c.d]:c.d)).size,shinies=mons.filter(c=>c.s),uniqueShinies=new Set(shinies.map(c=>c.d)).size,
     legs=mons.filter(c=>c.r>=4||LGf(c.d)),uniqueLegs=new Set(legs.map(c=>c.d)).size,
     best=mons.slice().sort((a,b)=>b.lv-a.lv||b.r-a.r||(b.s||0)-(a.s||0))[0],

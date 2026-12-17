@@ -58,7 +58,7 @@ function cancelTrade(i){
 }
 function ownedSpecies(excludeMon){
   const s=new Set();
-  [...S.party,...S.box,...S.ex.flatMap(e=>e.ms),...(S.tr||[]).map(t=>t.mon)].forEach(c=>{if(c&&c.t=="mon"&&c!==excludeMon)s.add(isMega(c.d)?MEGA_BASE[c.d]:c.d)});
+  allMonObjs().forEach(c=>{if(c&&c.t=="mon"&&c!==excludeMon)s.add(isMega(c.d)?MEGA_BASE[c.d]:c.d)});
   return s;
 }
 const ownDot=has=>`<span class="own-dot ${has?"yes":"no"}" title="${has?"Já registrado":"Novo na Pokédex"}"></span>`;

@@ -1,6 +1,7 @@
 // @part Main: Pokémon principal (toggle, sempre em primeiro, +5 XP/min na Party)
 const mainBtn=(c,w,i,cls)=>`<button class="b ${cls}${c.mn?" main-on":""}" aria-pressed="${c.mn?"true":"false"}" title="${c.mn?"Desativar Main":"Definir como Main"}" onclick="event.stopPropagation();toggleMain('${w}',${i})">Main</button>`;
-function allMonObjs(){return[...S.party,...(S.box||[]),...(S.ex||[]).flatMap(e=>e.ms||[]),...(S.tr||[]).map(t=>t&&t.mon)].filter(Boolean)}
+// v1.36: lista central de todos os Pokémon do treinador, onde quer que estejam (Party, Box, Dungeons, Trade e Breeding)
+function allMonObjs(){const sl=S.br&&S.br.slot&&typeof S.br.slot==="object"?S.br.slot:null;return[...(S.party||[]),...(S.box||[]),...(S.ex||[]).flatMap(e=>(e&&e.ms)||[]),...(S.tr||[]).map(t=>t&&t.mon),...(sl?[sl.mon,sl.partner]:[])].filter(Boolean)}
 function pinMain(){
   let f=0;
   S.party.forEach(c=>{if(c&&c.mn){if(f)delete c.mn;else f=1}});

@@ -33,6 +33,7 @@ function gardenFertilize(jarIndex){
   gardenProcess(Date.now());
   const g=gardenEnsureState(),jar=g.jars[jarIndex];if(!jar||gardenJarDead(jar))return;
   if((Number(jar.lifeUsed)||0)<=0)return toast("A vida útil desta planta já está completa.");
+  if(gardenLifePct(jar)>=50)return toast("Só é possível adubar quando a vida útil da planta estiver abaixo de 50%.");
   const cost=gardenFertilizeCost(jar);if((Number(S.co)||0)<cost)return toast(`Você precisa de 🪙 ${cost} para adubar.`);
   S.co-=cost;S.st.sp=(S.st.sp||0)+cost;jar.lifeUsed=0;jar.fertUses=Math.max(0,Math.floor(Number(jar.fertUses)||0))+1;
   toast(`🌿 Jarro ${jarIndex+1} adubado! Vida útil restaurada. Próximo uso: 🪙 ${gardenFertilizeCost(jar)}.`);saveNow();render();
@@ -54,14 +55,18 @@ function gardenPlantSelected(){
   if(jarIndex<0)return toast("Todos os jarros ativos já estão plantados.");
   gardenPlant(jarIndex,gardenSelectedSeed());
 }
+// v1.36: Adubar só fica disponível com a vida útil abaixo de 50%
+function gardenLifePct(jar){const lifeSpan=Math.max(1,Number(jar?.lifespan)||1);return Math.round(Math.max(0,Math.min(100,(lifeSpan-(Number(jar?.lifeUsed)||0))/lifeSpan*100)))}
 function gardenJarDead(jar){return !!jar&&(jar.seedReady===false||(Number(jar.lifespan)>0&&Number(jar.lifeUsed)>=Number(jar.lifespan)))}
-function gardenRandomLifespan(){return 75+Math.floor(Math.random()*46)}
+// v1.36: vida útil 30% maior (antes 75–120, agora 98–156)
+const GARDEN_LIFESPAN_MULT=1.3;
+function gardenRandomLifespan(){return Math.round((75+Math.floor(Math.random()*46))*GARDEN_LIFESPAN_MULT)}
 function gardenPlant(jarIndex,chosenSeed){
   const g=gardenEnsureState();if(!Number.isInteger(jarIndex)||jarIndex<0||jarIndex>=g.jarCount||g.jars[jarIndex])return;
   const seedId=chosenSeed||gardenSelectedSeed(),berryId=GARDEN_SEED_TO_BERRY[seedId];
   if(!berryId||!(S.inv[seedId]>0))return toast("Escolha uma semente disponível.");
   const now=Date.now(),growMs=(60+Math.floor(Math.random()*241))*1000;
-  S.inv[seedId]--;g.jars[jarIndex]={seedId,berryId,plantedAt:now,readyAt:now+growMs,water:0,lastWaterTick:now,lastProduceAt:now,produced:0,pendingBerries:0,berriesSinceSeed:0,seedReady:true,lifespan:gardenRandomLifespan(),lifeUsed:0};
+  S.inv[seedId]--;g.jars[jarIndex]={seedId,berryId,plantedAt:now,readyAt:now+growMs,water:0,lastWaterTick:now,lastProduceAt:now,produced:0,pendingBerries:0,berriesSinceSeed:0,seedReady:true,lifespan:gardenRandomLifespan(),lifeUsed:0,life130:1};
   toast(`🌱 ${IT[berryId]?.[0]||"Berry"} plantada no jarro ${jarIndex+1}!`);saveNow();render();
 }
 function gardenReplant(jarIndex){
@@ -69,7 +74,7 @@ function gardenReplant(jarIndex){
   const seedId=gardenSelectedSeed(),berryId=GARDEN_SEED_TO_BERRY[seedId];
   if(!berryId||!(S.inv[seedId]>0))return toast("Escolha uma semente disponível para replantar.");
   const now=Date.now(),growMs=(60+Math.floor(Math.random()*241))*1000;
-  S.inv[seedId]--;g.jars[jarIndex]={seedId,berryId,plantedAt:now,readyAt:now+growMs,water:0,lastWaterTick:now,lastProduceAt:now,produced:0,pendingBerries:0,berriesSinceSeed:0,seedReady:true,lifespan:gardenRandomLifespan(),lifeUsed:0};
+  S.inv[seedId]--;g.jars[jarIndex]={seedId,berryId,plantedAt:now,readyAt:now+growMs,water:0,lastWaterTick:now,lastProduceAt:now,produced:0,pendingBerries:0,berriesSinceSeed:0,seedReady:true,lifespan:gardenRandomLifespan(),lifeUsed:0,life130:1};
   toast(`🌱 Nova semente plantada no jarro ${jarIndex+1}!`);saveNow();render();
 }
 function gardenBuyJar(){
@@ -81,7 +86,7 @@ function gardenBuyJar(){
 function gardenProcess(now=Date.now()){
   const g=gardenEnsureState();let changed=false;
   g.jars.forEach(jar=>{
-    if(!jar)return;if(!Number.isFinite(Number(jar.lifespan))||jar.lifespan<1){jar.lifespan=gardenRandomLifespan();jar.lifeUsed=0;changed=true}if(!Number.isFinite(Number(jar.lifeUsed))||jar.lifeUsed<0)jar.lifeUsed=0;{const p=Math.floor(Number(jar.pendingBerries)||0);if(p>0){g.basket[jar.berryId]=(Number(g.basket[jar.berryId])||0)+p;changed=true}jar.pendingBerries=0}if(!Number.isFinite(Number(jar.water)))jar.water=0;if(!Number.isFinite(Number(jar.lastWaterTick)))jar.lastWaterTick=jar.plantedAt||now;
+    if(!jar)return;if(!Number.isFinite(Number(jar.lifespan))||jar.lifespan<1){jar.lifespan=gardenRandomLifespan();jar.lifeUsed=0;jar.life130=1;changed=true}if(!jar.life130){if(jar.seedReady!==false)jar.lifespan=Math.round(Number(jar.lifespan)*GARDEN_LIFESPAN_MULT);jar.life130=1;changed=true}if(!Number.isFinite(Number(jar.lifeUsed))||jar.lifeUsed<0)jar.lifeUsed=0;{const p=Math.floor(Number(jar.pendingBerries)||0);if(p>0){g.basket[jar.berryId]=(Number(g.basket[jar.berryId])||0)+p;changed=true}jar.pendingBerries=0}if(!Number.isFinite(Number(jar.water)))jar.water=0;if(!Number.isFinite(Number(jar.lastWaterTick)))jar.lastWaterTick=jar.plantedAt||now;
     const waterTicks=Math.floor(Math.max(0,now-jar.lastWaterTick)/GARDEN_WATER_DECAY_MS);
     if(waterTicks>0){const before=jar.water;jar.water=Math.max(0,jar.water-waterTicks);jar.lastWaterTick+=waterTicks*GARDEN_WATER_DECAY_MS;if(jar.water!==before)changed=true}
     if(now<(jar.readyAt||now))return;if(!jar.ready){jar.ready=1;jar.lastProduceAt=jar.lastProduceAt||jar.readyAt||now;changed=true}
@@ -97,7 +102,7 @@ function gardenProcess(now=Date.now()){
 function gardenJarView(jar,index){
   if(!jar)return `<div class="garden-jar garden-empty"><div class="garden-jar-icon">🏺</div><h3>Jarro ${index+1}</h3><p>Jarro vazio. Use o seletor acima e confirme o plantio.</p></div>`;
   const berryName=IT[jar.berryId]?.[0]||"Berry",ready=!!jar.ready||Date.now()>=(jar.readyAt||0),pendingBerries=Math.max(0,Math.floor(Number(jar.pendingBerries)||0)),harvestBerryName=pendingBerries===1?berryName:gardenBerryPluralName(berryName),water=Math.max(0,Number(jar.water)||0),canWater=water<=90,lifeSpan=Math.max(1,Number(jar.lifespan)||1),lifePct=Math.round(Math.max(0,Math.min(100,(lifeSpan-(Number(jar.lifeUsed)||0))/lifeSpan*100))),dead=gardenJarDead(jar),fertCost=gardenFertilizeCost(jar);
-  return `<div class="garden-jar ${ready?"garden-ready":"garden-growing"}"><div class="garden-jar-top"><div class="garden-jar-icon">🏺</div><div><h3>Jarro ${index+1}</h3><b>${gardenEscape(berryName)}</b><small class="garden-plant-state ${ready?"mature":"growing"}">${dead?"🍂 FIM DA VIDA ÚTIL":ready?"🌿 PLANTA MADURA":"🌱 EM CRESCIMENTO"}</small></div></div>${berrySpriteHtml(jar.berryId,"garden-berry-sprite")}<div class="garden-progress"><div class="garden-waterbar"><i style="width:${Math.max(0,Math.min(100,jar.water||0))}%"></i></div><b class="garden-water-icon" role="img" aria-label="Nível de água: ${Math.floor(jar.water||0)} de 100" title="Nível de água">💧</b></div><div class="garden-life-row"><div class="garden-lifebar" role="progressbar" aria-label="Vida útil da planta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lifePct}"><i style="width:${lifePct}%"></i></div><span class="garden-life-icon" aria-hidden="true">⏱️</span></div>${dead?"":`<button class="b garden-water-button" onclick="gardenWater(${index})"${canWater?"":" disabled"}>💧 Irrigar</button><button class="b garden-fertilize-button" onclick="gardenFertilize(${index})"${lifePct<100&&(Number(S.co)||0)>=fertCost?"":" disabled"}>🌿 Adubar (${fertCost} 🪙)</button>`}</div>`;
+  return `<div class="garden-jar ${ready?"garden-ready":"garden-growing"}"><div class="garden-jar-top"><div class="garden-jar-icon">🏺</div><div><h3>Jarro ${index+1}</h3><b>${gardenEscape(berryName)}</b><small class="garden-plant-state ${ready?"mature":"growing"}">${dead?"🍂 FIM DA VIDA ÚTIL":ready?"🌿 PLANTA MADURA":"🌱 EM CRESCIMENTO"}</small></div></div>${berrySpriteHtml(jar.berryId,"garden-berry-sprite")}<div class="garden-progress"><div class="garden-waterbar"><i style="width:${Math.max(0,Math.min(100,jar.water||0))}%"></i></div><b class="garden-water-icon" role="img" aria-label="Nível de água: ${Math.floor(jar.water||0)} de 100" title="Nível de água">💧</b></div><div class="garden-life-row"><div class="garden-lifebar" role="progressbar" aria-label="Vida útil da planta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lifePct}"><i style="width:${lifePct}%"></i></div><span class="garden-life-icon" aria-hidden="true">⏱️</span></div>${dead?"":`<button class="b garden-water-button" onclick="gardenWater(${index})"${canWater?"":" disabled"}>💧 Irrigar</button><button class="b garden-fertilize-button" onclick="gardenFertilize(${index})"${lifePct<50&&(Number(S.co)||0)>=fertCost?"":" disabled"} title="${lifePct<50?"Restaura toda a vida útil da planta":"Disponível quando a vida útil estiver abaixo de 50%"}">🌿 Adubar (${fertCost} 🪙)</button>`}</div>`;
 }
 function renderGarden(){
   const root=$("GARDEN");if(!root)return;const selected=gardenSelectedSeed(),g=gardenEnsureState();gardenProcess(Date.now());
