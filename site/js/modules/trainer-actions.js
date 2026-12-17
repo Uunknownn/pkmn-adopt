@@ -318,6 +318,7 @@ document.querySelectorAll('nav button,[data-t="MO"],[data-t="TR"]').forEach(b=>b
   else if(t=="AP"){apostarUi()}
   else if(t=="DU")renderDuels();
   else if(t=="PR"){premiumUi()}
+  else if(t=="TKS"){ticketShopUi()}
   else if(t=="INN")renderInn();
   else if(t=="CLD")renderCauldron();
   else if(t=="MIX")renderMixer();
