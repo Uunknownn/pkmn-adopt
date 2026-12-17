@@ -208,7 +208,7 @@ function wrapUiFn(fnName){
   }
 }
 
-["render","renderBox","renderLab","renderParty","bag","shop","trainer","dgui","tradeui","legTradeUi","breedingUi","transferCenterUi","apostarUi","premiumUi","ticketShopUi","upd","fillAdm","setAdmTab","renderAdmItems"].forEach(wrapUiFn);
+["render","renderBox","renderLab","renderParty","bag","shop","trainer","dgui","tradeui","legTradeUi","breedingUi","transferCenterUi","apostarUi","ticketShopUi","upd","fillAdm","setAdmTab","renderAdmItems"].forEach(wrapUiFn);
 
 const _pkObserver=new MutationObserver(mutations=>{
   let needsSync=false;
