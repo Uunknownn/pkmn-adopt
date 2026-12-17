@@ -23,6 +23,7 @@
 .explore-event-overlay:empty{display:none}
 .explore-event-card{display:flex;width:min(100%,440px);max-height:100%;flex-direction:column;gap:7px;overflow:auto;text-align:center;text-shadow:0 1px 2px #000}
 .explore-event-card>b{font-size:13px;line-height:1.3}
+.explore-inline-berry{width:22px;height:22px;vertical-align:middle;margin:-4px 1px 0;object-fit:contain;image-rendering:pixelated}
 .explore-event-card>strong{font-size:clamp(14px,2.1vw,19px);line-height:1.2}
 .explore-event-card>small{font-size:11px;line-height:1.35}
 .explore-wild-sprite{align-self:center;width:64px;height:64px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}

@@ -275,6 +275,62 @@ const TICKET_SHOP_CATALOG = [
     }
   },
   {
+    id: "sugar_200",
+    badge: "AÇÚCAR",
+    badgeBg: "#0891b2",
+    borderColor: "#06b6d4",
+    icon: "🧊",
+    title: "200× Cubos de Açúcar",
+    desc: "Pacote com <b>200 Cubos de Açúcar</b> para turbinar os Sucos de Frutas no <b>Mixer</b>.",
+    tickets: 10,
+    grant: () => {
+      S.inv.sugar = (S.inv.sugar || 0) + 200;
+      return "🧊 +200× Cubos de Açúcar adicionados ao seu Inventário!";
+    }
+  },
+  {
+    id: "sugar_500",
+    badge: "PACOTE",
+    badgeBg: "#0e7490",
+    borderColor: "#0891b2",
+    icon: "🧊",
+    title: "500× Cubos de Açúcar",
+    desc: "Pacote com <b>500 Cubos de Açúcar</b> para turbinar os Sucos de Frutas no <b>Mixer</b>.",
+    tickets: 20,
+    grant: () => {
+      S.inv.sugar = (S.inv.sugar || 0) + 500;
+      return "🧊 +500× Cubos de Açúcar adicionados ao seu Inventário!";
+    }
+  },
+  {
+    id: "figy_seed_20",
+    badge: "SEMENTES",
+    badgeBg: "#65a30d",
+    borderColor: "#84cc16",
+    icon: `<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/figy-berry.png" alt="Figy Seed" style="width:72px;height:72px;object-fit:contain;image-rendering:pixelated">`,
+    title: "20× Figy Seed",
+    desc: "Pacote com <b>20 Figy Seeds</b> para plantar no <b>Jardim</b>.",
+    tickets: 10,
+    grant: () => {
+      S.inv["bs11"] = (S.inv["bs11"] || 0) + 20;
+      return "🌱 +20× Figy Seed adicionadas ao seu Inventário!";
+    }
+  },
+  {
+    id: "figy_seed_50",
+    badge: "PACOTE",
+    badgeBg: "#4d7c0f",
+    borderColor: "#65a30d",
+    icon: `<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/figy-berry.png" alt="Figy Seed" style="width:72px;height:72px;object-fit:contain;image-rendering:pixelated">`,
+    title: "50× Figy Seed",
+    desc: "Pacote com <b>50 Figy Seeds</b> para plantar no <b>Jardim</b>.",
+    tickets: 20,
+    grant: () => {
+      S.inv["bs11"] = (S.inv["bs11"] || 0) + 50;
+      return "🌱 +50× Figy Seed adicionadas ao seu Inventário!";
+    }
+  },
+  {
     id: "breeder",
     badge: "EQUIPAMENTO",
     badgeBg: "#7c3aed",
