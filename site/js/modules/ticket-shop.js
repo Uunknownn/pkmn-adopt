@@ -487,12 +487,41 @@ function fmtPromoRemaining(ms){
   const ss = String(t % 60).padStart(2, "0");
   return `${hh}:${mm}:${ss}`;
 }
+// --- DESTAQUES DA HORA (v1.35): a cada hora, 2 itens ficam com 50% de desconto em Tickets ---
+const TK_FEATURED_HOUR_MS = 60 * 60 * 1000;
+const TK_FEATURED_COUNT = 2;
+const TK_FEATURED_DISCOUNT = 50;
+function tkHash(n){
+  let h = (n ^ 0x9e3779b9) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+function ticketFeaturedWindow(now = Date.now()){
+  const idx = Math.floor(now / TK_FEATURED_HOUR_MS);
+  const ids = TICKET_SHOP_CATALOG.map(x => x.id);
+  const picks = [];
+  for (let k = 0; picks.length < Math.min(TK_FEATURED_COUNT, ids.length); k++) {
+    const id = ids[tkHash(idx * 31 + k) % ids.length];
+    if (!picks.includes(id)) picks.push(id);
+  }
+  return { idx, ids: picks, endsAt: (idx + 1) * TK_FEATURED_HOUR_MS };
+}
+function ticketItemCost(item, now = Date.now()){
+  const featured = ticketFeaturedWindow(now).ids.includes(item.id);
+  return { base: item.tickets, featured, cost: featured ? Math.max(1, Math.ceil(item.tickets * (100 - TK_FEATURED_DISCOUNT) / 100)) : item.tickets };
+}
+let TK_FEATURED_SHOWN_IDX = null;
+
 let TK_PROMO_SHOWN_IDX = null;
 setInterval(() => {
   const sec = $("TKS");
   if (!sec || !sec.classList.contains("on")) return;
   const w = ticketPromoWindow();
   if (TK_PROMO_SHOWN_IDX !== null && w.idx !== TK_PROMO_SHOWN_IDX && !TK_PIX_MODAL_OPEN) return ticketShopUi();
+  const fw = ticketFeaturedWindow();
+  if (TK_FEATURED_SHOWN_IDX !== null && fw.idx !== TK_FEATURED_SHOWN_IDX && !TK_PIX_MODAL_OPEN) return ticketShopUi();
+  sec.querySelectorAll("[data-tk-featured-timer]").forEach(el => { el.textContent = fmtPromoRemaining(fw.endsAt - Date.now()); });
   sec.querySelectorAll("[data-tk-promo-timer]").forEach(el => { el.textContent = fmtPromoRemaining(w.endsAt - Date.now()); });
 }, 1000);
 
@@ -576,11 +605,12 @@ function ticketPurchaseBlocker(item){
 function buyTicketItem(itemId){
   const item = TICKET_SHOP_CATALOG.find(x => x.id === itemId);
   if (!item) return toast("Item inválido.");
-  const cost = item.tickets;
+  const price = ticketItemCost(item);
+  const cost = price.cost;
   if ((S.tk || 0) < cost) return toast(`🎟️ Tickets insuficientes: você precisa de ${fmtTickets(cost)} e tem ${fmtTickets(S.tk)}.`);
   const blocker = ticketPurchaseBlocker(item);
   if (blocker) return toast("⚠️ " + blocker);
-  if (!confirm(`Comprar ${item.title} por 🎟️ ${fmtTickets(cost)} Tickets?`)) return;
+  if (!confirm(`Comprar ${item.title} por 🎟️ ${fmtTickets(cost)} Tickets${price.featured ? ` (destaque -${TK_FEATURED_DISCOUNT}%)` : ""}?`)) return;
   S.tk -= cost;
   S.st.ticketsSpent = (S.st.ticketsSpent || 0) + cost;
   const rewardMsg = item.grant();
@@ -687,23 +717,37 @@ function ticketShopUi(){
   `;
   }).join("");
 
-  const itemsHtml = TICKET_SHOP_CATALOG.map(it => {
-    const cost = it.tickets;
+  const featuredWin = ticketFeaturedWindow();
+  TK_FEATURED_SHOWN_IDX = featuredWin.idx;
+  const itemCard = it => {
+    const price = ticketItemCost(it);
+    const cost = price.cost;
     const owned = typeof it.owned === "function" && it.owned();
     const canBuy = !owned && balance >= cost;
     return `
-    <div class="card" style="cursor:default;border-color:${it.borderColor};align-items:stretch;text-align:center;gap:8px">
+    <div class="card" style="cursor:default;border-color:${price.featured ? "#f59e0b" : it.borderColor};align-items:stretch;text-align:center;gap:8px${price.featured ? ";box-shadow:0 0 0 2px rgba(245,158,11,.35),var(--sh)" : ""}">
       <span class="rar-tag" style="background:${it.badgeBg}">${it.badge}</span>
+      ${price.featured ? `<span class="rar-tag" style="background:#f59e0b;left:8px;right:auto">⭐ -${TK_FEATURED_DISCOUNT}%</span>` : ""}
       <div class="big">${it.icon}</div>
       <b style="font-size:15px">${esc(it.title)}</b>
       <small>${it.desc}</small>
       <div style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:6px 8px;font-size:12px;text-align:center">
-        <b>Preço:</b> <span style="color:#d97706;font-weight:900">🎟️ ${fmtTickets(cost)} Tickets</span>
+        <b>Preço:</b> ${price.featured ? `<s class="mut">🎟️ ${fmtTickets(price.base)}</s> ` : ""}<span style="color:#d97706;font-weight:900">🎟️ ${fmtTickets(cost)} Tickets</span>
       </div>
       <button type="button" class="b ${canBuy ? "ok-b" : "sec-b"} ticket-item-button" data-ticket-item="${esc(it.id)}" ${canBuy ? "" : "disabled"}>${owned ? "✅ Adquirido" : `🎟️ Comprar por ${fmtTickets(cost)}`}</button>
     </div>
   `;
-  }).join("");
+  };
+  const featuredItems = featuredWin.ids.map(id => TICKET_SHOP_CATALOG.find(x => x.id === id)).filter(Boolean);
+  const featuredHtml = `
+    <h3>⭐ Destaques da Hora</h3>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:0 0 10px;border:2px solid #f59e0b;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,.16),var(--card) 75%)">
+      <b style="font-size:14px">⭐ ${featuredItems.length} itens com <span style="color:#d97706">${TK_FEATURED_DISCOUNT}% de desconto</span></b>
+      <span style="font-size:12.5px;font-weight:700">⏳ Termina em <span data-tk-featured-timer style="font-variant-numeric:tabular-nums;font-weight:900">${fmtPromoRemaining(featuredWin.endsAt - Date.now())}</span></span>
+    </div>
+    <div class="grid">${featuredItems.map(itemCard).join("")}</div>
+  `;
+  const itemsHtml = TICKET_SHOP_CATALOG.map(itemCard).join("");
 
   sec.innerHTML = `
     <h3>🎟️ Ticket Shop</h3>
@@ -712,6 +756,7 @@ function ticketShopUi(){
     ${promoHtml}
     <p class="hint">Após realizar a transferência e informar o ID da transação (E2E) válido do comprovante, os Tickets são adicionados ao seu saldo imediatamente.</p>
     <div class="grid">${packsHtml}</div>
+    ${featuredHtml}
     <h3>Itens · Tickets</h3>
     <p class="hint">Itens exclusivos pagos com 🎟️ Tickets.</p>
     <div class="grid">${itemsHtml}</div>
