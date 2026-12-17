@@ -1,4 +1,4 @@
-// @part Trade Station e Troca Lendária
+// @part Trade Station e Eggchange
 
 // --- TRADE STATION ---
 function generateTradeOffer(c){
@@ -173,7 +173,7 @@ function doLegendTrade(){
   const srcArr=LEG_TRADE_SEL[0]=="p"?S.party:S.box;
   const idx=+LEG_TRADE_SEL.slice(2);
   const c=srcArr[idx];
-  if(!isLegendMon(c))return toast("Pokémon inválido para Troca Lendária.");
+  if(!isLegendMon(c))return toast("Pokémon inválido para Eggchange.");
   if(c.it)S.inv[c.it]=(S.inv[c.it]||0)+1;
   srcArr.splice(idx,1);
   const newEgg=rollEggFavoringMissing();
@@ -190,9 +190,9 @@ function legTradeUi(){
   const partyFull=S.party.length>=6;
   const legCount=[...S.party,...S.box].filter(isLegendMon).length;
   $("LGX").innerHTML=`
-    <h3>Troca Lendária</h3>
+    <h3>Eggchange</h3>
     <p class="hint">Troque 1 Pokémon Lendário por um ovo Raro ou Épico aleatório (nunca Lendário, com forte preferência por espécies ainda não registradas). Exige espaço livre na Party (${S.party.length}/6). Itens equipados voltam para seu inventário.</p>
-    ${partyFull?'<p class="mut" style="color:#ef4444"><b>⚠️ Party cheia (6/6): libere uma vaga na Party para usar a Troca Lendária.</b></p>':""}
+    ${partyFull?'<p class="mut" style="color:#ef4444"><b>⚠️ Party cheia (6/6): libere uma vaga na Party para usar a Eggchange.</b></p>':""}
     <div class="ap" style="margin-bottom:12px">
       <select onchange="LEG_TRADE_SEL=this.value" style="flex:1;min-width:0"${partyFull?" disabled":""}>${legOpts(LEG_TRADE_SEL,LEG_TRADE_DUP)}</select>
       <label class="dupe-filter"><input type="checkbox" ${LEG_TRADE_DUP?"checked":""} onchange="LEG_TRADE_DUP=this.checked;LEG_TRADE_SEL='';legTradeUi()"> Repetidos</label>

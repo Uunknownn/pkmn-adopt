@@ -1,4 +1,4 @@
-// @part Transfer (códigos de transferência)
+// @part Transfer Center (códigos de transferência)
 
 // --- TRANSFER CENTER ---
 let TC_SEL="", TC_LAST_CODE="";
@@ -100,7 +100,7 @@ function generateTransferCode(){
   const srcArr=TC_SEL[0]==="p"?S.party:S.box;
   const idx=+TC_SEL.slice(2);
   const c=srcArr[idx];
-  if(!c||c.t!=="mon")return toast("Apenas Pokémon podem ser enviados pelo Transfer.");
+  if(!c||c.t!=="mon")return toast("Apenas Pokémon podem ser enviados pelo Transfer Center.");
   const ok=pkConfirm(`⚠️ ATENÇÃO: Esta é uma ação SEM VOLTA! Ao gerar o código, ${N[c.d-1]} (Nv ${c.lv})${c.it&&IT[c.it]?` e o item ${IT[c.it][0]}`:""} serão removidos permanentemente da sua conta e você não poderá resgatar este código. Deseja continuar?`);
   if(!ok)return;
   const code=encodeTransferPayload(c);
@@ -189,7 +189,7 @@ function transferCenterUi(){
   cleanParty();
   const freeSlots=6-S.party.length;
   $("TC").innerHTML=`
-    <h3>Transfer</h3>
+    <h3>Transfer Center</h3>
     <p class="hint" style="color:#dc2626"><b>⚠️ Ação SEM VOLTA!</b> O Pokémon e o item saem do seu save; você não pode resgatar o próprio código. Uso único; requer vaga na Party (${S.party.length}/6).</p>
     <div class="card" style="cursor:default;align-items:stretch;text-align:left;gap:8px;margin-bottom:12px">
       <b>📤 Enviar Pokémon (Ação Sem Volta)</b>
