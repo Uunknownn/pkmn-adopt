@@ -351,12 +351,12 @@ const TICKET_SHOP_CATALOG = [
     borderColor: "#f97316",
     icon: "⚔️",
     title: "Battle Booster I",
-    desc: "Aumenta <b>permanentemente em 50%</b> as recompensas de batalha (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer Pokémon selvagens na aba <b>Explorar</b>.",
+    desc: "Aumenta <b>permanentemente em 50%</b> o XP e as recompensas de batalha (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer Pokémon selvagens na aba <b>Explorar</b>.",
     tickets: 20,
     owned: () => (S.battleBoost || 0) >= 50,
     grant: () => {
       S.battleBoost = Math.max(S.battleBoost || 0, 50);
-      return "⚔️ Battle Booster I ativado! Recompensas de batalha no Explorar +50%!";
+      return "⚔️ Battle Booster I ativado! XP e recompensas de batalha no Explorar +50%!";
     }
   },
   {
@@ -366,12 +366,12 @@ const TICKET_SHOP_CATALOG = [
     borderColor: "#ef4444",
     icon: "🔥",
     title: "Battle Booster II",
-    desc: "Aumenta <b>permanentemente em 100%</b> as recompensas de batalha (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer Pokémon selvagens na aba <b>Explorar</b>. Substitui o Battle Booster I.",
+    desc: "Aumenta <b>permanentemente em 100%</b> o XP e as recompensas de batalha (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer Pokémon selvagens na aba <b>Explorar</b>. Substitui o Battle Booster I.",
     tickets: 30,
     owned: () => (S.battleBoost || 0) >= 100,
     grant: () => {
       S.battleBoost = Math.max(S.battleBoost || 0, 100);
-      return "🔥 Battle Booster II ativado! Recompensas de batalha no Explorar +100%!";
+      return "🔥 Battle Booster II ativado! XP e recompensas de batalha no Explorar +100%!";
     }
   }
 ];
