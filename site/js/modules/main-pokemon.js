@@ -88,6 +88,7 @@ function renderCurrent(){
   if($("DU").classList.contains("on"))renderDuels();
   if($("INN").classList.contains("on"))renderInn();
   if($("TKS")&&$("TKS").classList.contains("on")&&typeof ticketShopUi==="function")ticketShopUi();
+  if($("QU")&&$("QU").classList.contains("on")&&typeof renderQuests==="function")renderQuests();
   save();
 }
 
