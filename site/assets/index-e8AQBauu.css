@@ -71,7 +71,7 @@
 .br-active-row>.card{flex:1 1 220px}
 
 /* v1.42: insígnias de tipo da PokeAPI (Let's Go Pikachu/Eevee) em pixel art */
-.type-badge{display:inline-block;flex:0 0 auto;width:auto!important;height:20px;max-width:100%;aspect-ratio:9/2;object-fit:contain;margin:0;padding:0;border:0;background:none;vertical-align:middle;image-rendering:pixelated;image-rendering:crisp-edges;-ms-interpolation-mode:nearest-neighbor}
+.type-badge{display:inline-block;flex:0 0 auto;width:auto!important;height:20px;max-width:100%;aspect-ratio:25/6;object-fit:contain;margin:0;padding:0;border:0;background:none;vertical-align:middle;image-rendering:pixelated;image-rendering:crisp-edges;-ms-interpolation-mode:nearest-neighbor}
 .ty .type-badge{height:20px}
 .duel-card .duel-type-tags{gap:2px!important;justify-content:center!important;align-items:center!important;background:transparent!important}
 .duel-card .duel-type-tags .type-badge{height:100%!important;max-height:100%!important;min-width:0;flex:0 1 auto;object-fit:contain}
