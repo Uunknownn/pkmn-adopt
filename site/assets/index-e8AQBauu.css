@@ -73,8 +73,9 @@
 /* v1.42: insígnias de tipo da PokeAPI (Let's Go Pikachu/Eevee) em pixel art */
 .type-badge{display:inline-block;flex:0 0 auto;width:auto!important;height:20px;max-width:100%;aspect-ratio:25/6;object-fit:contain;margin:0;padding:0;border:0;background:none;vertical-align:middle;image-rendering:pixelated;image-rendering:crisp-edges;-ms-interpolation-mode:nearest-neighbor}
 .ty .type-badge{height:20px}
-/* v1.57: badges de tipo -30% (20px -> 14px) na Party, na Box e no Laboratorio */
-#P .ty .type-badge,#B .ty .type-badge,#L .ty .type-badge{height:14px}
+/* v1.58: badges de tipo na Party/Box +10% (15.4px) e no Laboratorio -30% (9.8px) */
+#P .ty .type-badge,#B .ty .type-badge{height:15.4px}
+#L .ty .type-badge{height:9.8px}
 .duel-card .duel-type-tags{gap:2px!important;justify-content:center!important;align-items:center!important;background:transparent!important}
 
 .explore-type-badge{height:16px}

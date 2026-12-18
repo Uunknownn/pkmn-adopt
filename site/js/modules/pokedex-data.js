@@ -286,9 +286,9 @@ function renderDuels(){
   root.innerHTML=`<div class="duel-top"><div><h1>⚔️ Duelos</h1><p class="hint">Cartas inspiradas em Triple Triad: 3×3, cinco cartas por jogador e bônus de tipagem.</p></div><div class="duel-wallet"><span>🪙 ${Number(S.co)||0} moedas</span><span>🪙 ${S.triadCoins} Triad Coins</span><span>🏅 ${badges} insígnias</span><span>⚔️ ${wins} vitórias</span></div></div>${predictionControl}${S.duelCurrent?"":`<div class="duel-nav">${views}</div>`}${content}`;
 }
 
-// v1.57: insígnias de tipo da PokeAPI (Gen IX - Champions), servidas de assets/types/<id>.png
+// v1.58: insígnias de tipo da PokeAPI (Gen IX - Champions), servidas de assets/types/<id>.png
 const TYPE_API_ID={n:1,c:2,y:3,p:4,d:5,r:6,b:7,h:8,t:9,f:10,w:11,g:12,e:13,s:14,i:15,a:16,k:17,z:18};
-function typeBadge(k,cls){const id=TYPE_API_ID[k],name=TNm[k]||String(k||"");return id?`<img class="type-badge${cls?" "+cls:""}" src="assets/types/${id}.png?v=beta-v1.57" alt="${name}" title="${name}" width="96" height="32" decoding="async">`:""}
+function typeBadge(k,cls){const id=TYPE_API_ID[k],name=TNm[k]||String(k||"");return id?`<img class="type-badge${cls?" "+cls:""}" src="assets/types/${id}.png?v=beta-v1.58" alt="${name}" title="${name}" width="96" height="32" decoding="async">`:""}
 const tyCache={};
 const tyi=d=>tyCache[d]||(tyCache[d]=TYP[d-1].split("").map(k=>typeBadge(k)).join(""));
 
