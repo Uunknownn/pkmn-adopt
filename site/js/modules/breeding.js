@@ -215,7 +215,7 @@ function donateBreedingEggAt(i){
   // Seeds ordenadas da pior para a melhor Berry; melhores seeds são raras e ovos mais raros puxam a chance para cima.
   const seedIds=["bs1","bs2","bs3","bs4","bs5","bs6","bs7","bs8","bs9","bs10","bs11","bs12"].filter(id=>IT[id]?.[2]==="seed");
   if(!seedIds.length)return;
-  const eggRarity=Math.max(0,Math.min(5,Math.floor(Number(egg.r)||0))),decay=[.35,.36,.37,.38,.39,.40][eggRarity];
+  const eggRarity=Math.max(0,Math.min(5,Math.floor(Number(egg.r)||0))),decay=[.35,.36,.37,.55,.65,.70][eggRarity]; // v1.38: Épico, Lendário e Mega têm chance bem maior de seeds avançadas
   const weights=seedIds.map((_,k)=>Math.pow(decay,k)),totalWeight=weights.reduce((a,b)=>a+b,0);
   const amount=1;
   const received=[];
@@ -285,10 +285,9 @@ function breedingUi(){
       : `Sem sequência ativa (1º ovo gera +1% Shiny)`);
   let html=`
     <h3>Breeding</h3>
-    <p class="hint">Gere ovos da espécie escolhida usando <b>1 Pokémon + Ditto</b> (obrigatório possuir Ditto) ou um <b>casal (♂ + ♀) da mesma espécie</b>. Cada ovo gerado em sequência da mesma espécie aumenta a chance de Shiny em +1%, +2%, +3%... e reseta ao gerar um ovo de outra espécie.</p>
+    <p class="hint">Utilize um casal de pokémons da mesma espécie, ou um pokémon de qualquer gênero fazendo par com um Ditto para produzir ovos.</p>
+    <p class="hint">Cada ovo de um mesmo pokémon gerado em sequência aumenta em 1% a chance do próximo ovo chocar em um Shiny.</p>
     <div class="ap" style="align-items:center;margin:8px 0"><b>🥚 Limite de ovos: ${eggs.length}/${S.br.eggCap}</b>${S.br.eggCapLevel<3?`<button class="b ok-b" onclick="upgradeBreedingCapacity()"${S.co<(S.br.eggCapLevel+1)*5000?" disabled":""}>⬆️ Aumentar para ${[6,8,10][S.br.eggCapLevel]} ovos · 🪙 ${((S.br.eggCapLevel+1)*5000).toLocaleString("pt-BR")}</button>`:`<span class="mut">Limite máximo atingido</span>`}</div>
-    <p class="hint">Tempo por raridade: Comum 2–4 min · Incomum 4–8 min · Raro 8–16 min · Épico 16–24 min · Lendário 24–40 min · Mega 40–60 min.</p>
-    <p class="mut">Status Ditto: <b>${dittoOk?"✓ Possui Ditto":"✗ Sem Ditto"}</b> · ${seqLabel} · Chance Shiny próximo ovo: <b>✨ ${shinyPreview}%</b></p>
   `;
   if(eggs.length){
     html+=`
