@@ -96,7 +96,7 @@ function ensureBuybackStacks(){
   return history;
 }
 function shop(){
-  const seen=new Set(),consumableTypes=["c","y","v","b","en","em","ball","potion"];
+  const seen=new Set(),consumableTypes=["c","y","v","b","en","em","cp","ball","potion"];
   const history=ensureBuybackStacks(),ordered=history.slice().sort((a,b)=>itemTypeTierComparator(a.item||IT[a.id]||[],b.item||IT[b.id]||[])||buybackLastSoldAt(b)-buybackLastSoldAt(a));
   const backRows=ordered.length?ordered.map(entry=>{
     const idx=history.indexOf(entry),qty=buybackStackQty(entry),total=buybackStackTotal(entry),latest=entry.lots.reduce((best,lot)=>!best||Number(lot.soldAt)>=Number(best.soldAt)?lot:best,null),unitPrice=Math.max(0,Math.floor(Number(latest?.price)||0)),name=esc(entry.name||entry.item?.[0]||IT[entry.id]?.[0]||entry.id||"Item");
@@ -167,7 +167,7 @@ function bag(){
     </div>`;
   };
   const cats=[
-    ["Energia do Treinador",["en"]],
+    ["Energia do Treinador",["en","cp"]],
     ["Receitas do Caldeirão",["caur","caus"]],
     ["Energia Máxima Temporária",["em"]],
     ["Treinador · Bônus",["r","s","t","m","d"]],
