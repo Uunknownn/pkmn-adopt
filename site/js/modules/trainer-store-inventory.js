@@ -203,7 +203,6 @@ function bag(){
 
 
 S.gifts=S.gifts||{};
-function describeGift(k){return formatItemDescription("gift",IT[k]?.[3])}
 function openGift(k){
   if(!IT[k]||IT[k][2]!=="gift"||!(S.inv[k]>0))return;
   S.inv[k]--;

@@ -11,6 +11,16 @@ function breedEggSpecies(d){
 }
 function breedMatchSpecies(d){return root(breedEggSpecies(d))}
 function breedOffspringSpecies(d1,d2){const special=[d1,d2].find(isSpecial);return special?(SPECIAL_EGG_SPECIES[special]||SPECIAL_BASE[special]):breedEggSpecies(d1)}
+// v1.39: card de destaque do Ditto (status no modo Pokémon + Ditto e parceiro no processo ativo)
+function brDittoCard(mode){
+  const m=(typeof allMonObjs==="function"?allMonObjs():[...S.party,...S.box]).find(c=>c&&c.t==="mon"&&c.d===132),has=mode==="active"||hasDitto(),mon=m||{t:"mon",d:132,r:0,s:0,fey:0,lv:0};
+  const title=mode==="active"?"Ditto (parceiro)":has?"✓ Você possui Ditto":"✗ Você não possui Ditto",sub=mode==="active"?"Faz par com o Pokémon enviado":has?"Pronto para o Breeding com qualquer Pokémon":"Obtenha um Ditto para usar este modo";
+  return`<div class="card br-ditto-card ${has?"br-ditto-yes":"br-ditto-no"}" style="cursor:default">
+    <span class="dex-tag">${m?dexLabel(m):"#132"}</span>
+    <div class="dot" style="background:${RC[mon.r]||"var(--bd)"}"><div class="dot-in${mon.fey?" fey-sprite-wrap":""}" style="background:${TC[TYP[131][0]]}"><img crossorigin="anonymous" loading="lazy" src="${creatureSpriteUrl(mon)}" alt="Ditto" onload="applySpriteBgColor(this,132,${mon.s?1:0})" onerror="fallbackCreatureSprite(this,132,${mon.s?1:0})"></div></div>
+    <b>${title}</b><small>${sub}</small>
+  </div>`;
+}
 function hasDitto(){
   return [...S.party,...S.box,...S.ex.flatMap(e=>e.ms),...(S.tr||[]).map(t=>t.mon)].some(c=>c&&c.t=="mon"&&c.d===132);
 }
@@ -198,16 +208,6 @@ function speedUpBreeding(tier,pct){
   sl.end=now+Math.round(rem*(1-pct));
   render();saveNow();
 }
-function collectBreedingEgg(){
-  ensureBreedState();
-  cleanParty();
-  if(S.party.length>=6)return;
-  if(!S.br.eggs||!S.br.eggs.length)return;
-  const eggObj=S.br.eggs.shift();
-  S.party.push(eggObj);
-  processBreedingProgress(Date.now());
-  render();saveNow();
-}
 function donateBreedingEggAt(i){
   ensureBreedState();
   const eggs=S.br.eggs||[],egg=eggs[i];
@@ -278,11 +278,6 @@ function breedingUi(){
   const previewSpId=sl&&sl.mon?breedOffspringSpecies(sl.mon.d,sl.partner&&sl.partner.d):null;
   const curSeq=previewSpId?getNextEggSeqForSpecies(previewSpId):1;
   const shinyPreview=(1+tb("s")+curSeq).toFixed(0);
-  const seqLabel=previewSpId
-    ? `Sequência ${N[previewSpId-1]}: <b>${curSeq}º ovo (+${curSeq}% Shiny)</b>`
-    : (S.br.lastEggSpecies&&S.br.seqCount
-      ? `Última espécie: <b>${N[S.br.lastEggSpecies-1]}</b> (${S.br.seqCount}º ovo · +${S.br.seqCount}% Shiny; outra espécie reseta para +1%)`
-      : `Sem sequência ativa (1º ovo gera +1% Shiny)`);
   let html=`
     <h3>Breeding</h3>
     <p class="hint">Utilize um casal de pokémons da mesma espécie, ou um pokémon de qualquer gênero fazendo par com um Ditto para produzir ovos.</p>
@@ -329,6 +324,7 @@ function breedingUi(){
       `;
     }else{
       html+=`
+        ${brDittoCard("status")}
         <div class="ap" style="margin:10px 0">
           <select onchange="BR_SEL1=this.value;breedingUi()" style="flex:1;min-width:210px">${brDittoOpts(BR_SEL1)}</select>
           <button class="b ok-b" onclick="startBreeding()"${!canStartDitto?" disabled":""}>🧬 Iniciar Breeding</button>
@@ -338,9 +334,9 @@ function breedingUi(){
   }else{
     const m=sl.mon,p=sl.partner;
     const c1=S.br.sp1||150,c2=S.br.sp2||400;
-    const remMs=Math.max(0,(sl.end||Date.now())-Date.now());
     const activeSeq=getNextEggSeqForSpecies(breedOffspringSpecies(m.d,p&&p.d));
     html+=`
+      <div class="br-active-row">
       <div class="card" style="cursor:default;max-width:360px;border-color:${RC[m.r]};margin:10px 0">
         <span class="dex-tag">${dexLabel(m)}</span>
         <div class="dot" style="background:${RC[m.r]}"><div class="dot-in${m.fey?" fey-sprite-wrap":""}" style="background:${TC[TYP[m.d-1][0]]}"><img crossorigin="anonymous" loading="lazy" src="${creatureSpriteUrl(m)}" alt="" onload="applySpriteBgColor(this,${m.d},${m.s?1:0})" onerror="fallbackCreatureSprite(this,${m.d},${m.s?1:0})"></div></div>
@@ -353,6 +349,8 @@ function breedingUi(){
           <button class="b" onclick="speedUpBreeding(2,0.8)"${S.co<c2?" disabled":""}>Acelerar mais (🪙 ${c2})</button>
         </div>
         <button class="b dn-b" onclick="cancelBreeding()">Retirar Pokémon</button>
+      </div>
+      ${p?"":brDittoCard("active")}
       </div>
     `;
   }

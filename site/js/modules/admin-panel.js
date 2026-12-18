@@ -24,11 +24,6 @@ const ADMIN_SESSION_KEY="pkmn-beta-global-item-admin";
 const GLOBAL_CATALOG_API="/.netlify/functions/item-catalog";
   function adminNameCandidate(){return (S?.name||"").trim().toLowerCase().startsWith("adm__")}
 function adminSessionToken(){try{return sessionStorage.getItem(ADMIN_SESSION_KEY)||""}catch{return""}}
-function adminHasValidSession(){
-  if(!adminNameCandidate())return false;
-  const token=adminSessionToken(),body=token.split(".")[0];if(!body)return false;
-  try{const payload=JSON.parse(atob(body.replace(/-/g,"+").replace(/_/g,"/")));return payload.sub==="global-item-admin"&&payload.exp>Date.now()}catch{return false}
-}
 function admRefreshAccess(){
   const allowed=adminNameCandidate();
   if($("ADM_LOGIN_BOX"))$("ADM_LOGIN_BOX").hidden=true;

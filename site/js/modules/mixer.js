@@ -47,7 +47,6 @@ function mixerCraft(){
   toast(`🧃 ${qty}× Suco de Frutas (+${xp} XP) criado${qty>1?"s":""}!`);
   renderMixer();
 }
-function mixerBerryLabel(k){return`${typeof berrySpriteHtml==="function"?berrySpriteHtml(k):""}${esc(IT[k][0])}`}
 function renderMixer(){
   const root=$("MIX");if(!root)return;
   const m=mixerSanitize(),berries=mixerBerryKeys(),chosen=mixerChosen(),sugarInv=S.inv.sugar||0;

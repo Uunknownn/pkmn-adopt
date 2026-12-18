@@ -171,11 +171,11 @@ const TICKET_SHOP_CATALOG = [
     borderColor: "#6366f1",
     icon: "🃏",
     title: "Blister Médio",
-    desc: "Pacote com <b>10 cartas Pokémon aleatórias de Triple Triad</b> adicionadas à sua coleção.",
+    desc: "Pacote com <b>10 cartas Pokémon aleatórias de Triple Triad</b>, sempre de espécies que você ainda não tem na coleção.",
     tickets: 20,
     grant: () => {
       const count = grantDuelBlister(10);
-      return `🃏 ${count} cartas Pokémon aleatórias adicionadas à coleção de Triple Triad!`;
+      return `🃏 ${count} cartas Pokémon inéditas adicionadas à coleção de Triple Triad!`;
     }
   },
   {
@@ -185,11 +185,11 @@ const TICKET_SHOP_CATALOG = [
     borderColor: "#8b5cf6",
     icon: "🎴",
     title: "Blister Grande",
-    desc: "Pacote com <b>25 cartas Pokémon aleatórias de Triple Triad</b> adicionadas à sua coleção.",
+    desc: "Pacote com <b>25 cartas Pokémon aleatórias de Triple Triad</b>, sempre de espécies que você ainda não tem na coleção.",
     tickets: 50,
     grant: () => {
       const count = grantDuelBlister(25);
-      return `🎴 ${count} cartas Pokémon aleatórias adicionadas à coleção de Triple Triad!`;
+      return `🎴 ${count} cartas Pokémon inéditas adicionadas à coleção de Triple Triad!`;
     }
   },
   {

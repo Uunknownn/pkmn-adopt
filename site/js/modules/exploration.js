@@ -16,7 +16,6 @@ const exploreBattleItemPrice=id=>{const item=IT[id],base=Math.max(0,Math.floor(N
 const EXP_TYPE_NAMES={n:"normal",f:"fire",w:"water",g:"grass",e:"electric",i:"ice",c:"fighting",p:"poison",d:"ground",y:"flying",s:"psychic",b:"bug",r:"rock",h:"ghost",a:"dragon",k:"dark",t:"steel",z:"fairy"};
 const EXP_TYPE_CODES=Object.fromEntries(Object.entries(EXP_TYPE_NAMES).map(([k,v])=>[v,k]));
 const EXP_DIFFICULTIES={easy:{label:"Fácil",min:.5,max:.8,reward:.5},normal:{label:"Normal",min:.8,max:1.2,reward:1},hard:{label:"Difícil",min:1.2,max:2,reward:1.5}};
-const EXP_STAT_NAMES={hp:"HP",attack:"Atk",defense:"Def",spAttack:"SpA",spDefense:"SpD",speed:"Vel"};
 const EXP_CACHE_KEY="pkchoc-beta-pokeapi-v1",EXP_CACHE_LIMIT=72;
 let EXP_CACHE={pokemon:{},moves:{}},EXP_PENDING={},EXP_MOVE_PENDING={};
 const EXP_MON_INIT=new Set(),EXP_WILD_PENDING=new WeakSet();
@@ -91,18 +90,6 @@ async function explorePokemonData(d){
     }finally{delete EXP_PENDING[key]}
   })();return EXP_PENDING[key];
 }
-function exploreLocalizedName(data){
-  const pt=(data.names||[]).find(n=>n.language?.name==="pt");return pt?.name||String(data.name||"Golpe").replace(/-/g," ").replace(/\b\w/g,x=>x.toUpperCase());
-}
-async function exploreMoveData(id){
-  const key=String(id);if(EXP_CACHE.moves[key])return EXP_CACHE.moves[key];if(EXP_MOVE_PENDING[key])return EXP_MOVE_PENDING[key];
-  EXP_MOVE_PENDING[key]=(async()=>{
-    try{
-      const m=await exploreFetchJson(`${EXP_API}/move/${id}/`),data={id:+m.id,name:m.name,displayName:exploreLocalizedName(m),power:m.power==null?0:+m.power,accuracy:m.accuracy==null?100:+m.accuracy,pp:Math.max(1,+m.pp||1),priority:+m.priority||0,damageClass:m.damage_class?.name||"status",type:EXP_TYPE_CODES[m.type?.name]||"n",statChanges:(m.stat_changes||[]).map(x=>({stat:x.stat?.name,change:+x.change||0})),target:m.target?.name||"selected-pokemon",ailment:m.meta?.ailment?.name||"none",ailmentChance:+m.meta?.ailment_chance||0};
-      EXP_CACHE.moves[key]=data;exploreCacheSave();return data;
-    }catch(_){const name=key==="33"?"Tackle":"Golpe";return{id:+id,name:name.toLowerCase(),displayName:name,power:40,accuracy:100,pp:35,priority:0,damageClass:"physical",type:"n",statChanges:[],target:"selected-pokemon",ailment:"none",ailmentChance:0,offline:true}}
-  })();return EXP_MOVE_PENDING[key];
-}
 function exploreCalcStats(base,level){
   const n=Math.max(1,+level||1),iv=31,ev=0;
   return{hp:Math.floor(((2*(base.hp||45)+iv+Math.floor(ev/4))*n)/100)+n+10,
@@ -112,7 +99,6 @@ function exploreCalcStats(base,level){
     spDefense:Math.floor(((2*(base.spDefense||65)+iv+Math.floor(ev/4))*n)/100)+5,
     speed:Math.floor(((2*(base.speed||45)+iv+Math.floor(ev/4))*n)/100)+5};
 }
-function exploreMaxHp(c,data){return exploreCalcStats(data.stats,c.lv||1).hp}
 function exploreEnsureUid(c){if(!c.exploreUid)c.exploreUid="xp"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);return c.exploreUid}
 function exploreNeedRecovery(c){return!!(c&&(c.battleFainted||(+c.battleHp<=0)||(c.battleActions||[]).some(a=>a&&+a.pp<=0)))}
 function exploreFixedActions(types,oldActions){
@@ -176,7 +162,6 @@ function exploreRenderRecovery(){
   const cost=exploreCurrentCost(),total=explorePartyMons().length;
   el.innerHTML=`<div class="explore-recovery"><b>🩺 Curar toda a Party</b><small>A cura restaura HP, PP e estados de todos os ${total} Pokémon da Party (${injured.length} precisam de recuperação).</small><small>${cost===0?"Próxima recuperação: grátis":`Próxima recuperação: 🪙 ${cost.toLocaleString("pt-BR")}`} · reinicia após 10 minutos</small><button id="EXP_RECOVER_PARTY" class="b ok-b" onclick="exploreRecoverParty()" ${S.co<cost?"disabled":""}>💚 Curar toda a Party${cost?` · 🪙 ${cost.toLocaleString("pt-BR")}`:" · grátis"}</button></div>`;
 }
-function exploreSetRecoveryTarget(uid){exploreState().recovery.selected=uid;save()}
 async function exploreRecoverParty(){
   const s=exploreState(),r=s.recovery,mons=explorePartyMons();if(!mons.length)return toast("Sua Party não tem Pokémon para recuperar.");
   const cost=exploreCurrentCost(),button=$("EXP_RECOVER_PARTY");if(S.co<cost)return toast("Moedas insuficientes para recuperar a Party.");if(button)button.disabled=true;
@@ -266,9 +251,6 @@ function exploreAreaClick(id){
   }
   saveNow();renderHeader();renderExplore();if(s.encounter?.phase==="loading"){const e=s.encounter;explorePokemonData(e.d).then(data=>explorePrepareWild(e,data)).catch(()=>{})}
 }
-function exploreSelectParty(uid){
-  const c=exploreGetPokemonByUid(uid);if(!c)return;exploreState().activeUid=uid;save();renderExplore();
-}
 function exploreCanBattle(c){return!!(c&&c.t==="mon"&&!exploreNeedRecovery(c)&&Array.isArray(c.battleActions)&&c.battleActions.some(a=>a&&a.pp>0))}
 async function exploreChooseFight(){
   const s=exploreState(),e=s.encounter;if(!e||e.phase!=="wild")return;e.phase="choose";saveNow();exploreOpenFighterModal(true);
@@ -321,7 +303,6 @@ function exploreTypeEffect(moveType,defTypes){
   if(!moveType||!DUEL_TYPE_REL[moveType])return 1;let m=1;for(const t of defTypes||[]){const r=DUEL_TYPE_REL[moveType];if(r.none.includes(t))return 0;if(r.double.includes(t))m*=2;else if(r.half.includes(t))m*=.5}return m;
 }
 function exploreStageMultiplier(stage){const s=Math.max(-6,Math.min(6,+stage||0));return s>=0?(2+s)/2:2/(2-s)}
-function exploreAccuracyMultiplier(stage){const s=Math.max(-6,Math.min(6,+stage||0));return s>=0?(3+s)/3:3/(3-s)}
 function exploreBattleSide(e,who){
   if(who==="player"){const c=exploreGetPokemonByUid(e.playerUid);return c?{mon:c,level:+c.lv||1,hp:+c.battleHp||0,maxHp:+c.battleMaxHp||1,baseStats:exploreGetLocalStats(c.d),types:EXP_CACHE.pokemon[String(exploreApiId(c.d))]?.types||[...(TYP[exploreApiId(c.d)-1]||"n")],stages:e.playerStages||{},key:"player"}:null}
   return{mon:null,level:+e.lv||1,hp:+e.hp||0,maxHp:+e.maxHp||1,baseStats:(e.baseStats?Object.values(e.baseStats):exploreGetLocalStats(e.d)),types:e.types||[...(TYP[e.d-1]||"n")],stages:e.wildStages||{},key:"wild"};
@@ -336,12 +317,6 @@ function exploreGetEffectiveStat(side,key){
   const stageKey={attack:"atk",defense:"def",spAttack:"spa",spDefense:"spd",speed:"speed"}[key];let mult=stageKey?exploreStageMultiplier(side.stages[stageKey]):1;
   if(key==="speed"&&side.mon?.battleStatus==="paralysis")mult*=.5;return Math.max(1,Math.floor(value*mult));
 }
-function exploreApplyStage(e,who,stat,change){
-  const side=who==="player"?e.playerStages:e.wildStages;if(!side)return;
-  const key={attack:"atk",defense:"def", "special-attack":"spa","special-defense":"spd",speed:"speed",accuracy:"accuracy",evasion:"evasion"}[stat];if(!key)return;
-  side[key]=Math.max(-6,Math.min(6,(+side[key]||0)+change));
-}
-function exploreMoveTarget(move,actor){return["user","users-field","user-and-allies","allies"].includes(move.target)?actor:(actor==="player"?"wild":"player")}
 function exploreDamage(attacker,defender,move){
   if(!move.power||move.damageClass==="status")return{damage:0,effect:exploreTypeEffect(move.type,defender.types),critical:false,random:1};
   const physical=move.damageClass==="physical",defKey=physical?"defense":"spDefense";
@@ -356,11 +331,6 @@ function exploreDamage(attacker,defender,move){
 function exploreAppendLog(e,msg){if(!Array.isArray(e.log))e.log=[];e.log.push(msg);if(e.log.length>30)e.log=e.log.slice(-30)}
 function exploreSetHp(e,who,value){if(who==="player"){const c=exploreGetPokemonByUid(e.playerUid);if(c){c.battleHp=Math.max(0,Math.min(c.battleMaxHp||1,value));if(c.battleHp<=0)c.battleFainted=1}}
   else e.hp=Math.max(0,Math.min(e.maxHp||1,value));}
-function exploreApplyAilment(e,who,ailment){
-  const c=who==="player"?exploreGetPokemonByUid(e.playerUid):null;
-  if(who==="player"){if(c&&!c.battleStatus)c.battleStatus=ailment}
-  else if(!e.wildStatus)e.wildStatus=ailment;
-}
 function exploreSideStatus(e,who){const c=who==="player"?exploreGetPokemonByUid(e.playerUid):null;return c?.battleStatus||(who==="wild"?e.wildStatus:"")||""}
 function exploreApplyResidual(e){
   ["player","wild"].forEach(who=>{
@@ -368,7 +338,6 @@ function exploreApplyResidual(e){
     const side=exploreBattleSide(e,who),damage=Math.max(1,Math.floor(side.maxHp/(status==="burn"?16:8)));exploreSetHp(e,who,side.hp-damage);exploreAppendLog(e,`${who==="player"?"Seu ":"O "}${N[exploreActorMon(e,who).d-1]||"Pokémon"} sofreu ${damage} de dano por ${status==="burn"?"queimadura":"veneno"}.`);
   });
 }
-function exploreActionName(action){return action?.name||"Ação"}
 function exploreActorMon(e,who){return who==="player"?exploreGetPokemonByUid(e.playerUid):{d:e.d,lv:e.lv,s:0}}
 function exploreDoAttack(e,actor,action){
   const attacker=exploreBattleSide(e,actor),targetWho=actor==="player"?"wild":"player",defender=exploreBattleSide(e,targetWho);if(!attacker||!defender||attacker.hp<=0)return;

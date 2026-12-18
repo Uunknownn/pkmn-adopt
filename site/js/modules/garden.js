@@ -14,7 +14,6 @@ function gardenEnsureState(){
   return S.garden;
 }
 function gardenJarCost(){const g=gardenEnsureState();return g.jarCount*GARDEN_JAR_COST_STEP}
-function gardenFormatTime(ms){const sec=Math.max(0,Math.ceil(ms/1000));return sec>=60?`${Math.floor(sec/60)}m ${sec%60}s`:`${sec}s`}
 function gardenBerryPluralName(name){return name.endsWith("Berry")?`${name.slice(0,-5)}Berries`:`${name}s`}
 function gardenAvailableSeeds(){return Object.entries(GARDEN_SEED_TO_BERRY).filter(([seed])=>S.inv[seed]>0)}
 function gardenSeedOptions(){return gardenAvailableSeeds().map(([seed,berry])=>`<option value="${seed}">${gardenEscape(IT[berry]?.[0]||berry)} Seed · ×${S.inv[seed]}</option>`).join("")}
@@ -68,14 +67,6 @@ function gardenPlant(jarIndex,chosenSeed){
   const now=Date.now(),growMs=(60+Math.floor(Math.random()*241))*1000;
   S.inv[seedId]--;g.jars[jarIndex]={seedId,berryId,plantedAt:now,readyAt:now+growMs,water:0,lastWaterTick:now,lastProduceAt:now,produced:0,pendingBerries:0,berriesSinceSeed:0,seedReady:true,lifespan:gardenRandomLifespan(),lifeUsed:0,life130:1};
   toast(`🌱 ${IT[berryId]?.[0]||"Berry"} plantada no jarro ${jarIndex+1}!`);saveNow();render();
-}
-function gardenReplant(jarIndex){
-  const g=gardenEnsureState(),old=g.jars[jarIndex];if(!old||old.seedReady!==false)return;
-  const seedId=gardenSelectedSeed(),berryId=GARDEN_SEED_TO_BERRY[seedId];
-  if(!berryId||!(S.inv[seedId]>0))return toast("Escolha uma semente disponível para replantar.");
-  const now=Date.now(),growMs=(60+Math.floor(Math.random()*241))*1000;
-  S.inv[seedId]--;g.jars[jarIndex]={seedId,berryId,plantedAt:now,readyAt:now+growMs,water:0,lastWaterTick:now,lastProduceAt:now,produced:0,pendingBerries:0,berriesSinceSeed:0,seedReady:true,lifespan:gardenRandomLifespan(),lifeUsed:0,life130:1};
-  toast(`🌱 Nova semente plantada no jarro ${jarIndex+1}!`);saveNow();render();
 }
 function gardenBuyJar(){
   const g=gardenEnsureState(),cost=gardenJarCost();

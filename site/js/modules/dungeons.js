@@ -117,7 +117,6 @@ function dungeonRollItemEvent(e,index,cfg){
       const lateY=df>=10?["bd5","bd6"]:df>=9?["bd3","bd4"]:df>=8?["bd1","bd2"]:df>=7?["ba5","ba6"]:df>=5?["ba3","ba4"]:df>=3?["ba2","ba3"]:["ba1","ba2"];
       const rareTD=df>=9?["dg_t1","dg_t2","dg_t3","dg_d1","dg_d2","dg_d3"]:df>=7?["dg_t1","dg_t2","dg_d1","dg_d2"]:df>=5?["dg_t1","dg_d1"]:[];
       const rareEnergy=df>=8?["en3","en4","en5","em1","em2","em3","em4","dg_em1","dg_em2"]:df>=5?["en3","en4","em1","em2","em3"]:["en3","em1","em2"];
-      const highXp=df>=9?["dg_c4","dg_c5","dg_c6","c6"]:df>=7?["dg_c1","dg_c2","dg_c3","c5"]:df>=5?["l5","c5"]:[];
       const highX=df>=9?["dg_x6","dg_x7","dg_x8"]:df>=7?["dg_x4","dg_x5","dg_x6"]:df>=5?["dg_x2","dg_x3","dg_x4"]:["dg_x1","dg_x2"];
       const rareBattleXp=df>=9?["dg_bx3","dg_bx4"]:df>=7?["dg_bx2","dg_bx3"]:df>=5?["dg_bx1","dg_bx2"]:[];
       const rareShiny=df>=9?["dg_s1","dg_s2","dg_s3"]:df>=7?["dg_s1","dg_s2"]:df>=5?["dg_s1"]:[];

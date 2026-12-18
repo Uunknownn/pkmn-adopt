@@ -8,15 +8,15 @@
 .cauldron-pot{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto;pointer-events:none}
 .cauldron-target{position:absolute;left:50%;top:43%;display:grid;width:48px;height:48px;place-items:center;transform:translate(-50%,-50%);border:2px solid #e9d5ff;border-radius:50%;background:#23143ccc;box-shadow:0 0 16px #c084fcaa;pointer-events:none}
 .cauldron-target img{width:38px;height:38px;object-fit:contain;image-rendering:pixelated}
-.cauldron-drop-hint{position:absolute;left:50%;top:79%;transform:translateX(-50%);padding:3px 8px;border-radius:999px;background:#20132ddd;color:#fff;font-size:11px;white-space:nowrap;pointer-events:none}
+
 .cauldron-timer{display:flex;align-items:center;justify-content:center;gap:12px;width:min(360px,100%);margin:4px auto 8px;padding:8px 14px;border:2px solid #f59e0b;border-radius:12px;background:#f59e0b20;font-weight:900}
 .cauldron-timer span{font-size:13px;letter-spacing:.04em}
 .cauldron-timer b{min-width:44px;font-size:26px;font-variant-numeric:tabular-nums;color:#b45309}
 .cauldron-timer.urgent{border-color:#ef4444;background:#ef444420;animation:cauldronTimerPulse .35s ease-in-out infinite alternate}
 .cauldron-timer.urgent b{color:#dc2626}
 @keyframes cauldronTimerPulse{to{box-shadow:0 0 0 4px #ef444433}}
-.cauldron-instruction{max-width:760px;margin:8px auto;line-height:1.5}
-@media(max-width:520px){.cauldron-stage{height:440px;margin:4px auto 12px}.cauldron-gem{width:68px;height:68px;padding:4px}.cauldron-drop-zone{width:190px;height:190px}.cauldron-target{width:42px;height:42px}.cauldron-target img{width:34px;height:34px}.cauldron-drop-hint{top:79%;font-size:10px}.cauldron-timer{margin-top:2px}.cauldron-timer b{font-size:23px}.cauldron-instruction{font-size:13px;line-height:1.45}.cauldron-progress{font-size:13px}}
+
+@media(max-width:520px){.cauldron-stage{height:440px;margin:4px auto 12px}.cauldron-gem{width:68px;height:68px;padding:4px}.cauldron-drop-zone{width:190px;height:190px}.cauldron-target{width:42px;height:42px}.cauldron-target img{width:34px;height:34px}.cauldron-timer{margin-top:2px}.cauldron-timer b{font-size:23px}}
 
 /* Ajustes de interface solicitados na beta. */
 .dot img{width:137.97%!important;height:auto!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
@@ -53,7 +53,6 @@
 /* Beta: oculta a linha de XP sob o botão de interação. */
 #M #MS{display:none!important}
 
-
 /* Card de destaque para a opção de previsão de cartas em Duelos. */
 .duel-prediction-highlight{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px;padding:14px 16px;border:2px solid #8b5cf6;border-left:6px solid #7c3aed;border-radius:14px;background:linear-gradient(110deg,rgba(124,58,237,.15),rgba(59,130,246,.09));box-shadow:0 5px 16px rgba(76,29,149,.14)}
 .duel-prediction-highlight>span{line-height:1.45}
@@ -61,7 +60,6 @@
 .duel-prediction-highlight>span>small{font-size:12px}
 .duel-prediction-highlight .duel-prediction-toggle{flex:0 0 auto}
 @media(max-width:520px){.duel-prediction-highlight{align-items:stretch;flex-direction:column;gap:9px;padding:12px}.duel-prediction-highlight .duel-prediction-toggle{width:100%}}
-
 
 /* Duelos: cards no tabuleiro usam azul para o jogador e vermelho para o oponente. */
 .duel-board-cell.player .duel-card.on-board{background:linear-gradient(145deg,#2563eb,#1e40af)!important;border:1px solid #60a5fa!important;color:#fff!important}
@@ -72,7 +70,6 @@
 .pk-toast:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .appearance-toast-setting{display:flex;align-items:center;gap:8px;flex:1 1 100%;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:12px;font-weight:700;cursor:pointer}
 .appearance-toast-setting input{width:18px;height:18px;min-height:18px;margin:0;accent-color:var(--ac)}
-
 
 /* Beta: chances efetivas no laboratório. */
 .lab-chance-legend{margin:14px 0 4px;padding:13px;border:1.5px solid var(--bd);border-left:4px solid var(--ac);border-radius:12px;background:var(--card);color:var(--tx)}
@@ -85,7 +82,6 @@
 .lab-chance-legend>small{display:block;margin-top:9px;color:var(--mut);font-size:11px;line-height:1.45}
 .store-equip-dialog .release-confirm-actions{flex-direction:column}
 .store-equip-dialog .release-confirm-actions .b,.store-equip-dialog>#STORE_EQUIP_CANCEL{width:100%;min-height:42px}
-
 
 /* Temas escuros adicionais para Aparência. */
 :root[data-skin="midnight"]{--bg:#080b18;--bg2:#11162a;--card:#191f38;--tx:#eef2ff;--mut:#a5b4fc;--ac:#6366f1;--ac2:#a5b4fc;--bd:#30395f;--sh:0 6px 18px #02061788}
@@ -101,12 +97,11 @@
 
 /* /beta: trainer equipment control below the HUD statistics */
 .trainer-equipment-top{display:grid;grid-template-columns:minmax(145px,auto) minmax(180px,1fr);align-items:center;gap:6px 12px;width:100%;padding-top:10px;border-top:1px solid var(--bd)}
-.trainer-equipment-top-title{font-size:13px;font-weight:900;color:var(--tx)}
+
 .trainer-equipment-top-control{min-width:0}
 .trainer-equipment-top-control select{width:100%;min-width:0}
 .trainer-equipment-top .trainer-equipment-effect{grid-column:1/-1;margin:0;padding:7px 10px;font-size:12px}
 @media(max-width:520px){.trainer-equipment-top{grid-template-columns:1fr;gap:5px}.trainer-equipment-top .trainer-equipment-effect{grid-column:1}}
-
 
 /* Pousada: mini game de memória 6x6. */
 .inn-memory-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;width:min(420px,100%);margin:14px auto;padding:10px;border:2px solid var(--bd);border-radius:16px;background:var(--bg);box-shadow:0 8px 22px #0002;touch-action:manipulation}
@@ -118,14 +113,13 @@
 @media(max-width:520px){.inn-memory-grid{gap:5px;padding:7px}.inn-memory-tile{border-radius:7px}}
 
 /* Jardim */
-.garden-heading{margin:0 0 14px;padding:16px;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(125deg,color-mix(in srgb,#16a34a 14%,var(--card)),var(--card))}.garden-heading h2{margin:0 0 5px;color:var(--tx);font-size:clamp(21px,3vw,28px)}.garden-heading p{margin:0;color:var(--mut);font-size:13px;line-height:1.5}.garden-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:11px 13px;border:1px solid color-mix(in srgb,#16a34a 35%,var(--bd));border-radius:12px;background:color-mix(in srgb,#16a34a 7%,var(--card));color:var(--tx)}.garden-summary small{flex-basis:100%;color:var(--mut);font-size:10px}.garden-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.garden-jar{display:flex;min-width:0;flex-direction:column;align-items:center;gap:8px;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card);box-shadow:var(--sh);text-align:center}.garden-jar.garden-ready{border-color:#22c55e;box-shadow:0 0 0 2px color-mix(in srgb,#22c55e 18%,transparent),var(--sh)}.garden-jar.garden-growing{border-color:#eab308}.garden-jar-icon{font-size:46px;line-height:1}.garden-jar h3{margin:0;color:var(--tx);font-size:16px}.garden-jar p{margin:0;color:var(--mut);font-size:11px;line-height:1.4}.garden-jar select{width:100%;min-width:0;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}.garden-jar .b{width:100%}.garden-jar-top{display:flex;align-items:center;justify-content:center;gap:9px;width:100%}.garden-jar-top .garden-jar-icon{font-size:34px}.garden-jar-top>div:last-child{display:flex;flex-direction:column;align-items:flex-start;text-align:left}.garden-jar-top small{color:var(--mut);font-size:10px}.garden-berry-sprite{width:48px;height:48px;object-fit:contain;image-rendering:auto}.garden-progress{display:flex;align-items:center;gap:8px;width:100%;font-size:11px;font-weight:800;color:var(--tx)}.garden-progress>b{min-width:4ch;text-align:right;white-space:nowrap}.garden-waterbar{flex:1;min-width:40px;width:auto;height:9px;overflow:hidden;border:1px solid var(--bd);border-radius:99px;background:var(--bg2)}.garden-waterbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .2s ease}.garden-status{min-height:31px}.garden-jar>small{color:var(--mut);font-size:10px}.garden-water-button{background:#2563eb!important;border-color:#60a5fa!important;color:#fff!important}.garden-fertilize-button{background:#15803d!important;border-color:#4ade80!important;color:#fff!important}.garden-empty .garden-jar-icon{filter:saturate(.65)}@media(max-width:600px){.garden-summary{align-items:stretch;flex-direction:column}.garden-summary .b{width:100%}.garden-grid{grid-template-columns:1fr 1fr;gap:8px}.garden-jar{padding:10px 8px}.garden-jar-icon{font-size:36px}.garden-jar-top .garden-jar-icon{font-size:28px}.garden-jar h3{font-size:13px}.garden-jar b{font-size:11px}.garden-jar p,.garden-jar select,.garden-jar .b{font-size:10px}}
+.garden-heading{margin:0 0 14px;padding:16px;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(125deg,color-mix(in srgb,#16a34a 14%,var(--card)),var(--card))}.garden-heading h2{margin:0 0 5px;color:var(--tx);font-size:clamp(21px,3vw,28px)}.garden-heading p{margin:0;color:var(--mut);font-size:13px;line-height:1.5}.garden-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:11px 13px;border:1px solid color-mix(in srgb,#16a34a 35%,var(--bd));border-radius:12px;background:color-mix(in srgb,#16a34a 7%,var(--card));color:var(--tx)}.garden-summary small{flex-basis:100%;color:var(--mut);font-size:10px}.garden-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.garden-jar{display:flex;min-width:0;flex-direction:column;align-items:center;gap:8px;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card);box-shadow:var(--sh);text-align:center}.garden-jar.garden-ready{border-color:#22c55e;box-shadow:0 0 0 2px color-mix(in srgb,#22c55e 18%,transparent),var(--sh)}.garden-jar.garden-growing{border-color:#eab308}.garden-jar-icon{font-size:46px;line-height:1}.garden-jar h3{margin:0;color:var(--tx);font-size:16px}.garden-jar p{margin:0;color:var(--mut);font-size:11px;line-height:1.4}.garden-jar select{width:100%;min-width:0;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}.garden-jar .b{width:100%}.garden-jar-top{display:flex;align-items:center;justify-content:center;gap:9px;width:100%}.garden-jar-top .garden-jar-icon{font-size:34px}.garden-jar-top>div:last-child{display:flex;flex-direction:column;align-items:flex-start;text-align:left}.garden-jar-top small{color:var(--mut);font-size:10px}.garden-berry-sprite{width:48px;height:48px;object-fit:contain;image-rendering:auto}.garden-progress{display:flex;align-items:center;gap:8px;width:100%;font-size:11px;font-weight:800;color:var(--tx)}.garden-progress>b{min-width:4ch;text-align:right;white-space:nowrap}.garden-waterbar{flex:1;min-width:40px;width:auto;height:9px;overflow:hidden;border:1px solid var(--bd);border-radius:99px;background:var(--bg2)}.garden-waterbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .2s ease}.garden-jar>small{color:var(--mut);font-size:10px}.garden-water-button{background:#2563eb!important;border-color:#60a5fa!important;color:#fff!important}.garden-fertilize-button{background:#15803d!important;border-color:#4ade80!important;color:#fff!important}.garden-empty .garden-jar-icon{filter:saturate(.65)}@media(max-width:600px){.garden-summary{align-items:stretch;flex-direction:column}.garden-summary .b{width:100%}.garden-grid{grid-template-columns:1fr 1fr;gap:8px}.garden-jar{padding:10px 8px}.garden-jar-icon{font-size:36px}.garden-jar-top .garden-jar-icon{font-size:28px}.garden-jar h3{font-size:13px}.garden-jar b{font-size:11px}.garden-jar p,.garden-jar select,.garden-jar .b{font-size:10px}}
 
 .garden-plant-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:13px;border:2px solid #16a34a;border-radius:14px;background:color-mix(in srgb,#16a34a 10%,var(--card));color:var(--tx)}.garden-plant-panel b{flex-basis:100%;font-size:14px}.garden-plant-panel select{flex:1 1 220px;width:auto}.garden-plant-panel .b{flex:1 1 190px}.garden-plant-panel small{flex-basis:100%}@media(max-width:600px){.garden-plant-panel{align-items:stretch;flex-direction:column}.garden-plant-panel select,.garden-plant-panel .b{width:100%;flex-basis:auto}}
 
 .garden-plant-state{display:inline-block;margin-top:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:900;letter-spacing:.04em}.garden-plant-state.growing{color:#854d0e;background:#fef3c7;border:1px solid #facc15}.garden-plant-state.mature{color:#14532d;background:#dcfce7;border:1px solid #22c55e;box-shadow:0 0 0 2px #22c55e33}
 
 .garden-summary .b:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed;box-shadow:none}
-
 
 /* Jardim: informar o custo de irrigação e destacar controles indisponíveis. */
 .garden-irrigation-note{margin:0 0 8px;padding:8px 12px;border:1px solid color-mix(in srgb,#2563eb 35%,var(--bd));border-radius:10px;background:color-mix(in srgb,#2563eb 8%,var(--card));color:var(--tx);font-size:12px;font-weight:700}.garden-plant-panel-disabled{opacity:.62;filter:saturate(.55)}.garden-plant-panel :disabled,.garden-water-button:disabled,.garden-fertilize-button:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed;box-shadow:none}
@@ -152,7 +146,6 @@
 /* Party: sprites 10% menores (137.97% -> 124.17%) */
 #P .dot img{width:124.17%!important}
 
-
 /* Seletor de receitas consumíveis do Caldeirão. */
 .cauldron-recipe-backdrop{position:fixed;z-index:10020;inset:0;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.72);backdrop-filter:blur(3px)}
 .cauldron-recipe-modal{width:min(560px,100%);max-height:min(82vh,760px);overflow:auto;padding:18px;border:2px solid #a78bfa;border-radius:18px;background:var(--card,#fff);color:var(--tx,#111827);box-shadow:0 20px 60px #0006}
@@ -174,7 +167,7 @@ nav .nav-top button{flex:1 1 0;min-width:0}
 .tg-tile.tg-picked .tg-reveal-emoji{display:grid;place-items:center;width:100%;height:100%;color:initial;font-size:clamp(26px,8vw,44px);line-height:1}
 
 /* v1.13: tela de criação de perfil com imagem de fundo (estilo login) */
-#NM:not(.edit){background:linear-gradient(rgba(9,13,22,.2),rgba(9,13,22,.55)),url("login-bg.jpg") center/cover no-repeat;-webkit-backdrop-filter:none;backdrop-filter:none}
+#NM:not(.edit){background:linear-gradient(rgba(9,13,22,.2),rgba(9,13,22,.55)),url("login-bg.webp") center/cover no-repeat;-webkit-backdrop-filter:none;backdrop-filter:none}
 #NM:not(.edit) .box{background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
 /* Fey: sprite em tons de roxo com máscara de galáxia recortada no formato do sprite. */
