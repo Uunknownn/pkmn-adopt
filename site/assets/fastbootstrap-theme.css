@@ -1,0 +1,104 @@
+/* Tema FastBootstrap (Atlassian Design) — https://fastbootstrap.com/
+   Duas variantes: data-skin="fastbootstrap" (claro) e "fastbootstrap-dark" (escuro).
+   Valores extraídos dos design tokens oficiais (--ds-*) do pacote fastbootstrap 2.2.0. */
+:root[data-skin="fastbootstrap"],:root[data-skin="fastbootstrap-dark"]{
+  --fb-font:-apple-system,BlinkMacSystemFont,"Segoe UI","Roboto","Oxygen","Ubuntu","Fira Sans","Droid Sans","Helvetica Neue",sans-serif;
+  --fb-radius:4px;--fb-radius-lg:8px;
+  --fx-bg:none;--glow:transparent;
+}
+:root[data-skin="fastbootstrap"]{
+  color-scheme:light;
+  --bg:#f7f8f9;--bg2:#f1f2f4;--card:#ffffff;--tx:#172b4d;--mut:#626f86;--bd:rgba(9,30,66,.14);
+  --ac:#0c66e4;--ac2:#388bff;--ok:#1f845a;
+  --r0:#626f86;--r1:#1f845a;--r2:#0c66e4;--r3:#6e5dc6;--r4:#d9730d;--r5:#cd519d;
+  --sh:0 1px 1px rgba(9,30,66,.25),0 0 1px rgba(9,30,66,.31);
+  --fb-raise:0 8px 12px rgba(9,30,66,.15),0 0 1px rgba(9,30,66,.31);
+  --fb-brand:#0c66e4;--fb-brand-h:#0055cc;--fb-brand-tx:#ffffff;
+  --fb-neutral:rgba(9,30,66,.06);--fb-neutral-h:rgba(9,30,66,.14);--fb-neutral-tx:#172b4d;
+  --fb-sel:#e9f2ff;--fb-sel-tx:#0c66e4;
+  --fb-danger:#ca3521;--fb-danger-h:#ae2a19;--fb-danger-tx:#ffffff;
+  --fb-success:#1f845a;--fb-success-h:#216e4e;--fb-success-tx:#ffffff;
+  --fb-input:#ffffff;--fb-focus:#388bff;--fb-off-bg:rgba(9,30,66,.04);--fb-off-tx:rgba(9,30,66,.31);
+  --fb-info-bg:#e9f2ff;--fb-info-tx:#0055cc;--fb-warn-bg:#fff7d6;--fb-warn-tx:#974f0c;
+}
+:root[data-skin="fastbootstrap-dark"]{
+  color-scheme:dark;
+  --bg:#1d2125;--bg2:#161a1d;--card:#22272b;--tx:#b6c2cf;--mut:#8c9bab;--bd:rgba(166,197,226,.16);
+  --ac:#579dff;--ac2:#85b8ff;--ok:#4bce97;
+  --r0:#8c9bab;--r1:#4bce97;--r2:#579dff;--r3:#9f8fef;--r4:#f5a05f;--r5:#e774bb;
+  --sh:0 1px 1px rgba(3,4,4,.5),0 0 1px rgba(3,4,4,.5);
+  --fb-raise:0 8px 12px rgba(3,4,4,.36),0 0 1px rgba(3,4,4,.5);
+  --fb-brand:#579dff;--fb-brand-h:#85b8ff;--fb-brand-tx:#1d2125;
+  --fb-neutral:rgba(161,189,217,.08);--fb-neutral-h:rgba(166,197,226,.16);--fb-neutral-tx:#b6c2cf;
+  --fb-sel:#092957;--fb-sel-tx:#579dff;
+  --fb-danger:#f87462;--fb-danger-h:#ff9c8f;--fb-danger-tx:#1d2125;
+  --fb-success:#4bce97;--fb-success-h:#7ee2b8;--fb-success-tx:#1d2125;
+  --fb-input:#22272b;--fb-focus:#85b8ff;--fb-off-bg:rgba(161,189,217,.03);--fb-off-tx:rgba(166,197,226,.36);
+  --fb-info-bg:#092957;--fb-info-tx:#85b8ff;--fb-warn-bg:#3d2e00;--fb-warn-tx:#f5cd47;
+}
+
+/* ---------- Base ---------- */
+:root[data-skin^="fastbootstrap"] body{background:var(--bg);font-family:var(--fb-font);letter-spacing:0}
+:root[data-skin^="fastbootstrap"] body::before,:root[data-skin^="fastbootstrap"] body::after{display:none}
+:root[data-skin^="fastbootstrap"] button,:root[data-skin^="fastbootstrap"] input,:root[data-skin^="fastbootstrap"] select,:root[data-skin^="fastbootstrap"] textarea{font-family:var(--fb-font)}
+:root[data-skin^="fastbootstrap"] a{color:var(--ac)}
+:root[data-skin^="fastbootstrap"] ::selection{background:var(--fb-sel);color:var(--fb-sel-tx)}
+:root[data-skin^="fastbootstrap"] :focus-visible{outline:2px solid var(--fb-focus);outline-offset:2px}
+:root[data-skin^="fastbootstrap"] h3{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mut)}
+:root[data-skin^="fastbootstrap"] h3::after{background:var(--bd)}
+:root[data-skin^="fastbootstrap"] .disc{border-top-color:var(--bd)}
+
+/* ---------- Botões (FastBootstrap .btn) ---------- */
+:root[data-skin^="fastbootstrap"] button.b,:root[data-skin^="fastbootstrap"] button.b:not(.sec-b):not(.ok-b):not(.dn-b):not(.main-on){
+  background:var(--fb-brand);color:var(--fb-brand-tx);border:0;border-bottom:0;box-shadow:none;font-weight:500;font-size:14px;min-height:36px;padding:7px 14px;text-shadow:none;filter:none}
+:root[data-skin^="fastbootstrap"] button.b:hover:not(:disabled){background:var(--fb-brand-h);filter:none;box-shadow:none}
+:root[data-skin^="fastbootstrap"] button.b:active:not(:disabled){transform:none;filter:brightness(.94)}
+:root[data-skin^="fastbootstrap"] button.b.sec-b{background:var(--fb-neutral);color:var(--fb-neutral-tx)}
+:root[data-skin^="fastbootstrap"] button.b.sec-b:hover:not(:disabled){background:var(--fb-neutral-h)}
+:root[data-skin^="fastbootstrap"] button.b.ok-b{background:var(--fb-success);color:var(--fb-success-tx)}
+:root[data-skin^="fastbootstrap"] button.b.ok-b:hover:not(:disabled){background:var(--fb-success-h)}
+:root[data-skin^="fastbootstrap"] button.b.dn-b{background:var(--fb-danger);color:var(--fb-danger-tx)}
+:root[data-skin^="fastbootstrap"] button.b.dn-b:hover:not(:disabled){background:var(--fb-danger-h)}
+:root[data-skin^="fastbootstrap"] button.b.main-on{background:var(--fb-sel);color:var(--fb-sel-tx);box-shadow:inset 0 0 0 1px var(--ac)}
+:root[data-skin^="fastbootstrap"] button.b:disabled{background:var(--fb-off-bg)!important;color:var(--fb-off-tx)!important;opacity:1;cursor:not-allowed}
+
+/* ---------- Abas (nav) ---------- */
+:root[data-skin^="fastbootstrap"] nav button{background:var(--card);color:var(--fb-neutral-tx);border:1px solid var(--bd);border-bottom-width:1px;font-weight:500;font-size:14px;box-shadow:none}
+:root[data-skin^="fastbootstrap"] nav button:hover{background:var(--fb-neutral);border-color:var(--bd)}
+:root[data-skin^="fastbootstrap"] nav button.on{background:var(--fb-sel);color:var(--fb-sel-tx);border-color:var(--ac);box-shadow:inset 0 -2px 0 var(--ac);font-weight:600}
+
+/* ---------- HUD / pills ---------- */
+:root[data-skin^="fastbootstrap"] .hud{background:var(--card);border:1px solid var(--bd);border-bottom-width:1px;box-shadow:var(--sh)}
+:root[data-skin^="fastbootstrap"] .pill{background:var(--fb-neutral);border:1px solid transparent;font-size:15px;font-weight:600;color:var(--tx)}
+:root[data-skin^="fastbootstrap"] .pill.energy{background:var(--fb-info-bg);color:var(--fb-info-tx);border-color:transparent}
+:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="MO"],:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="TR"]{background:var(--fb-brand);color:var(--fb-brand-tx)!important;border:0;box-shadow:none}
+:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="MO"]:hover,:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="TR"]:hover{background:var(--fb-brand-h)}
+
+/* ---------- Cards, modais e barras ---------- */
+:root[data-skin^="fastbootstrap"] .card:not(.is-fey):not(.is-shiny):not(.is-main):not(.empty){background:var(--card);border:1px solid var(--bd);border-bottom-width:1px;box-shadow:var(--sh)}
+:root[data-skin^="fastbootstrap"] .card:not(.empty):hover{box-shadow:var(--fb-raise);transform:none}
+:root[data-skin^="fastbootstrap"] .card.empty{background:transparent;border:1px dashed var(--bd);box-shadow:none}
+:root[data-skin^="fastbootstrap"] .box{background:var(--card);border:0;border-bottom-width:0;box-shadow:var(--fb-raise)}
+:root[data-skin^="fastbootstrap"] #NM:not(.edit) .box{background:var(--card)}
+:root[data-skin^="fastbootstrap"] .bar{background:var(--fb-neutral-h)}
+:root[data-skin^="fastbootstrap"] .bar i{background:var(--ac);box-shadow:none}
+:root[data-skin^="fastbootstrap"] .hint{background:var(--fb-info-bg);color:var(--fb-info-tx);border:0;border-left:3px solid var(--ac)}
+
+/* ---------- Formulários ---------- */
+:root[data-skin^="fastbootstrap"] input,:root[data-skin^="fastbootstrap"] select,:root[data-skin^="fastbootstrap"] textarea{background-color:var(--fb-input);color:var(--tx);border:1px solid var(--bd);box-shadow:none;min-height:36px;font-size:14px}
+:root[data-skin^="fastbootstrap"] input:hover,:root[data-skin^="fastbootstrap"] select:hover,:root[data-skin^="fastbootstrap"] textarea:hover{background-color:var(--fb-input);border-color:var(--mut)}
+:root[data-skin^="fastbootstrap"] input:focus,:root[data-skin^="fastbootstrap"] select:focus,:root[data-skin^="fastbootstrap"] textarea:focus{outline:2px solid var(--fb-focus);outline-offset:-1px;border-color:var(--fb-focus)}
+:root[data-skin^="fastbootstrap"] input[type=checkbox],:root[data-skin^="fastbootstrap"] input[type=radio]{accent-color:var(--ac)}
+:root[data-skin^="fastbootstrap"] select option{background:var(--card);color:var(--tx)}
+
+/* ---------- Etiquetas (lozenges) ---------- */
+:root[data-skin^="fastbootstrap"] .dex-tag,:root[data-skin^="fastbootstrap"] .rar-tag,:root[data-skin^="fastbootstrap"] .mn-tag{font-weight:700}
+:root[data-skin^="fastbootstrap"] .pk-toast{background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:var(--fb-raise)}
+
+/* ---------- Raios: 4px (componentes) e 8px (cards/painéis) ---------- */
+:root[data-skin^="fastbootstrap"]:not([data-radius="square"]) *:not(.dot):not(.dot-in):not(.dot-in img):not(.fey-sprite-wrap):not(.duel-wheel-value):not(.duel-wheel-pw):not(.cauldron-gem):not(.cauldron-target){border-radius:var(--fb-radius)!important}
+:root[data-skin^="fastbootstrap"]:not([data-radius="square"]) *:not(.dot):not(.dot-in):not(.dot-in img):not(.fey-sprite-wrap):not(.duel-wheel-value):not(.duel-wheel-pw):not(.cauldron-gem):not(.cauldron-target):is(.card,.hud,.box,.sm-box,.pk-picker-box,.release-confirm-dialog,.lab-chance-legend,.duel-opponent,.pk-toast){border-radius:var(--fb-radius-lg)!important}
+
+/* ---------- Ajustes finos ---------- */
+:root[data-skin^="fastbootstrap"] .hud-stats>*{box-shadow:none}
+:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="TR"] small,:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="TR"] .mut{color:inherit;opacity:.8}
