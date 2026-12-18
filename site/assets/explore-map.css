@@ -9,9 +9,6 @@
 .explore-alert h3{margin:0 0 5px;color:var(--tx);font-size:16px}
 .explore-alert p{margin:0 0 10px;color:var(--mut);font-size:12px;line-height:1.45}
 .dg-equipment-bonus-note{margin:8px 0 0!important;padding:8px 10px;border-left:3px solid var(--ac);border-radius:7px;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--tx)!important;font-size:11px!important;line-height:1.4}
-.explore-photo-card>img,.explore-photo-card .explore-image-wrap{aspect-ratio:3/2;object-fit:cover}
-.explore-credit{display:block;margin-top:8px;color:var(--mut);font-size:10px;line-height:1.4}
-.explore-credit a{color:var(--ac2);text-underline-offset:2px}
 .explore-pixelated-card .explore-image-wrap{aspect-ratio:4/3}
 .explore-pixelated-card .explore-center-image-wrap{aspect-ratio:4/3;flex:none}
 .explore-pixelated{aspect-ratio:4/3!important;object-fit:contain!important;image-rendering:pixelated}
