@@ -148,6 +148,7 @@ function bag(){
       ${t=="c"?`<select id="U${k}">${mopts("")}</select><button class="b" onclick="use('${k}')">Usar</button><small id="US${k}" style="font-size:14.5px;font-weight:700;color:var(--tx)"></small>`:""}
       ${t=="shz"?`<select id="SHZ_${k}">${mopts("")}</select><button class="b ok-b" onclick="useShinizer('${k}')">✨ Tornar Shiny</button><small id="SHZS_${k}" style="font-size:14.5px;font-weight:700;color:var(--tx)"></small>`:""}
       ${t=="en"?`<button class="b ok-b" onclick="useEnergyItem('${k}')">⚡ Consumir</button>`:""}
+      ${t==="cp"?`<button class="b ok-b" onclick="useEnergyItem('${k}')">Consumir (Coke Pop)</button>`:""}
       ${t=="em"?`<button class="b" onclick="useEnergyItem('${k}')">🔋 Ativar</button>`:""}
       ${t=="z"?`<button class="b" onclick="revealAll('${k}')">Usar</button>`:""}
       ${t=="y"||t=="fj"?`<small>Selecione na janela de treino.</small>`:""}
