@@ -111,10 +111,11 @@ function cauldronUseSelected(){
   if(!a.selected)return toast("Clique em uma gema ao redor do caldeirão para enviá-la.");
   cauldronTryGem(a.selected);
 }
+const MGS_ICON='<img src="assets/items/eelektrossite.png" alt="Mega Stone" class="mgs-icon" style="width:16px;height:16px">';
 function cauldronAward(){
   const attempt=S.cauldron.attempt||{},recipe=IT[attempt.recipeId],berryCoinMultiplier=recipe&&recipe[2]==="caur"?1+(Number(recipe[3])||0)/100:1,megaStoneBonus=recipe&&recipe[2]==="caus"?(Number(recipe[3])||0)/100:0,r=Math.random();
-  if(r<.02){S.inv.mg1=(S.inv.mg1||0)+2;return"💎 2× Mega Stone"}
-  if(r<Math.min(.95,.15+megaStoneBonus)){S.inv.mg1=(S.inv.mg1||0)+1;return"💎 Mega Stone"}
+  if(r<.02){S.inv.mg1=(S.inv.mg1||0)+2;return{plain:"💎 2× Mega Stone",html:MGS_ICON+" 2× Mega Stone"}}
+  if(r<Math.min(.95,.15+megaStoneBonus)){S.inv.mg1=(S.inv.mg1||0)+1;return{plain:"💎 Mega Stone",html:MGS_ICON+" Mega Stone"}}
   const type=Math.floor(Math.random()*4);
   if(type===0){const n=Math.round((200+Math.floor(Math.random()*801))*berryCoinMultiplier*2.5);S.co=(S.co||0)+n;return`🪙 ${n.toLocaleString("pt-BR")} moedas`}
   if(type===1){const n=Math.round((50+Math.floor(Math.random()*71))*2.5);S.cc=(S.cc||0)+n;return`🎟️ ${n} Cassino Coins`}
@@ -131,9 +132,9 @@ function cauldronTryGem(id){
   if(a.selected!==id)return toast("A gema do centro ainda não foi selecionada.");
   a.step++;a.selected="";
   if(a.step>=CAULDRON_TOTAL){
-    const reward=cauldronAward();S.cauldron.attempt=null;S.cauldron.nextAt=Date.now()+CAULDRON_WIN_MS;
-    S.cauldron.last={ok:true,text:reward};
-    saveNow();renderHeader();toast(`✨ Caldeirão concluído! ${reward}.`);renderCauldron();return;
+    const reward=cauldronAward(),rHtml=typeof reward==="string"?reward:reward.html,rPlain=typeof reward==="string"?reward:reward.plain;S.cauldron.attempt=null;S.cauldron.nextAt=Date.now()+CAULDRON_WIN_MS;
+    S.cauldron.last={ok:true,text:rHtml};
+    saveNow();renderHeader();toast(`✨ Caldeirão concluído! ${rPlain}.`);renderCauldron();return;
   }
   saveNow();renderCauldron();
 }
