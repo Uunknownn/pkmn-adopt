@@ -4,7 +4,7 @@ const CS_TRIPLE={"7️⃣":600,"💎":100,"⭐":50,"🔔":24,"🍋":12,"🍒":8}
 const CS_PACKS=[100,500,1000,5000],CS_RATE=5;
 const CS_SHOP=[
   {id:"hc30",name:"Incenso de Aquecimento",icon:"🔥",cost:1500,desc:"+1 clique ao aquecer ovos enquanto estiver equipado."},
-  {id:"mg1",name:"Mega Stone",icon:"💎",cost:5000,desc:"Usada para Mega Evoluir um Pokémon."},
+  {id:"mg1",name:"Mega Stone",icon:"<img src='assets/items/eelektrossite.png' alt='Mega Stone' class='mgs-icon' style='width:28px;height:28px'>",cost:5000,desc:"Usada para Mega Evoluir um Pokémon."},
   {id:"mon132",mon:132,name:"Ditto",icon:"🟣",cost:2000,desc:"Pokémon Nv 1 enviado à Party (ou Box se estiver cheia)."},
   {id:"mon137",mon:137,name:"Porygon",icon:"🔷",cost:500,desc:"Pokémon Nv 1 enviado à Party (ou Box se estiver cheia)."},
   {id:"potion1",name:"Potion",icon:"🧪",cost:40,desc:"Recupera 70 HP durante batalhas de Explorar."},

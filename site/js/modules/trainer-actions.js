@@ -6,7 +6,8 @@ const evl=d=>[...(EV[d]?[EV[d]]:[]),...(EX[d]||[]),...(SPECIAL_EVOLUTIONS[d]||[]
 const hasEverstone=c=>!!(c&&c.it==="ev1");
 // v1.37: usa a lista central (inclui Breeding)
 const ownsPokemonSpecies=(species,exclude)=>allMonObjs().some(m=>m&&m.t==="mon"&&m!==exclude&&m.d===species);
-const megaBtns=(c,w,i)=>{if(!c||c.t!=="mon"||hasEverstone(c)||evl(c.d).length||!MEGA_BY_BASE[c.d])return"";const have=(S.inv.mg1||0)>0;return MEGA_BY_BASE[c.d].map(t=>`<button class="b ${ownsPokemonSpecies(t,c)?"dn-b":"ok-b"}" style="font-size:12.5px"${have?"":" disabled"} onclick="event.stopPropagation();megaEvolve('${w}',${i},${t})">${have?"💎 Mega Evoluir":"Requer 💎 Mega Stone"} → ${N[t-1]}</button>`).join("")};
+const MGS_ICON='<img src="assets/items/eelektrossite.png" alt="Mega Stone" class="mgs-icon" style="width:16px;height:16px">';
+const megaBtns=(c,w,i)=>{if(!c||c.t!=="mon"||hasEverstone(c)||evl(c.d).length||!MEGA_BY_BASE[c.d])return"";const have=(S.inv.mg1||0)>0;return MEGA_BY_BASE[c.d].map(t=>`<button class="b ${ownsPokemonSpecies(t,c)?"dn-b":"ok-b"}" style="font-size:12.5px"${have?"":" disabled"} onclick="event.stopPropagation();megaEvolve('${w}',${i},${t})">${have?MGS_ICON+" Mega Evoluir":"Requer "+MGS_ICON+" Mega Stone"} → ${N[t-1]}</button>`).join("")};
 const evb=(c,w,i)=>hasEverstone(c)?"":evl(c.d).map(([t,l])=>`<button class="b ${ownsPokemonSpecies(t,c)?"dn-b":"ok-b"}" style="font-size:12.5px"${c.lv>=l?"":" disabled"} onclick="event.stopPropagation();evolve('${w}',${i},${t})">${c.lv>=l?"✨ Evoluir":"Nv "+l} → ${N[t-1]}</button>`).join("")+megaBtns(c,w,i);
 function evolve(w,i,to){const c=(w=="party"?S.party:S.box)[i],e=c&&c.t=="mon"&&evl(c.d).find(x=>x[0]==to);if(!e||hasEverstone(c)||c.lv<e[1])return;const o=c.d;c.d=to;grantDuelCard(c);delete c.nh;toast(`✨ ${N[o-1]} evoluiu para ${N[to-1]}!`);render()}
 function megaEvolve(w,i,to){
