@@ -102,3 +102,6 @@
 /* ---------- Ajustes finos ---------- */
 :root[data-skin^="fastbootstrap"] .hud-stats>*{box-shadow:none}
 :root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="TR"] small,:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="TR"] .mut{color:inherit;opacity:.8}
+
+/* ---------- Blocos de alerta: padding 0.32rem ---------- */
+:root[data-skin^="fastbootstrap"] .m-alert,:root[data-skin^="fastbootstrap"] .explore-alert,:root[data-skin^="fastbootstrap"] .rarity-boost-alert,:root[data-skin^="fastbootstrap"] .tg-target-alert{padding:.32rem!important}
