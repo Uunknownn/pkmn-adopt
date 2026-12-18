@@ -21,6 +21,34 @@ const TICKET_PACKS = [
 
 const TICKET_SHOP_CATALOG = [
   {
+    id: "coke_pop_100",
+    badge: "ENERGIA",
+    badgeBg: "#e11d48",
+    borderColor: "#e11d48",
+    icon: `'''+icon+'''`,
+    title: "100x Coke Pop",
+    desc: "<b>100x Coke Pop</b> — cada um restaura toda a energia do Treinador e define o máximo de energia para <b>200</b> por <b>1 hora</b>.",
+    tickets: 20,
+    grant: () => {
+      S.inv.cp1 = (Number(S.inv.cp1) || 0) + 100;
+      return "+🥤 100x Coke Pop adicionados ao seu inventário!";
+    }
+  },
+  {
+    id: "coke_pop_300",
+    badge: "ENERGIA",
+    badgeBg: "#b91c1c",
+    borderColor: "#e11d48",
+    icon: `'''+icon+'''`,
+    title: "300x Coke Pop",
+    desc: "<b>300x Coke Pop</b> — cada um restaura toda a energia do Treinador e define o máximo de energia para <b>200</b> por <b>1 hora</b>. Melhor valor!",
+    tickets: 50,
+    grant: () => {
+      S.inv.cp1 = (Number(S.inv.cp1) || 0) + 300;
+      return "+🥤 300x Coke Pop adicionados ao seu inventário!";
+    }
+  },
+  {
     id: "coins_3000",
     badge: "MOEDAS",
     badgeBg: "#d97706",

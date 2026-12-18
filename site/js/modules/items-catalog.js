@@ -31,6 +31,10 @@ ITEM_CATALOG_DATA.descriptionTemplates.fj="+# XP adicional ao treinar";
 if(!ITEM_CATALOG_DATA.items.bb1)ITEM_CATALOG_DATA.items.bb1={name:"Battle Booster I",price:0,type:"bb",value:50,storeFlag:1,sellPrice:1};
 if(!ITEM_CATALOG_DATA.items.bb2)ITEM_CATALOG_DATA.items.bb2={name:"Battle Booster II",price:0,type:"bb",value:100,storeFlag:1,sellPrice:1};
 ITEM_CATALOG_DATA.typeDescriptions.bb="equipamento do treinador: XP e recompensas de batalha no Explorar";
+// v1.64: Coke Pop (Ticket Shop) — item premium de energia: restaura tudo e define máximo 200 por 1 hora
+if(!ITEM_CATALOG_DATA.items.cp1)ITEM_CATALOG_DATA.items.cp1={name:"Coke Pop",price:0,type:"cp",value:100,storeFlag:1,sellPrice:1,sprite:"assets/items/coke-pop.png"};
+ITEM_CATALOG_DATA.typeDescriptions.cp=ITEM_CATALOG_DATA.typeDescriptions.cp||"refrigerante premium de energia";
+ITEM_CATALOG_DATA.descriptionTemplates.cp=ITEM_CATALOG_DATA.descriptionTemplates.cp||"Restaura toda a energia do Treinador e define o máximo de energia para 200 por 1 hora";
 ITEM_CATALOG_DATA.descriptionTemplates.bb="Seus Pokémon ganham +#% de XP e recompensas (Moedas, Berries e Cubos de Açúcar) ao vencer batalhas no Explorar";
 
 const IT=Object.fromEntries(Object.entries(ITEM_CATALOG_DATA.items).map(([id,item])=>{

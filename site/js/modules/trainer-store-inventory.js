@@ -299,6 +299,11 @@ function useEnergyItem(k){
     toast(`⚡ ${IT[k][0]}: +${rec} de energia (${S.en}/${mxEn})`);
     render();
     if(cur>=0&&S.party[cur])upd();
+  }else if(ty==="cp"){
+    S.inv[k]--;const now=Date.now();
+    S.enMaxBonus=100;S.enMaxExp=now+60*60*1000;S.en=200;
+    toast(`🥤 ${IT[k][0]}: energia restaurada (200/200) e máximo de energia definido para 200 por 1 hora!`);
+    render();if(cur>=0&&S.party[cur])upd();
   }else if(ty==="em"){
     S.inv[k]--;
     const now=Date.now();
