@@ -178,7 +178,7 @@ nav .nav-top button{flex:1 1 0;min-width:0}
 
 /* v1.46: badges de tipo em Duelos > Coleção e deck com o mesmo tamanho das badges da Party (60×20) */
 .duel-collection-item .duel-card .duel-type-tags,.duel-collection-preview .duel-card .duel-type-tags{height:24px!important;min-height:24px!important;align-items:center!important;justify-content:center!important}
-.duel-collection-item .duel-card .duel-type-tags .type-badge,.duel-collection-preview .duel-card .duel-type-tags .type-badge{height:15px!important;max-height:15px!important;width:auto!important;aspect-ratio:3/1;flex:0 0 auto}
+.duel-collection-item .duel-card .duel-type-tags .type-badge,.duel-collection-preview .duel-card .duel-type-tags .type-badge{height:18.75px!important;max-height:18.75px!important;width:auto!important;aspect-ratio:3/1;flex:0 0 auto}
 
 /* Ícone de Mega Stone (sprite Eelektrossite da PokeAPI) com renderização pixelada */
 img.mgs-icon{image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:middle;display:inline-block;object-fit:contain}

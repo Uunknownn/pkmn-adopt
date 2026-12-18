@@ -82,4 +82,4 @@
 .explore-battle-mon .explore-type-badge{height:20px}
 /* v1.57: badges de tipo dos cards de duelo com altura fixa - mesmo tamanho com 1 ou 2 tipos */
 .duel-card .duel-type-tags{min-height:14px;align-items:center;flex-wrap:nowrap;gap:2px;justify-content:flex-start}
-.duel-card .duel-type-tags>.type-badge{height:15px!important;max-height:15px!important;width:auto!important;min-width:0;aspect-ratio:3/1;flex:0 1 auto;object-fit:contain}
+.duel-card .duel-type-tags>.type-badge{height:18.75px!important;max-height:18.75px!important;width:auto!important;min-width:0;aspect-ratio:3/1;flex:0 1 auto;object-fit:contain}
