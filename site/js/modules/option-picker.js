@@ -148,6 +148,8 @@ function convertSelectsToModalButtons(scope){
   const root=scope||document;
   root.querySelectorAll("select").forEach(sel=>{
     if(sel.dataset.pkModalInit==="1"){
+      const sec=sel.closest(".sec");
+      if(sec&&!sec.classList.contains("on"))return; // aba oculta: sincroniza quando for aberta
       syncModalButtonForSelect(sel);
       return;
     }
@@ -197,13 +199,15 @@ function convertSelectsToModalButtons(scope){
   });
 }
 
+let _pkConvDepth=0;
 function wrapUiFn(fnName){
   const orig=window[fnName];
   if(typeof orig==="function"){
     window[fnName]=function(){
-      const res=orig.apply(this,arguments);
-      convertSelectsToModalButtons(document);
-      return res;
+      // v1.68: renders aninhados (render -> renderLab/renderParty/...) convertem os selects uma única vez, no fim do mais externo
+      _pkConvDepth++;
+      try{return orig.apply(this,arguments)}
+      finally{_pkConvDepth--;if(_pkConvDepth===0)convertSelectsToModalButtons(document)}
     };
   }
 }
@@ -215,7 +219,7 @@ const _pkObserver=new MutationObserver(mutations=>{
   for(const m of mutations){
     if(m.type==="childList"&&m.addedNodes.length){
       for(const node of m.addedNodes){
-        if(node.nodeType===1&&(node.tagName==="SELECT"||node.querySelector?.("select"))){
+        if(node.nodeType===1&&(node.matches?.('select:not([data-pk-modal-init="1"])')||node.querySelector?.('select:not([data-pk-modal-init="1"])'))){
           needsSync=true;
           break;
         }

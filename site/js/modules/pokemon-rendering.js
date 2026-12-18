@@ -55,6 +55,24 @@ function boxEgg(c,i){
 }
 function boxItem(c,i){if(c&&c.t==="egg")return boxEgg(c,i);if(c&&c.t==="mon")return mon(c,i,"box");return'<div class="card" style="cursor:default"><b>⚠ Registro não identificado</b><small>Este registro não pode ser transferido.</small></div>'}
 
+// v1.68: a Box renderiza em lotes (rolagem infinita) para não manter dezenas de milhares de nós no DOM
+const BOX_PAGE=120;let BOX_LIMIT=BOX_PAGE,BOX_KEY="",BOX_LIST=[],_boxObs=null;
+function boxUnload(){if(_boxObs){_boxObs.disconnect();_boxObs=null}const el=$("box");if(el)el.replaceChildren()}
+function boxMoreHtml(total){return`<div id="BOX_MORE" class="mut" style="grid-column:1/-1;text-align:center;padding:14px 0">Mostrando ${Math.min(BOX_LIMIT,total)} de ${total} · role para carregar mais <button class="b sec-b" style="margin-left:8px" onclick="boxLoadMore()">Carregar mais</button></div>`}
+function boxLoadMore(){
+  const more=$("BOX_MORE");if(!more||!$("B").classList.contains("on"))return;
+  const from=BOX_LIMIT;BOX_LIMIT+=BOX_PAGE;
+  const chunk=BOX_LIST.slice(from,BOX_LIMIT).map(({c,i})=>boxItem(c,i)).join("");
+  more.insertAdjacentHTML("beforebegin",chunk);
+  if(BOX_LIMIT>=BOX_LIST.length){more.remove();if(_boxObs){_boxObs.disconnect();_boxObs=null}}
+  else{more.outerHTML=boxMoreHtml(BOX_LIST.length);boxWatchMore()}
+}
+function boxWatchMore(){
+  if(_boxObs){_boxObs.disconnect();_boxObs=null}
+  const el=$("BOX_MORE");if(!el||!("IntersectionObserver" in window))return;
+  _boxObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))boxLoadMore()},{rootMargin:"700px 0px"});
+  _boxObs.observe(el);
+}
 function renderBox(){
   if(!$("B").classList.contains("on"))return;
   const q=($("BXQ")?.value||"").trim().toLowerCase(),f=$("BXF")?.value||"all",sMode=$("BXS")?.value||"dex",onlyDup=!!$("BX_DUP")?.checked,counts={};
@@ -63,12 +81,15 @@ function renderBox(){
     const name=(N[c.d-1]||"").toLowerCase(),num=String(c.d),rarity=boxRarityValue(c);
     return(!q||name.includes(q)||num.includes(q.replace(/^#/,"")))&&(f=="all"||(f=="common"&&rarity==0)||(f=="uncommon"&&rarity==1)||(f=="rare"&&rarity==2)||(f=="epic"&&rarity==3)||(f=="legend"&&rarity==4)||(f=="mega"&&c.t==="mon"&&isMega(c.d))||(f=="shiny"&&c.s)||(f=="fey"&&c.fey))&&(!onlyDup||counts[c.d]>1)
   });
+  const boxKey=[q,f,sMode,onlyDup].join("|");if(boxKey!==BOX_KEY){BOX_KEY=boxKey;BOX_LIMIT=BOX_PAGE}
   const mi=S.box.findIndex(c=>c&&c.mn);
   if(mi>=0){const k=a.findIndex(x=>x.i===mi);if(k>=0)a.splice(k,1);a.unshift({c:S.box[mi],i:mi})}
   const cap=S.boxCap||100,tiers=[250,500,750,1000,1500,2000],costs=[1000,1500,2000,2500,3000,3500],pokemonCount=S.box.filter(c=>c&&c.t==="mon").length,eggCount=S.box.filter(c=>c&&c.t==="egg").length;
   const next=tiers.findIndex(v=>v>cap),el=$("BOX_CAPACITY");
   if(el)el.innerHTML=`<b>📦 Box: ${pokemonCount} Pokémon${eggCount?` · ${eggCount} ovo${eggCount===1?"":"s"}`:""} (${S.box.length}/${cap} espaços)</b>${next>=0?`<button class="b sec-b" onclick="upgradeBoxCapacity()"${S.co<costs[next]?" disabled":""}>⬆️ Aumentar para ${tiers[next]} · 🪙 ${costs[next]}</button>`:`<span class="mut">✓ Capacidade máxima</span>`}`;
-  $("box").innerHTML=a.length?a.map(({c,i})=>boxItem(c,i)).join(""):'<p class="mut">Nenhum Pokémon encontrado.</p>';
+  BOX_LIST=a;
+  $("box").innerHTML=a.length?a.slice(0,BOX_LIMIT).map(({c,i})=>boxItem(c,i)).join("")+(a.length>BOX_LIMIT?boxMoreHtml(a.length):""):'<p class="mut">Nenhum Pokémon encontrado.</p>';
+  boxWatchMore();
 }
 
 function renderHeader(){

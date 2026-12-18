@@ -23,7 +23,9 @@ function toggleMain(w,i){
 function preserveUiState(update){
   const scrollX=window.scrollX||document.documentElement.scrollLeft||0;
   const scrollY=window.scrollY||document.documentElement.scrollTop||0;
-  const scrollers=Array.from(document.querySelectorAll("*"))
+  // v1.68: evita ler scrollTop de dezenas de milhares de elementos (cards e abas ocultas não rolam)
+  let _nodes;try{_nodes=document.querySelectorAll("body *:not(.card *):not(.sec:not(.on) *)")}catch(_){_nodes=document.querySelectorAll("*")}
+  const scrollers=Array.from(_nodes)
     .filter(el=>el.scrollTop!==0||el.scrollLeft!==0)
     .map(el=>{
       let selector=el.id?"#"+CSS.escape(el.id):"";

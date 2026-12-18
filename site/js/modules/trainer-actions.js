@@ -304,6 +304,7 @@ document.querySelectorAll('nav button,[data-t="MO"],[data-t="TR"]').forEach(b=>b
   document.querySelectorAll('nav button,[data-t="MO"],[data-t="TR"],.sec').forEach(x=>x.classList.remove("on"));
   b.classList.add("on");
   const t=b.dataset.t;$(t).classList.add("on");
+  if(t!=="B"&&typeof boxUnload==="function")boxUnload(); // v1.68: libera o DOM da Box ao sair da aba
   if(t=="TG")renderTallGrass();
   else if(t=="EXP")renderExplore();
   else if(t=="L")renderLab();
