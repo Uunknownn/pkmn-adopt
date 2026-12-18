@@ -175,3 +175,7 @@ nav .nav-top button{flex:1 1 0;min-width:0}
 .dot-in.fey-sprite-wrap::after{inset:-23%}
 .ts-sprite-stage.fey-sprite-wrap::after{inset:0}
 .fey-sprite-wrap:not([style*="--fey-mask"])::after{content:none}
+
+/* v1.46: badges de tipo em Duelos > Coleção e deck com o mesmo tamanho das badges da Party (60×20) */
+.duel-collection-item .duel-card .duel-type-tags,.duel-collection-preview .duel-card .duel-type-tags{height:24px!important;min-height:24px!important;align-items:center!important;justify-content:center!important}
+.duel-collection-item .duel-card .duel-type-tags .type-badge,.duel-collection-preview .duel-card .duel-type-tags .type-badge{height:20px!important;max-height:20px!important;width:auto!important;aspect-ratio:3/1;flex:0 0 auto}
