@@ -144,6 +144,10 @@
 .duel-card.duel-card.duel-rarity-5 .duel-card-art{background:linear-gradient(180deg,#5f143a 0%,#230b1c 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r5,#db2777) 42%,#05070d) 0%,color-mix(in srgb,var(--r5,#db2777) 14%,#05070d) 100%)!important}
 
 /* v1.71: sem espaço vazio abaixo do bloco da imagem (acima dos tipos) e valores de atributo sem bloco/borda/sombra */
-.duel-collection-preview .duel-card.duel-card .duel-type-tags.duel-type-tags{height:22%!important;min-height:0!important}
-.duel-collection-preview .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block{font-size:clamp(10px,2.6vw,16px)}
+/* v1.72: Coleção e Deck — padding Y dos blocos de tipo reduzido; altura da faixa de tipos e fim do bloco da imagem derivam das mesmas variáveis (sem espaço vazio) */
+.duel-collection-preview{--tg-fs:clamp(10px,2.6vw,16px);--tg-py:.1rem;--tg-h:calc(var(--tg-fs) + 2 * var(--tg-py))}
+.duel-collection-preview .duel-card.duel-card .duel-type-tags.duel-type-tags{height:var(--tg-h)!important;min-height:0!important}
+.duel-collection-preview .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block{font-size:var(--tg-fs);line-height:1;padding:var(--tg-py) .24rem}
+.duel-collection-preview .duel-card.duel-card .duel-card-art{bottom:var(--tg-h)!important}
+.duel-collection-preview .duel-card.duel-card .duel-attribute-wheel .duel-south{bottom:calc(var(--tg-h) + 5px)!important}
 .duel-card.duel-card .duel-attribute-wheel .duel-value,.duel-card.duel-card .duel-attribute-wheel .duel-value b{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}
