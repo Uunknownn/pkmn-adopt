@@ -192,7 +192,7 @@ function send(k){
   SEL[k]=[];dm(`🗺️ Expedição enviada para ${g[0]}!`);render();dgui();saveNow();
 }
 
-function collect(i){
+function collect(i,keepUi=false){
   const e=S.ex[i];if(!e||Date.now()<e.end)return;
   processDungeonLoot(e,e.end);
   const requiredSlots=(e.ms||[]).length+(e.eggLoot||[]).length,availableSlots=Math.max(0,6-(S.party||[]).length)+Math.max(0,(S.boxCap||100)-(S.box||[]).length);
@@ -207,18 +207,19 @@ function collect(i){
     const x=gain(c,monXp);if(x)t.push(x);deliverToPartyOrBox(c);
   });
   gainTrainerXp(Math.round((15+m*25)*df));S.st.dn++;S.st.dm+=(e.sec??e.du)/60;S.ex.splice(i,1);
-  dm("Expedição concluída: "+t.join(" · "));render();dgui();saveNow();
+  dm("Expedição concluída: "+t.join(" · "));if(!keepUi){render();dgui()}saveNow();
 }
 
 function collectAndSend(i){
   const e=S.ex[i];if(!e||Date.now()<e.end)return;
   const g=DGS[e.k],fee=g[3]||0,prevMons=e.ms.slice(),prevDu=e.du;
-  collect(i);
-  if(S.ex.includes(e))return;
-  if(S.ex.length>=mx())return dm(`Coletado! Limite de ${mx()} expedições.`);
-  if(S.co<fee)return dm("Coletado! Moedas insuficientes para reenviar.");
+  collect(i,true);
+  const refreshUi=()=>{render();dgui()};
+  if(S.ex.includes(e)){refreshUi();return}
+  if(S.ex.length>=mx()){dm(`Coletado! Limite de ${mx()} expedições.`);refreshUi();return}
+  if(S.co<fee){dm("Coletado! Moedas insuficientes para reenviar.");refreshUi();return}
   const activeMons=prevMons.filter(m=>!m.mn&&(S.party.includes(m)||S.box.includes(m)));
-  if(!activeMons.length)return;
+  if(!activeMons.length){refreshUi();return}
   S.party=S.party.filter(c=>!activeMons.includes(c));S.box=S.box.filter(c=>!activeMons.includes(c));
   S.co-=fee;S.st.sp+=fee;
   const sec=prevDu*(1-Math.min(.75,tb("t")/100));
