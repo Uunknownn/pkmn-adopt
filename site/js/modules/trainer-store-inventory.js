@@ -24,6 +24,7 @@ function trainer(){
     ["Cliques ao aquecer ovos",`+${tb("hc")} por clique`]
   ];
   if(S.enMaxExp>Date.now())bonusCards.push(["Bônus Energia Máx.",`+${S.enMaxBonus} ⚡ (${fmt(S.enMaxExp-Date.now())})`]);
+  if(cokePopActive())bonusCards.push(["Coke Pop 🥤",`Energia dos itens em dobro (${fmt(S.cpExp-Date.now())})`]);
   if(trainerXpBoostActive())bonusCards.push(["XP Treinador (2×)",`Ativo (${fmt(S.txpBoostExp-Date.now())})`]);
   $("TR").innerHTML=`
     <h3>Bônus Ativos</h3>
@@ -287,6 +288,8 @@ const sp=k=>{
 };
 function sell(k,qty=1){const have=S.inv[k]||0;if(have<=0||!IT[k])return;const n=Math.min(have,Math.max(1,Math.floor(Number(qty)||1))),unitValue=sp(k),total=unitValue*n,history=ensureBuybackStacks(),item=IT[k].slice(),key=buybackStackKey(k,item);let stack=history.find(entry=>buybackStackKey(entry.id,entry.item)===key);if(!stack){stack={id:k,name:IT[k][0],item,lots:[],qty:0};history.push(stack)}stack.lots.push({qty:n,price:unitValue,soldAt:Date.now()});stack.qty=buybackStackQty(stack);trimBuybackStacks(history);S.inv[k]-=n;S.co+=total;sm(`Vendeu ${IT[k][0]} ×${n} (+🪙 ${total})`);render()}
 function buyBack(index,qty=1){const history=ensureBuybackStacks(),i=Math.floor(Number(index)),entry=history[i];if(!entry)return;const id=String(entry.id||""),item=Array.isArray(entry.item)?entry.item.slice():null;if(!id)return;const count=Math.min(buybackStackQty(entry),Math.max(1,Math.floor(Number(qty)||1)));let remaining=count,cost=0;for(let j=entry.lots.length-1;j>=0&&remaining>0;j--){const lot=entry.lots[j],take=Math.min(remaining,Math.max(0,Math.floor(Number(lot.qty)||0)));cost+=take*Math.max(0,Math.floor(Number(lot.price)||0));remaining-=take}if(remaining)return;if(S.co<cost)return toast("Moedas insuficientes para recomprar este item.");if(!IT[id]&&item){S.ci=S.ci&&typeof S.ci==="object"?S.ci:{};S.ci[id]=item;IT[id]=item.slice()}if(!IT[id])return toast("Este item não está mais disponível para recompra.");remaining=count;for(let j=entry.lots.length-1;j>=0&&remaining>0;j--){const lot=entry.lots[j],take=Math.min(remaining,Math.max(0,Math.floor(Number(lot.qty)||0)));lot.qty-=take;remaining-=take;if(!lot.qty)entry.lots.splice(j,1)}S.co-=cost;S.st.sp=(S.st.sp||0)+cost;S.inv[id]=(S.inv[id]||0)+count;entry.qty=buybackStackQty(entry);if(!entry.qty)history.splice(i,1);toast(`↩️ ${IT[id][0]} ×${count} comprado${count>1?"s":""} de volta por 🪙 ${cost}.`);render()}
+// v1.75: enquanto o Coke Pop estiver ativo (1h), itens de recuperar energia recuperam o dobro
+function cokePopActive(){return(Number(S.cpExp)||0)>Date.now()}
 function useEnergyItem(k){
   if(!IT[k]||!(S.inv[k]>0))return;
   const ty=IT[k][2],val=IT[k][3]||0;
@@ -294,16 +297,16 @@ function useEnergyItem(k){
     const mxEn=maxEnergy();
     if(S.en>=mxEn)return toast("Sua energia já está no máximo!");
     S.inv[k]--;
-    const before=S.en;
-    S.en=Math.min(mxEn,S.en+val);
+    const before=S.en,boosted=cokePopActive();
+    S.en=Math.min(mxEn,S.en+(boosted?val*2:val));
     const rec=S.en-before;
-    toast(`⚡ ${IT[k][0]}: +${rec} de energia (${S.en}/${mxEn})`);
+    toast(`⚡ ${IT[k][0]}: +${rec} de energia${boosted?" (dobrado pelo Coke Pop 🥤)":""} (${S.en}/${mxEn})`);
     render();
     if(cur>=0&&S.party[cur])upd();
   }else if(ty==="cp"){
     S.inv[k]--;const now=Date.now();
-    S.enMaxBonus=100;S.enMaxExp=now+60*60*1000;S.en=200;
-    toast(`🥤 ${IT[k][0]}: energia restaurada (200/200) e máximo de energia definido para 200 por 1 hora!`);
+    S.enMaxBonus=100;S.enMaxExp=now+60*60*1000;S.cpExp=now+60*60*1000;S.en=200;
+    toast(`🥤 ${IT[k][0]}: energia restaurada (200/200) e máximo de energia definido para 200 por 1 hora! Itens de recuperar energia recuperam o dobro nesse período.`);
     render();if(cur>=0&&S.party[cur])upd();
   }else if(ty==="em"){
     S.inv[k]--;

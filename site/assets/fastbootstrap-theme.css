@@ -158,3 +158,7 @@
 .duel-difficulty-toggle .b{min-width:84px}
 .duel-card.duel-card.duel-card-hidden{filter:blur(7px);pointer-events:none;user-select:none;-webkit-user-select:none}
 @media(max-width:520px){.duel-difficulty-toggle{width:100%}.duel-difficulty-toggle .b{flex:1 1 0}}
+
+/* v1.75: botão Fertilizar do Jardim */
+.garden-boost-button{background:#7c3aed!important;border-color:#c4b5fd!important;color:#fff!important}
+.garden-boost-button:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed;box-shadow:none}

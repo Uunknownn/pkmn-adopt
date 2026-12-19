@@ -27,7 +27,7 @@ const TICKET_SHOP_CATALOG = [
     borderColor: "#e11d48",
     icon: `<img src="assets/items/coke-pop.png" alt="Coke Pop" style="width:72px;height:72px;object-fit:contain;image-rendering:pixelated">`,
     title: "100x Coke Pop",
-    desc: "<b>100x Coke Pop</b> — cada um restaura toda a energia do Treinador e define o máximo de energia para <b>200</b> por <b>1 hora</b>.",
+    desc: "<b>100x Coke Pop</b> — cada um restaura toda a energia do Treinador e define o máximo de energia para <b>200</b> por <b>1 hora</b>. Durante o efeito, itens de recuperar energia recuperam o <b>dobro</b>.",
     tickets: 20,
     grant: () => {
       S.inv.cp1 = (Number(S.inv.cp1) || 0) + 100;
@@ -41,7 +41,7 @@ const TICKET_SHOP_CATALOG = [
     borderColor: "#e11d48",
     icon: `<img src="assets/items/coke-pop.png" alt="Coke Pop" style="width:72px;height:72px;object-fit:contain;image-rendering:pixelated">`,
     title: "300x Coke Pop",
-    desc: "<b>300x Coke Pop</b> — cada um restaura toda a energia do Treinador e define o máximo de energia para <b>200</b> por <b>1 hora</b>. Melhor valor!",
+    desc: "<b>300x Coke Pop</b> — cada um restaura toda a energia do Treinador e define o máximo de energia para <b>200</b> por <b>1 hora</b>. Durante o efeito, itens de recuperar energia recuperam o <b>dobro</b>. Melhor valor!",
     tickets: 50,
     grant: () => {
       S.inv.cp1 = (Number(S.inv.cp1) || 0) + 300;
