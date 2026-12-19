@@ -128,3 +128,17 @@
 .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-k{background:#705746;}
 .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-t{background:#B7B7CE;color:#1f2937;text-shadow:none;}
 .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-z{background:#D685AD;}
+
+/* v1.70: todas as cartas de Duelos com o estilo da raridade Comum; a raridade passa a ser indicada pelo degradê escuro atrás do Pokémon */
+.duel-card.duel-card.duel-rarity-0:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-0 .duel-card-art{background:linear-gradient(180deg,#2d3542 0%,#12161f 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r0,#64748b) 42%,#05070d) 0%,color-mix(in srgb,var(--r0,#64748b) 14%,#05070d) 100%)!important}
+.duel-card.duel-card.duel-rarity-1:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-1 .duel-card-art{background:linear-gradient(180deg,#2d490d 0%,#121d0d 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r1,#65a30d) 42%,#05070d) 0%,color-mix(in srgb,var(--r1,#65a30d) 14%,#05070d) 100%)!important}
+.duel-card.duel-card.duel-rarity-2:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-2 .duel-card-art{background:linear-gradient(180deg,#122e6a 0%,#09142c 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r2,#2563eb) 42%,#05070d) 0%,color-mix(in srgb,var(--r2,#2563eb) 14%,#05070d) 100%)!important}
+.duel-card.duel-card.duel-rarity-3:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-3 .duel-card-art{background:linear-gradient(180deg,#41196a 0%,#190d2c 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r3,#9333ea) 42%,#05070d) 0%,color-mix(in srgb,var(--r3,#9333ea) 14%,#05070d) 100%)!important}
+.duel-card.duel-card.duel-rarity-4:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-4 .duel-card-art{background:linear-gradient(180deg,#5e360a 0%,#23170c 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r4,#d97706) 42%,#05070d) 0%,color-mix(in srgb,var(--r4,#d97706) 14%,#05070d) 100%)!important}
+.duel-card.duel-card.duel-rarity-5:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-5 .duel-card-art{background:linear-gradient(180deg,#5f143a 0%,#230b1c 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r5,#db2777) 42%,#05070d) 0%,color-mix(in srgb,var(--r5,#db2777) 14%,#05070d) 100%)!important}
