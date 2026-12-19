@@ -145,7 +145,7 @@
 
 /* v1.71: sem espaço vazio abaixo do bloco da imagem (acima dos tipos) e valores de atributo sem bloco/borda/sombra */
 /* v1.72: Coleção e Deck — padding Y dos blocos de tipo reduzido; altura da faixa de tipos e fim do bloco da imagem derivam das mesmas variáveis (sem espaço vazio) */
-.duel-collection-preview{--tg-fs:clamp(10px,2.6vw,16px);--tg-py:.1rem;--tg-h:calc(var(--tg-fs) + 2 * var(--tg-py))}
+.duel-collection-preview{--tg-fs:clamp(10px,2.6vw,16px);--tg-py:.16rem;--tg-h:calc(var(--tg-fs) + 2 * var(--tg-py))}
 .duel-collection-preview .duel-card.duel-card .duel-type-tags.duel-type-tags{height:var(--tg-h)!important;min-height:0!important}
 .duel-collection-preview .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block{font-size:var(--tg-fs);line-height:1;padding:var(--tg-py) .24rem}
 .duel-collection-preview .duel-card.duel-card .duel-card-art{bottom:var(--tg-h)!important}
