@@ -151,3 +151,10 @@
 .duel-collection-preview .duel-card.duel-card .duel-card-art{bottom:var(--tg-h)!important}
 .duel-collection-preview .duel-card.duel-card .duel-attribute-wheel .duel-south{bottom:calc(var(--tg-h) + 5px)!important}
 .duel-card.duel-card .duel-attribute-wheel .duel-value,.duel-card.duel-card .duel-attribute-wheel .duel-value b{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}
+
+/* v1.74: Dificuldade (Normal/Difícil) em Duelos; no Difícil as cartas da mão do adversário ficam borradas */
+.duel-difficulty-control{margin-top:-6px}
+.duel-difficulty-toggle{display:flex;flex:0 0 auto;gap:6px}
+.duel-difficulty-toggle .b{min-width:84px}
+.duel-card.duel-card.duel-card-hidden{filter:blur(7px);pointer-events:none;user-select:none;-webkit-user-select:none}
+@media(max-width:520px){.duel-difficulty-toggle{width:100%}.duel-difficulty-toggle .b{flex:1 1 0}}
