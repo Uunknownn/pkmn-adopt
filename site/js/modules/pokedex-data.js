@@ -160,7 +160,7 @@ function duelCardHtml(card,opts={}){
   if(!card)return"";
   const d=Number(card.d),name=duelEscape(N[d-1]||"Pokémon"),bonuses=opts.bonuses||[0,0,0,0],power=(card.sides||[]).reduce((sum,s)=>sum+(Number(s&&s.v)||0),0),rarity=typeof rarityOf==="function"?rarityOf(d):0;
   let sprite="";try{sprite=creatureSpriteUrl({t:"mon",d,s:0,fey:0})}catch(e){sprite=`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${baseDex(d)}.png`}
-  const tags=duelTypeCodes(d).map(t=>typeBadge(t,"duel-type-badge")).join("");
+  const tags=duelTypeCodes(d).map(t=>`<span class="duel-type-block duel-type-${t}">${duelEscape(TNm[t]||String(t))}</span>`).join(""); // v1.69: badge de tipo em bloco CSS puro (sem imagem)
   const areas=["north","east","south","west"],faces=(card.sides||[]).map((s,i)=>{const bonus=bonuses[i]?DUEL_TYPE_BONUS:0,val=Math.min(10,(Number(s.v)||1)+bonus),shown=val===10?"A":String(val);return`<span class="duel-value duel-${areas[i]}" title="${val}${bonus?` (inclui +${DUEL_TYPE_BONUS} de super efetividade)`:""}"><b>${shown}</b></span>`}).join("");
   return`<div class="duel-card duel-rarity-${rarity}${opts.selected?" selected":""}${opts.board?" on-board":""}"><div class="duel-card-art"><div class="duel-card-pic"><img src="${duelEscape(sprite)}" alt="${name}" loading="lazy" onerror="this.style.opacity='.25'"></div></div><div class="duel-attribute-wheel" title="Atributos e PW"><div class="duel-wheel-values">${faces}</div><strong class="duel-wheel-pw">${power}</strong></div><div class="duel-type-tags">${tags}</div></div>`;
 }

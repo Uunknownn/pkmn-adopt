@@ -105,3 +105,26 @@
 
 /* ---------- Blocos de alerta: padding 0.32rem ---------- */
 :root[data-skin^="fastbootstrap"] .m-alert,:root[data-skin^="fastbootstrap"] .explore-alert,:root[data-skin^="fastbootstrap"] .rarity-boost-alert,:root[data-skin^="fastbootstrap"] .tg-target-alert{padding:.32rem!important}
+
+/* v1.69: badges de tipo das cartas de Duelos em blocos CSS puro, full width mesmo lado a lado */
+.duel-card.duel-card .duel-type-tags.duel-type-tags{display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:stretch!important;gap:0!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;width:100%!important;max-width:none!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;background:transparent!important;border:0!important;border-radius:0!important}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block{display:flex;flex:1 1 0;align-items:center;justify-content:center;min-width:0;width:auto;margin:0;padding:.24rem;box-sizing:border-box;border:0;border-radius:0;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35);font-size:clamp(8px,2.2vw,13px);font-weight:800;line-height:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duel-board-cell .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block,.duel-hand-button .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block,.duel-opponent-hand .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block{font-size:clamp(5px,1.5vw,9px)}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-n{background:#A8A77A;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-f{background:#EE8130;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-w{background:#6390F0;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-g{background:#7AC74C;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-e{background:#F7D02C;color:#1f2937;text-shadow:none;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-i{background:#96D9D6;color:#1f2937;text-shadow:none;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-c{background:#C22E28;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-p{background:#A33EA1;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-d{background:#E2BF65;color:#1f2937;text-shadow:none;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-y{background:#A98FF3;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-s{background:#F95587;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-b{background:#A6B91A;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-r{background:#B6A136;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-h{background:#735797;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-a{background:#6F35FC;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-k{background:#705746;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-t{background:#B7B7CE;color:#1f2937;text-shadow:none;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-z{background:#D685AD;}
