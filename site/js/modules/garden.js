@@ -89,13 +89,16 @@ function gardenProcess(now=Date.now()){
   const g=gardenEnsureState();let changed=false;
   g.jars.forEach(jar=>{
     if(!jar)return;if(!Number.isFinite(Number(jar.lifespan))||jar.lifespan<1){jar.lifespan=gardenRandomLifespan();jar.lifeUsed=0;jar.life130=1;changed=true}if(!jar.life130){if(jar.seedReady!==false)jar.lifespan=Math.round(Number(jar.lifespan)*GARDEN_LIFESPAN_MULT);jar.life130=1;changed=true}if(!Number.isFinite(Number(jar.lifeUsed))||jar.lifeUsed<0)jar.lifeUsed=0;{const p=Math.floor(Number(jar.pendingBerries)||0);if(p>0){g.basket[jar.berryId]=(Number(g.basket[jar.berryId])||0)+p;changed=true}jar.pendingBerries=0}if(!Number.isFinite(Number(jar.water)))jar.water=0;if(!Number.isFinite(Number(jar.lastWaterTick)))jar.lastWaterTick=jar.plantedAt||now;
+    // v1.85: momento em que a irrigação chega a 0 (antes do decaimento). A produção só conta até aí, inclusive com o jogo fechado.
+    const waterEmptyAt=jar.lastWaterTick+Math.max(0,Number(jar.water)||0)*GARDEN_WATER_DECAY_MS;
     const waterTicks=Math.floor(Math.max(0,now-jar.lastWaterTick)/GARDEN_WATER_DECAY_MS);
     if(waterTicks>0){const before=jar.water;jar.water=Math.max(0,jar.water-waterTicks);jar.lastWaterTick+=waterTicks*GARDEN_WATER_DECAY_MS;if(jar.water!==before)changed=true}
     if(now<(jar.readyAt||now))return;if(!jar.ready){jar.ready=1;jar.lastProduceAt=jar.lastProduceAt||jar.readyAt||now;changed=true}
     if(!Number.isFinite(Number(jar.lastProduceAt)))jar.lastProduceAt=now;if(jar.berriesSinceSeed===undefined)jar.berriesSinceSeed=0;if(!Number.isFinite(Number(jar.pendingBerries))||Number(jar.pendingBerries)<0)jar.pendingBerries=0;if(jar.seedReady===undefined)jar.seedReady=true;
     const seconds=Math.min(604800,Math.floor(Math.max(0,now-jar.lastProduceAt)/1000));if(seconds<=0)return;
     const chance=Math.min(1,(GARDEN_BERRY_CHANCE[jar.berryId]||.01)*1.6*(jar.fertilized?GARDEN_BOOST_SPEED:1)),lifeCost=jar.fertilized?GARDEN_BOOST_LIFE_COST:1;
-    if(jar.water>0&&jar.seedReady)for(let i=0;i<seconds;i++)if(Math.random()<chance){g.basket[jar.berryId]=(Number(g.basket[jar.berryId])||0)+1;jar.produced=(jar.produced||0)+1;jar.berriesSinceSeed++;jar.lifeUsed=Math.round((Number(jar.lifeUsed)+lifeCost)*1e6)/1e6;changed=true;if(jar.lifeUsed>=jar.lifespan-1e-6){jar.seedReady=false;break}}
+    const wetSeconds=Math.min(seconds,Math.max(0,Math.floor((waterEmptyAt-jar.lastProduceAt)/1000)));
+    if(jar.seedReady)for(let i=0;i<wetSeconds;i++)if(Math.random()<chance){g.basket[jar.berryId]=(Number(g.basket[jar.berryId])||0)+1;jar.produced=(jar.produced||0)+1;jar.berriesSinceSeed++;jar.lifeUsed=Math.round((Number(jar.lifeUsed)+lifeCost)*1e6)/1e6;changed=true;if(jar.lifeUsed>=jar.lifespan-1e-6){jar.seedReady=false;break}}
     jar.lastProduceAt+=seconds*1000;
   });
   g.jars.forEach((jar,i)=>{if(jar&&gardenJarDead(jar)){g.jars[i]=null;changed=true}});
