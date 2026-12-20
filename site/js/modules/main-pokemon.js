@@ -120,6 +120,6 @@ function store(i,choice){
     if(!addToBox(c))return toast(`📦 Box cheia (${S.box.length}/${S.boxCap}). Aumente a capacidade ou libere espaço.`);
     S.inv[c.it]=(S.inv[c.it]||0)+1;c.it=0;
   }else if(!addToBox(c))return toast(`📦 Box cheia (${S.box.length}/${S.boxCap}). Aumente a capacidade ou libere espaço.`);
-  delete c.nh;S.party.splice(i,1);render();saveNow();
+  delete c.nh;S.party.splice(i,1);renderHeader();renderParty();renderBox();saveNow();
 }
-function take(i){cleanParty();if(S.party.length>=6)return;const c=S.box[i];if(!c)return;S.party.push(c);S.box.splice(i,1);render();saveNow()}
+function take(i){cleanParty();if(S.party.length>=6)return;const c=S.box[i];if(!c)return;S.party.push(c);S.box.splice(i,1);renderHeader();renderParty();renderBox();saveNow()}
