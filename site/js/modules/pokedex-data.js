@@ -159,7 +159,7 @@ function duelGrantAdminMegaCards(){
 function duelCardHtml(card,opts={}){
   if(!card)return"";
   const hid=!!opts.hidden,d=Number(card.d),name=hid?"":duelEscape(N[d-1]||"Pokémon"),bonuses=opts.bonuses||[0,0,0,0],power=(card.sides||[]).reduce((sum,s)=>sum+(Number(s&&s.v)||0),0),rarity=typeof rarityOf==="function"?rarityOf(d):0;
-  let sprite="";try{sprite=creatureSpriteUrl({t:"mon",d,s:0,fey:0})}catch(e){sprite=`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${baseDex(d)}.png`}
+  let sprite="";try{sprite=creatureSpriteUrl({t:"mon",d,s:0,fey:0})}catch(e){sprite=`assets/sprites/${baseDex(d)}.png`}
   const tags=duelTypeCodes(d).map(t=>`<span class="duel-type-block duel-type-${t}">${duelEscape(TNm[t]||String(t))}</span>`).join(""); // v1.69: badge de tipo em bloco CSS puro (sem imagem)
   const areas=["north","east","south","west"],faces=(card.sides||[]).map((s,i)=>{const bonus=bonuses[i]?DUEL_TYPE_BONUS:0,val=Math.min(10,(Number(s.v)||1)+bonus),shown=val===10?"A":String(val);return`<span class="duel-value duel-${areas[i]}" title="${hid?"":val+(bonus?` (inclui +${DUEL_TYPE_BONUS} de super efetividade)`:"")}"><b>${shown}</b></span>`}).join("");
   return`<div class="duel-card duel-rarity-${rarity}${opts.selected?" selected":""}${opts.board?" on-board":""}${hid?" duel-card-hidden":""}"${hid?" aria-hidden=\"true\"":""}><div class="duel-card-art"><div class="duel-card-pic"><img src="${duelEscape(sprite)}" alt="${name}" loading="lazy" onerror="this.style.opacity='.25'"></div></div><div class="duel-attribute-wheel" title="Atributos e PW"><div class="duel-wheel-values">${faces}</div><strong class="duel-wheel-pw">${power}</strong></div><div class="duel-type-tags">${tags}</div></div>`;
@@ -294,7 +294,7 @@ function renderDuels(){
 
 // v1.58: insígnias de tipo da PokeAPI (Gen IX - Champions), servidas de assets/types/<id>.png
 const TYPE_API_ID={n:1,c:2,y:3,p:4,d:5,r:6,b:7,h:8,t:9,f:10,w:11,g:12,e:13,s:14,i:15,a:16,k:17,z:18};
-function typeBadge(k,cls){const id=TYPE_API_ID[k],name=TNm[k]||String(k||"");return id?`<img class="type-badge${cls?" "+cls:""}" src="assets/types/${id}.png?v=beta-v1.81" alt="${name}" title="${name}" width="96" height="32" decoding="async">`:""}
+function typeBadge(k,cls){const id=TYPE_API_ID[k],name=TNm[k]||String(k||"");return id?`<img class="type-badge${cls?" "+cls:""}" src="assets/types/${id}.png?v=beta-v1.83" alt="${name}" title="${name}" width="96" height="32" decoding="async">`:""}
 const tyCache={};
 const tyi=d=>tyCache[d]||(tyCache[d]=`<span class="ty">${TYP[d-1].split("").map(k=>typeBadge(k)).join("")}</span>`);
 

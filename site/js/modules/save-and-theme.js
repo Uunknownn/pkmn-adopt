@@ -217,7 +217,7 @@ function applySpriteBgColor(imgEl,d,s){
   }catch(e){}
 }
 
-const sprUrl=(d,s)=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s&&!isSpecial(d)?"shiny/":""}${isSpecial(d)?SPECIAL_API[d]:isMega(d)?MEGA_API[d]:d}.png`;
+const sprUrl=(d,s)=>`assets/sprites/${s&&!isSpecial(d)?"shiny/":""}${isSpecial(d)?SPECIAL_API[d]:isMega(d)?MEGA_API[d]:d}.png`;
 const creatureSpriteUrl=c=>sprUrl(c?.d,c?.s);
 function fallbackCreatureSprite(img,d,s){if(!img)return;const fallback=sprUrl(d,s);if(img.dataset.spriteFallback==="1"){if(img.id==="MSPR"){img.style.display="none";return}img.remove();return}img.dataset.spriteFallback="1";img.src=fallback}
 const rollFey=(isShiny=false)=>!isShiny&&Math.random()<0.01?1:0;
