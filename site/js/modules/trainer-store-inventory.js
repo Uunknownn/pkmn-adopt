@@ -196,7 +196,8 @@ function bag(){
   let html="";
   cats.forEach(([title,types])=>{
     const items=iv.filter(k=>!seen.has(k)&&types.includes(IT[k][2]));
-    if(items.length)html+=`<h3>${title}</h3><div class="grid">${items.map(card).join("")}</div>`;
+    const treasureBulk=title==="Tesouros"?`<div class="sell-row treasure-sell-all"><button class="b sec-b" onclick="sellAllTreasures()">💰 Vender todos os Tesouros 🪙 ${items.reduce((s,k)=>s+sp(k)*S.inv[k],0)}</button></div>`:"";
+    if(items.length)html+=`<h3>${title}</h3>${treasureBulk}<div class="grid">${items.map(card).join("")}</div>`;
   });
   const rest=iv.filter(k=>!seen.has(k));
   if(rest.length)html+=`<h3>Outros</h3><div class="grid">${rest.map(card).join("")}</div>`;
@@ -286,7 +287,16 @@ const sp=k=>{
   if(ty==="v"||ty==="z"||ty==="b")return 1;
   return Math.max(1,Math.min(200,Math.floor(Number(raw)||1)));
 };
-function sell(k,qty=1){const have=S.inv[k]||0;if(have<=0||!IT[k])return;const n=Math.min(have,Math.max(1,Math.floor(Number(qty)||1))),unitValue=sp(k),total=unitValue*n,history=ensureBuybackStacks(),item=IT[k].slice(),key=buybackStackKey(k,item);let stack=history.find(entry=>buybackStackKey(entry.id,entry.item)===key);if(!stack){stack={id:k,name:IT[k][0],item,lots:[],qty:0};history.push(stack)}stack.lots.push({qty:n,price:unitValue,soldAt:Date.now()});stack.qty=buybackStackQty(stack);trimBuybackStacks(history);S.inv[k]-=n;S.co+=total;sm(`Vendeu ${IT[k][0]} ×${n} (+🪙 ${total})`);render()}
+function sell(k,qty=1,batch=false){const have=S.inv[k]||0;if(have<=0||!IT[k])return;const n=Math.min(have,Math.max(1,Math.floor(Number(qty)||1))),unitValue=sp(k),total=unitValue*n,history=ensureBuybackStacks(),item=IT[k].slice(),key=buybackStackKey(k,item);let stack=history.find(entry=>buybackStackKey(entry.id,entry.item)===key);if(!stack){stack={id:k,name:IT[k][0],item,lots:[],qty:0};history.push(stack)}stack.lots.push({qty:n,price:unitValue,soldAt:Date.now()});stack.qty=buybackStackQty(stack);trimBuybackStacks(history);S.inv[k]-=n;S.co+=total;if(batch)return total;sm(`Vendeu ${IT[k][0]} ×${n} (+🪙 ${total})`);render();return total}
+// v1.86: vende de uma vez todos os itens da categoria Tesouros
+function sellAllTreasures(){
+  const ks=Object.keys(S.inv).filter(k=>S.inv[k]>0&&IT[k]&&IT[k][2]==="g");
+  if(!ks.length)return;
+  const units=ks.reduce((s,k)=>s+S.inv[k],0),total=ks.reduce((s,k)=>s+sp(k)*S.inv[k],0);
+  if(!confirm(`Vender todos os Tesouros (${units} ${units===1?"unidade":"unidades"} de ${ks.length} ${ks.length===1?"tipo":"tipos"}) por 🪙 ${total}?`))return;
+  let got=0;ks.forEach(k=>{got+=sell(k,S.inv[k],true)||0});
+  sm(`Vendeu todos os Tesouros ×${units} (+🪙 ${got})`);render();
+}
 function buyBack(index,qty=1){const history=ensureBuybackStacks(),i=Math.floor(Number(index)),entry=history[i];if(!entry)return;const id=String(entry.id||""),item=Array.isArray(entry.item)?entry.item.slice():null;if(!id)return;const count=Math.min(buybackStackQty(entry),Math.max(1,Math.floor(Number(qty)||1)));let remaining=count,cost=0;for(let j=entry.lots.length-1;j>=0&&remaining>0;j--){const lot=entry.lots[j],take=Math.min(remaining,Math.max(0,Math.floor(Number(lot.qty)||0)));cost+=take*Math.max(0,Math.floor(Number(lot.price)||0));remaining-=take}if(remaining)return;if(S.co<cost)return toast("Moedas insuficientes para recomprar este item.");if(!IT[id]&&item){S.ci=S.ci&&typeof S.ci==="object"?S.ci:{};S.ci[id]=item;IT[id]=item.slice()}if(!IT[id])return toast("Este item não está mais disponível para recompra.");remaining=count;for(let j=entry.lots.length-1;j>=0&&remaining>0;j--){const lot=entry.lots[j],take=Math.min(remaining,Math.max(0,Math.floor(Number(lot.qty)||0)));lot.qty-=take;remaining-=take;if(!lot.qty)entry.lots.splice(j,1)}S.co-=cost;S.st.sp=(S.st.sp||0)+cost;S.inv[id]=(S.inv[id]||0)+count;entry.qty=buybackStackQty(entry);if(!entry.qty)history.splice(i,1);toast(`↩️ ${IT[id][0]} ×${count} comprado${count>1?"s":""} de volta por 🪙 ${cost}.`);render()}
 // v1.75: enquanto o Coke Pop estiver ativo (1h), itens de recuperar energia recuperam o dobro
 function cokePopActive(){return(Number(S.cpExp)||0)>Date.now()}
