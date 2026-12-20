@@ -1,21 +1,21 @@
 // @part Missões Diárias e de Hora: progresso, recompensas em moedas/tickets e reivindicação
 // v1.67: Metas e recompensas diárias ×10 (Missão Especial: 10 Tickets) + novas Missões de Hora (metas/recompensas reduzidas, +1 Ticket ao concluir todas)
 const QUEST_DEFS=[
-  {id:"train",icon:"💪",label:"Treinar Pokémon",target:1000,reward:4000,desc:"Treine Pokémon na Party 1000 vezes."},
-  {id:"egg",icon:"🔥",label:"Aquecer Ovos",target:1000,reward:5000,desc:"Aqueça ovos na Party 1000 vezes."},
-  {id:"water",icon:"💧",label:"Irrigar o Jardim",target:50,reward:3000,desc:"Irrigue jarros no Jardim 50 vezes."},
-  {id:"explore",icon:"🧭",label:"Explorar Áreas",target:150,reward:6000,desc:"Inicie encontros na aba Explorar 150 vezes."},
-  {id:"casino",icon:"🎰",label:"Testar a Sorte",target:30,reward:3500,desc:"Gire o caça-níquel nos Games 30 vezes."},
+  {id:"train",icon:"💪",label:"Treinar Pokémon",target:500,reward:5000,desc:"Treine Pokémon na Party 500 vezes."},
+  {id:"egg",icon:"🔥",label:"Aquecer Ovos",target:250,reward:10000,desc:"Aqueça ovos na Party 250 vezes."},
+  {id:"water",icon:"💧",label:"Irrigar o Jardim",target:100,reward:4000,desc:"Irrigue jarros no Jardim 100 vezes."},
+  {id:"explore",icon:"🧭",label:"Explorar Áreas",target:100,reward:5000,desc:"Inicie encontros na aba Explorar 100 vezes."},
+  {id:"casino",icon:"🎰",label:"Testar a Sorte",target:50,reward:2000,desc:"Gire o caça-níquel nos Games 50 vezes."},
   {id:"special",icon:"🏆",label:"Missão Especial",special:true,desc:"Conclua todas as missões diárias de hoje."}
 ];
 const QUEST_SPECIAL_REWARD_TICKETS=10;
 // Missões de Hora: metas e recompensas reduzidas; reset a cada hora
 const QUEST_HOURLY_DEFS=[
-  {id:"train",icon:"💪",label:"Treinar Pokémon",target:100,reward:40,desc:"Treine Pokémon na Party 100 vezes."},
-  {id:"egg",icon:"🔥",label:"Aquecer Ovos",target:100,reward:50,desc:"Aqueça ovos na Party 100 vezes."},
-  {id:"water",icon:"💧",label:"Irrigar o Jardim",target:5,reward:30,desc:"Irrigue jarros no Jardim 5 vezes."},
-  {id:"explore",icon:"🧭",label:"Explorar Áreas",target:15,reward:60,desc:"Inicie encontros na aba Explorar 15 vezes."},
-  {id:"casino",icon:"🎰",label:"Testar a Sorte",target:3,reward:35,desc:"Gire o caça-níquel nos Games 3 vezes."},
+  {id:"train",icon:"💪",label:"Treinar Pokémon",target:100,reward:500,desc:"Treine Pokémon na Party 100 vezes."},
+  {id:"egg",icon:"🔥",label:"Aquecer Ovos",target:50,reward:1000,desc:"Aqueça ovos na Party 50 vezes."},
+  {id:"water",icon:"💧",label:"Irrigar o Jardim",target:20,reward:400,desc:"Irrigue jarros no Jardim 20 vezes."},
+  {id:"explore",icon:"🧭",label:"Explorar Áreas",target:20,reward:500,desc:"Inicie encontros na aba Explorar 20 vezes."},
+  {id:"casino",icon:"🎰",label:"Testar a Sorte",target:10,reward:200,desc:"Gire o caça-níquel nos Games 10 vezes."},
   {id:"special",icon:"⏳",label:"Missão de Hora",special:true,desc:"Conclua todas as missões desta hora."}
 ];
 const QUEST_HOURLY_SPECIAL_REWARD_TICKETS=1;
