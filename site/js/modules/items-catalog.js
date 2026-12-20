@@ -44,7 +44,7 @@ const IT=Object.fromEntries(Object.entries(ITEM_CATALOG_DATA.items).map(([id,ite
   return[id,row];
 }));
 const BERRY_SPRITE_BY_ID=ITEM_CATALOG_DATA.berries.spriteSlugs;
-const berrySpriteUrl=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${BERRY_SPRITE_BY_ID[id]||"cheri"}-berry.png`;
+const berrySpriteUrl=id=>`assets/berries/${BERRY_SPRITE_BY_ID[id]||"cheri"}-berry.png`;
 const berrySpriteHtml=(id,cls="berry-sprite")=>`<img class="${cls}" src="${berrySpriteUrl(id)}" alt="${IT[id]?.[0]||"Berry"}" loading="lazy" onerror="this.style.display='none'">`;
 const JUICE_RE=/^fj(\d+)$/;
 function juiceId(xp){return"fj"+Math.max(1,Math.floor(Number(xp)||1))}
