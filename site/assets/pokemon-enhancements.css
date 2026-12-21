@@ -188,3 +188,9 @@ img.berry-sprite,img.garden-berry-sprite,img.explore-item-sprite,img.mgs-icon{im
 /* v1.99: botao de Irrigacao Automatica abaixo do cesto de berries */
 .garden-auto-water{display:flex;margin:0 0 14px}
 .garden-auto-water .b{width:100%}
+
+/* v2.02: Box — botão flutuante de voltar ao topo (canto inferior direito, apenas seta em V) */
+.box-top-btn{position:fixed;right:18px;bottom:18px;z-index:40;width:48px;height:48px;min-height:48px;padding:0;border:2px solid var(--bd);border-bottom-width:4px;border-radius:50%;background:var(--card);color:var(--tx);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s;box-shadow:var(--sh)}
+.box-top-btn.show{opacity:1;visibility:visible;transform:translateY(0)}
+.box-top-btn:hover{filter:brightness(1.06)}
+.box-top-btn:active{transform:translateY(2px)}
