@@ -154,10 +154,11 @@ function saveErrorText(e){
 }
 function updateSaveInfo(str){
   const el=document.getElementById("SAVE_INFO");if(!el)return;
+  el.style.whiteSpace="pre-line";
   if(str)try{_saveBytes=new TextEncoder().encode(str).length}catch(e){_saveBytes=str.length}
   const ago=_lastOk?Math.max(0,Math.floor((Date.now()-_lastOk)/1000)):null,
     when=_lastOk?`${fmtBRT(_lastOk)} (${ago} ${ago===1?"segundo":"segundos"} atrás)`:"nenhum ainda",
-    size=_saveBytes?` · ~${(_saveBytes/1024).toFixed(1).replace(".",",")} KB`:"";
+    size=_saveBytes?`\n~${(_saveBytes/1024).toFixed(1).replace(".",",")} KB`:"";
   if(_saveState==="conflict"){
     el.style.color="#dc2626";
     el.innerHTML=`⚠ Conflito de save: outra aba/janela salvou depois desta, então esta aba parou de salvar para não apagar progresso. Último salvamento desta aba: ${when}. <a href="#" onclick="saveReloadFromOther();return false" style="color:inherit;text-decoration:underline">Recarregar com o save mais recente</a> · <a href="#" onclick="saveForceOverwrite();return false" style="color:inherit;text-decoration:underline">Salvar esta aba mesmo assim</a>`;
