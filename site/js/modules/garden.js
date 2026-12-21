@@ -25,6 +25,22 @@ function gardenWater(jarIndex){
   gardenProcess(Date.now());S.en=Math.max(0,(Number(S.en)||0)-GARDEN_WATER_ENERGY_COST);
   jar.water=Math.min(100,Math.max(0,Number(jar.water)||0)+10);jar.lastWaterTick=Date.now();saveNow();render();
 }
+// v1.99: Irrigacao Automatica (1000 moedas) - irriga por completo todas as plantas vivas
+const GARDEN_AUTO_WATER_COST=1000;
+function gardenAutoIrrigate(){
+  gardenProcess(Date.now());
+  const g=gardenEnsureState();
+  const alive=g.jars.filter(jar=>jar&&!gardenJarDead(jar));
+  if(!alive.length)return toast("Não há plantas para irrigar.");
+  const need=alive.filter(jar=>(Number(jar.water)||0)<100);
+  if(!need.length)return toast("Todas as plantas já estão totalmente irrigadas.");
+  if((Number(S.co)||0)<GARDEN_AUTO_WATER_COST)return toast(`Voc\u00ea precisa de 🪙 ${GARDEN_AUTO_WATER_COST} para a irrigação automática.`);
+  S.co-=GARDEN_AUTO_WATER_COST;S.st.sp=(S.st.sp||0)+GARDEN_AUTO_WATER_COST;
+  const now=Date.now();
+  need.forEach(jar=>{jar.water=100;jar.lastWaterTick=now});
+  toast(`Irrigação automática: ${need.length} planta${need.length===1?"":"s"} irrigada${need.length===1?"":"s"} por completo!`);
+  saveNow();render();
+}
 // v1.26: Adubar restaura toda a vida útil da planta; custa 1000 🪙 no 1º uso e dobra a cada uso naquele jarro
 const GARDEN_FERTILIZE_BASE_COST=1000;
 function gardenFertilizeCost(jar){const uses=Math.max(0,Math.floor(Number(jar?.fertUses)||0));return GARDEN_FERTILIZE_BASE_COST*2**uses}
@@ -112,7 +128,8 @@ function gardenJarView(jar,index){
 function renderGarden(){
   const root=$("GARDEN");if(!root)return;const selected=gardenSelectedSeed(),g=gardenEnsureState();gardenProcess(Date.now());
   const basketHtml=gardenBasketHtml(g);
+  const autoWaterHtml=`<div class="garden-auto-water"><button class="b ok-b" onclick="gardenAutoIrrigate()"${(Number(S.co)||0)<GARDEN_AUTO_WATER_COST?" disabled":""}>Irrigação Automática (1000 🪙)</button></div>`;
   const free=g.jarCount<GARDEN_MAX_JARS,cost=gardenJarCost(),seeds=gardenAvailableSeeds(),hasPlantingSlot=g.jars.some(jar=>!jar),plantDisabled=hasPlantingSlot&&seeds.length?"":" disabled",plantStatus=!hasPlantingSlot?'<small class="mut">Limite de jarros ativos atingido.</small>':seeds.length?'':'<small class="mut">Você não possui sementes disponíveis.</small>';
-  root.innerHTML=`<header class="garden-heading"><h2>🌱 Jardim</h2><p>Plante sementes, irrigue e colha berries para seus pokémons!</p></header><div class="garden-plant-panel${hasPlantingSlot?"":" garden-plant-panel-disabled"}" aria-disabled="${!hasPlantingSlot}"><b>🌱 Nova plantação</b><select id="GARDEN_SEED_PICKER" aria-label="Semente para o novo jarro"${plantDisabled}><option value="">— Escolha uma semente —</option>${gardenSeedOptions()}</select><button class="b ok-b" onclick="gardenPlantSelected()"${plantDisabled}>🏺 Confirmar e criar jarro</button>${plantStatus}</div><div class="garden-summary"><b>🏺 Jarros: ${g.jarCount}/${GARDEN_MAX_JARS}</b>${free?`<button class="b ok-b" onclick="gardenBuyJar()"${S.co<cost?" disabled":""}>Comprar jarro · 🪙 ${cost}</button>`:`<span class="mut">Limite máximo alcançado</span>`}<small>Cada novo jarro custa 🪙 ${GARDEN_JAR_COST_STEP} a mais que o anterior.</small></div><p class="garden-irrigation-note">Cada irrigação custa 3⚡ do treinador. Fertilizar (500 🪙): mais berries, menor vida útil.</p>${basketHtml}<div class="garden-grid">${g.jars.map((jar,i)=>jar?gardenJarView(jar,i):"").join("")}</div>`;
+  root.innerHTML=`<header class="garden-heading"><h2>🌱 Jardim</h2><p>Plante sementes, irrigue e colha berries para seus pokémons!</p></header><div class="garden-plant-panel${hasPlantingSlot?"":" garden-plant-panel-disabled"}" aria-disabled="${!hasPlantingSlot}"><b>🌱 Nova plantação</b><select id="GARDEN_SEED_PICKER" aria-label="Semente para o novo jarro"${plantDisabled}><option value="">— Escolha uma semente —</option>${gardenSeedOptions()}</select><button class="b ok-b" onclick="gardenPlantSelected()"${plantDisabled}>🏺 Confirmar e criar jarro</button>${plantStatus}</div><div class="garden-summary"><b>🏺 Jarros: ${g.jarCount}/${GARDEN_MAX_JARS}</b>${free?`<button class="b ok-b" onclick="gardenBuyJar()"${S.co<cost?" disabled":""}>Comprar jarro · 🪙 ${cost}</button>`:`<span class="mut">Limite máximo alcançado</span>`}<small>Cada novo jarro custa 🪙 ${GARDEN_JAR_COST_STEP} a mais que o anterior.</small></div><p class="garden-irrigation-note">Cada irrigação custa 3⚡ do treinador. Fertilizar (500 🪙): mais berries, menor vida útil.</p>${basketHtml}${autoWaterHtml}<div class="garden-grid">${g.jars.map((jar,i)=>jar?gardenJarView(jar,i):"").join("")}</div>`;
   const picker=$("GARDEN_SEED_PICKER");if(picker&&[...picker.options].some(option=>option.value===selected))picker.value=selected;
 }

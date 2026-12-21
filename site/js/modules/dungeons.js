@@ -195,6 +195,8 @@ function send(k){
 function collect(i,keepUi=false){
   const e=S.ex[i];if(!e||Date.now()<e.end)return;
   processDungeonLoot(e,e.end);
+  const eggCount=(e.eggLoot||[]).length,freeParty=Math.max(0,6-(S.party||[]).length);
+  if(eggCount>freeParty)return dm(`Party cheia: libere ${eggCount-freeParty} vaga(s) na Party para receber ${eggCount===1?"o ovo":"os ovos"} da expedição.`);
   const requiredSlots=(e.ms||[]).length+(e.eggLoot||[]).length,availableSlots=Math.max(0,6-(S.party||[]).length)+Math.max(0,(S.boxCap||100)-(S.box||[]).length);
   if(requiredSlots>availableSlots)return dm(`Libere ${requiredSlots-availableSlots} espaço(s) na Party ou Box antes de coletar as recompensas.`);
   const g=DGS[e.k]||DGS[0],df=g[2],m=e.du/60,teamSize=Math.max(1,Number(e.teamSize)||e.ms.length||1),xp=Math.round((18+m*35)*(1+df*.65)*(1+(1-teamSize/6)*.65)*DUNGEON_XP_MULT),coins=Math.max(0,Math.floor(Number(e.coinsCredited)||0)),t=[`🪙 ${coins} moedas coletadas durante a expedição`];

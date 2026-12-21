@@ -185,3 +185,6 @@ img.mgs-icon{image-rendering:pixelated;image-rendering:crisp-edges;vertical-alig
 
 /* Sprites de itens (bagas, poções, balls, Mega Stone) com renderização pixelada */
 img.berry-sprite,img.garden-berry-sprite,img.explore-item-sprite,img.mgs-icon{image-rendering:pixelated!important;image-rendering:crisp-edges}
+/* v1.99: botao de Irrigacao Automatica abaixo do cesto de berries */
+.garden-auto-water{display:flex;margin:0 0 14px}
+.garden-auto-water .b{width:100%}

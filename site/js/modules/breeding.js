@@ -234,7 +234,7 @@ function donateBreedingEggAt(i){
 function collectBreedingEggAt(i){
   ensureBreedState();
   cleanParty();
-  if(S.party.length>=6)return;
+  if(S.party.length>=6){toast("🥚 Party cheia (6/6). Libere espaço para coletar o ovo.");render();return}
   const e=(S.br.eggs||[]).splice(i,1)[0];
   if(!e)return;
   S.party.push(e);
@@ -244,6 +244,7 @@ function collectBreedingEggAt(i){
 function collectAllBreedingEggs(){
   ensureBreedState();
   cleanParty();
+  if(S.party.length>=6){toast("🥚 Party cheia (6/6). Libere espaço para coletar os ovos.");render();return}
   while(S.party.length<6&&S.br.eggs&&S.br.eggs.length){
     S.party.push(S.br.eggs.shift());
   }
