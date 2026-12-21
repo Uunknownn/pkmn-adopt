@@ -56,7 +56,7 @@ function resetSaveGame(){
 function doResetSave(){
   RESETTING=true;
   if(_saveT){clearTimeout(_saveT);_saveT=0}
-  try{localStorage.removeItem("pkchoc-beta")}catch(e){}
+  try{localStorage.removeItem("pkchoc-beta");localStorage.removeItem("pkchoc-beta-writer")}catch(e){}
   location.reload();
 }
 

@@ -1,7 +1,7 @@
 // @part Estado global S, migração do save, XP do treinador, save(), tema
 
 const RN=["Comum","Incomum","Raro","Épico","Lendário","Mega"],RC=["var(--r0)","var(--r1)","var(--r2)","var(--r3)","var(--r4)","var(--r5)"],NEED=[12,32,48,64,128,128];
-let S;try{S=JSON.parse(localStorage.getItem("pkchoc-beta"))}catch(e){}
+let S;try{S=JSON.parse(localStorage.getItem("pkchoc-beta"))}catch(e){try{const raw=localStorage.getItem("pkchoc-beta");if(raw)localStorage.setItem("pkchoc-beta-unreadable-backup",raw)}catch(_){}}
 const IS_NEW_SAVE=(!S||!Array.isArray(S.party));
 if(IS_NEW_SAVE)S={party:[],box:[],lab:[],lt:0,co:500,starterPending:1,
   ci:{gift_start:["Presente",0,"gift",1,1,1]},gifts:{gift_start:{co:0,items:[{id:"ba1",qty:500},{id:"bs9",qty:5}]}},inv:{gift_start:1}};
@@ -135,25 +135,77 @@ function gainTrainerXp(amt){
 
 
 // Save assíncrono com debounce para zero travamentos em ações rápidas
+// v1.90: o rodapé reflete o estado REAL do save: só mostra "salvo" depois de gravar e conferir no localStorage;
+// falhas (espaço cheio/armazenamento bloqueado) e conflito entre abas/janelas agora são avisados em vez de silenciados.
+const SAVE_KEY="pkchoc-beta",SAVE_TOKEN_KEY="pkchoc-beta-writer",SAVE_TAB_ID=Math.random().toString(36).slice(2)+Date.now().toString(36);
 let _saveT=0;
 let RESETTING=false,_saveBytes=0;
+let _saveState="ok",_saveErr="",_lastOk=(S&&Number(S.ls))||0,_knownLs=(S&&Number(S.ls))||0;
 const fmtBRT=ts=>{const d=new Date(ts-3*3600000),p=n=>String(n).padStart(2,"0");return`${p(d.getUTCDate())}/${p(d.getUTCMonth()+1)}/${d.getUTCFullYear()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}`};
+function saveReadToken(){try{return JSON.parse(localStorage.getItem(SAVE_TOKEN_KEY))}catch(e){return null}}
+// outra aba/janela gravou o save depois do último ponto que ESTA aba conhece?
+function saveForeignWrite(){const k=saveReadToken();return !!k&&k.tab!==SAVE_TAB_ID&&Number(k.ls)>_knownLs}
+function saveErrorText(e){
+  const name=e&&e.name||"",msg=e&&e.message||"";
+  if(name==="QuotaExceededError"||name==="NS_ERROR_DOM_QUOTA_REACHED"||(e&&(e.code===22||e.code===1014)))return"espaço de armazenamento do navegador cheio";
+  if(name==="SecurityError")return"o navegador bloqueou o armazenamento (modo privado ou cookies/dados do site desativados)";
+  if(msg==="verificacao")return"o navegador não confirmou a gravação";
+  return msg||"erro desconhecido";
+}
 function updateSaveInfo(str){
   const el=document.getElementById("SAVE_INFO");if(!el)return;
   if(str)try{_saveBytes=new TextEncoder().encode(str).length}catch(e){_saveBytes=str.length}
-  const ago=S&&S.ls?Math.max(0,Math.floor((Date.now()-S.ls)/1000)):null;
-  el.textContent=`💾 Save: ~${(_saveBytes/1024).toFixed(1).replace(".",",")} KB · Último salvamento: ${S&&S.ls?fmtBRT(S.ls):"—"}${ago===null?"":` (${ago} ${ago===1?"segundo":"segundos"} atrás)`}`;
+  const ago=_lastOk?Math.max(0,Math.floor((Date.now()-_lastOk)/1000)):null,
+    when=_lastOk?`${fmtBRT(_lastOk)} (${ago} ${ago===1?"segundo":"segundos"} atrás)`:"nenhum ainda",
+    size=_saveBytes?` · ~${(_saveBytes/1024).toFixed(1).replace(".",",")} KB`:"";
+  if(_saveState==="conflict"){
+    el.style.color="#dc2626";
+    el.innerHTML=`⚠ Conflito de save: outra aba/janela salvou depois desta, então esta aba parou de salvar para não apagar progresso. Último salvamento desta aba: ${when}. <a href="#" onclick="saveReloadFromOther();return false" style="color:inherit;text-decoration:underline">Recarregar com o save mais recente</a> · <a href="#" onclick="saveForceOverwrite();return false" style="color:inherit;text-decoration:underline">Salvar esta aba mesmo assim</a>`;
+    return;
+  }
+  if(_saveState==="error"){
+    el.style.color="#dc2626";
+    el.textContent=`⚠ NÃO SALVO: falha ao gravar (${_saveErr}). Último salvamento confirmado: ${when}. O progresso feito depois disso pode ser perdido ao reiniciar.`;
+    return;
+  }
+  const stale=ago!==null&&ago>15;
+  el.style.color=stale?"#d97706":"var(--mut)";
+  el.textContent=`${_saveT?"⏳ Salvando…":stale?"⚠ Sem salvar há "+ago+"s":"✅ Salvo"} · Último salvamento confirmado: ${when}${size}`;
+}
+function saveWriteStorage(str){
+  try{localStorage.setItem(SAVE_KEY,str)}
+  catch(e){
+    // libera o cache regenerável da PokéAPI e tenta de novo
+    try{localStorage.removeItem("pkchoc-beta-pokeapi-v1")}catch(_){}
+    localStorage.setItem(SAVE_KEY,str);
+  }
+  const back=localStorage.getItem(SAVE_KEY);
+  if(!back||back.length!==str.length)throw new Error("verificacao");
 }
 function writeSave(){
   if(RESETTING)return;
-  try{S.ls=Date.now();const str=JSON.stringify(S);localStorage.setItem("pkchoc-beta",str);updateSaveInfo(str)}catch(e){}
+  if(_saveState==="conflict")return;
+  if(saveForeignWrite()){_saveState="conflict";updateSaveInfo();return}
+  const prevLs=S.ls;
+  try{
+    S.ls=Date.now();const str=JSON.stringify(S);
+    saveWriteStorage(str);
+    _knownLs=_lastOk=S.ls;_saveState="ok";_saveErr="";
+    try{localStorage.setItem(SAVE_TOKEN_KEY,JSON.stringify({tab:SAVE_TAB_ID,ls:S.ls}))}catch(_){}
+    updateSaveInfo(str);
+  }catch(e){
+    S.ls=prevLs;_saveState="error";_saveErr=saveErrorText(e);updateSaveInfo();
+  }
 }
+function saveReloadFromOther(){RESETTING=true;if(_saveT){clearTimeout(_saveT);_saveT=0}location.reload()}
+function saveForceOverwrite(){const k=saveReadToken();_knownLs=Math.max(_knownLs,k?Number(k.ls)||0:0);_saveState="ok";saveNow()}
+window.addEventListener("storage",e=>{if(e.key===SAVE_TOKEN_KEY&&_saveState!=="conflict"&&saveForeignWrite()){_saveState="conflict";updateSaveInfo()}});
 function save(){if(RESETTING||_saveT)return;_saveT=setTimeout(()=>{_saveT=0;writeSave()},120)}
-setInterval(()=>{if(S&&S.ls)updateSaveInfo()},1000);
+setInterval(()=>updateSaveInfo(),1000);
 function saveNow(){if(RESETTING)return;if(_saveT){clearTimeout(_saveT);_saveT=0}writeSave()}
 if(RARITY_MIGRATED||VARIANT_MIGRATED)saveNow();
 setInterval(()=>{if(S&&Array.isArray(S.party))saveNow()},3000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveNow()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveNow();else updateSaveInfo()});
 window.addEventListener("pagehide",saveNow);
 window.addEventListener("beforeunload",()=>{if(RESETTING)return;if(_saveT){clearTimeout(_saveT);_saveT=0}writeSave()});
 
