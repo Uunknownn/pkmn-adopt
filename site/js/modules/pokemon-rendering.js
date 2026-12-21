@@ -34,6 +34,7 @@ function mon(c,i,w){
   </div>`
 }
 
+const BOX_COLLATOR=new Intl.Collator("pt-BR");
 const boxRarityValue=c=>c&&c.t==="mon"&&isMega(c.d)?5:Math.max(0,Math.floor(Number(c&&c.r)||0));
 
 function sortBoxList(list,mode){
@@ -41,7 +42,7 @@ function sortBoxList(list,mode){
   if(mode=="level")return mapped.sort((a,b)=>(b.c.lv||1)-(a.c.lv||1)||(b.c.xp||0)-(a.c.xp||0)||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
   if(mode=="shiny")return mapped.sort((a,b)=>(b.c.s?1:0)-(a.c.s?1:0)||(a.c.d||9999)-(b.c.d||9999)||(b.c.lv||1)-(a.c.lv||1)||a.i-b.i);
   if(mode=="fey")return mapped.sort((a,b)=>(b.c.fey?1:0)-(a.c.fey?1:0)||(a.c.d||9999)-(b.c.d||9999)||(b.c.lv||1)-(a.c.lv||1)||a.i-b.i);
-  if(mode=="alpha")return mapped.sort((a,b)=>(N[a.c.d-1]||"").localeCompare(N[b.c.d-1]||"","pt-BR")||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
+  if(mode=="alpha")return mapped.sort((a,b)=>BOX_COLLATOR.compare(N[a.c.d-1]||"",N[b.c.d-1]||"")||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
   if(mode=="rarity")return mapped.sort((a,b)=>boxRarityValue(b.c)-boxRarityValue(a.c)||(b.c.lv||1)-(a.c.lv||1)||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
   return mapped.sort((a,b)=>(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
 }
@@ -84,7 +85,7 @@ function renderBox(){
   const boxKey=[q,f,sMode,onlyDup].join("|");if(boxKey!==BOX_KEY){BOX_KEY=boxKey;BOX_LIMIT=BOX_PAGE}
   const mi=S.box.findIndex(c=>c&&c.mn);
   if(mi>=0){const k=a.findIndex(x=>x.i===mi);if(k>=0)a.splice(k,1);a.unshift({c:S.box[mi],i:mi})}
-  const cap=S.boxCap||100,tiers=[250,500,750,1000,1500,2000],costs=[1000,1500,2000,2500,3000,3500],pokemonCount=S.box.filter(c=>c&&c.t==="mon").length,eggCount=S.box.filter(c=>c&&c.t==="egg").length;
+  const cap=S.boxCap||100,tiers=[250,500,750,1000,1500,2000],costs=[1000,1500,2000,2500,3000,3500],pokemonCount=S.box.reduce((n,c)=>n+(c&&c.t==="mon"?1:0),0),eggCount=S.box.reduce((n,c)=>n+(c&&c.t==="egg"?1:0),0);
   const next=tiers.findIndex(v=>v>cap),el=$("BOX_CAPACITY");
   if(el)el.innerHTML=`<b>📦 Box: ${pokemonCount} Pokémon${eggCount?` · ${eggCount} ovo${eggCount===1?"":"s"}`:""} (${S.box.length}/${cap} espaços)</b>${next>=0?`<button class="b sec-b" onclick="upgradeBoxCapacity()"${S.co<costs[next]?" disabled":""}>⬆️ Aumentar para ${tiers[next]} · 🪙 ${costs[next]}</button>`:`<span class="mut">✓ Capacidade máxima</span>`}`;
   BOX_LIST=a;
@@ -181,6 +182,14 @@ function renderParty(){
 (function feyGalaxyMask(){
   const sync=w=>{const img=w.querySelector("img");const src=img&&img.getAttribute("src");if(!src){w.style.removeProperty("--fey-mask");return}const v=`url("${new URL(src,location.href).href.replace(/"/g,"%22")}")`;if(w.style.getPropertyValue("--fey-mask")!==v)w.style.setProperty("--fey-mask",v)};
   const scan=root=>{if(!root||root.nodeType!==1)return;if(root.classList.contains("fey-sprite-wrap"))sync(root);root.querySelectorAll(".fey-sprite-wrap").forEach(sync)};
-  const start=()=>{scan(document.body);let pend=false;new MutationObserver(()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;scan(document.body)})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src","class"]})};
+  // v2.04: escaneia só os nós adicionados / sprites alterados (antes varria o body inteiro a cada mutação, até a do rodapé a cada segundo)
+  const start=()=>{scan(document.body);let pend=false;const roots=new Set();new MutationObserver(ms=>{
+    for(const m of ms){
+      if(m.type==="attributes"){const t=m.target,w=t.classList&&t.classList.contains("fey-sprite-wrap")?t:(t.closest&&t.closest(".fey-sprite-wrap"));if(w)roots.add(w)}
+      else for(const n of m.addedNodes)if(n.nodeType===1)roots.add(n);
+    }
+    if(pend||!roots.size)return;pend=true;
+    requestAnimationFrame(()=>{pend=false;const list=[...roots];roots.clear();list.forEach(r=>{if(r.isConnected)scan(r)})});
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src","class"]})};
   document.body?start():document.addEventListener("DOMContentLoaded",start);
 })();

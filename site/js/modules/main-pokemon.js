@@ -20,6 +20,8 @@ function toggleMain(w,i){
   pinMain();render();saveNow();
 }
 
+// v2.04: evita recriar o DOM (e reconverter selects/sprites) quando o HTML gerado é idêntico ao já exibido
+function setHtmlIfChanged(el,html){if(el.__lastHtml===html&&el.firstChild)return false;el.__lastHtml=html;el.innerHTML=html;return true}
 function preserveUiState(update){
   const scrollX=window.scrollX||document.documentElement.scrollLeft||0;
   const scrollY=window.scrollY||document.documentElement.scrollTop||0;

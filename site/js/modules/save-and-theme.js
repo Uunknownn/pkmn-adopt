@@ -140,7 +140,7 @@ function gainTrainerXp(amt){
 const SAVE_KEY="pkchoc-beta",SAVE_TOKEN_KEY="pkchoc-beta-writer",SAVE_TAB_ID=Math.random().toString(36).slice(2)+Date.now().toString(36);
 let _saveT=0;
 let RESETTING=false,_saveBytes=0;
-let _saveState="ok",_saveErr="",_lastOk=(S&&Number(S.ls))||0,_knownLs=(S&&Number(S.ls))||0;
+let _saveN=0,_saveState="ok",_saveErr="",_lastOk=(S&&Number(S.ls))||0,_knownLs=(S&&Number(S.ls))||0;
 const fmtBRT=ts=>{const d=new Date(ts-3*3600000),p=n=>String(n).padStart(2,"0");return`${p(d.getUTCDate())}/${p(d.getUTCMonth()+1)}/${d.getUTCFullYear()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}`};
 function saveReadToken(){try{return JSON.parse(localStorage.getItem(SAVE_TOKEN_KEY))}catch(e){return null}}
 // outra aba/janela gravou o save depois do último ponto que ESTA aba conhece?
@@ -173,13 +173,14 @@ function updateSaveInfo(str){
   el.style.color=stale?"#d97706":"var(--mut)";
   el.textContent=`${_saveT?"⏳ Salvando…":stale?"⚠ Sem salvar há "+ago+"s":"✅ Salvo"} · Último salvamento confirmado: ${when}${size}`;
 }
-function saveWriteStorage(str){
+function saveWriteStorage(str,verify){
   try{localStorage.setItem(SAVE_KEY,str)}
   catch(e){
     // libera o cache regenerável da PokéAPI e tenta de novo
-    try{localStorage.removeItem("pkchoc-beta-pokeapi-v1")}catch(_){}
+    try{localStorage.removeItem("pkchoc-beta-pokeapi-v1");localStorage.removeItem("pkchoc-beta-sprcolors")}catch(_){}
     localStorage.setItem(SAVE_KEY,str);
   }
+  if(!verify)return;
   const back=localStorage.getItem(SAVE_KEY);
   if(!back||back.length!==str.length)throw new Error("verificacao");
 }
@@ -190,10 +191,10 @@ function writeSave(){
   const prevLs=S.ls;
   try{
     S.ls=Date.now();const str=JSON.stringify(S);
-    saveWriteStorage(str);
+    const full=_saveState!=="ok"||(_saveN++%10===0);saveWriteStorage(str,full);
     _knownLs=_lastOk=S.ls;_saveState="ok";_saveErr="";
     try{localStorage.setItem(SAVE_TOKEN_KEY,JSON.stringify({tab:SAVE_TAB_ID,ls:S.ls}))}catch(_){}
-    updateSaveInfo(str);
+    updateSaveInfo(full?str:undefined);
   }catch(e){
     S.ls=prevLs;_saveState="error";_saveErr=saveErrorText(e);updateSaveInfo();
   }
@@ -201,7 +202,7 @@ function writeSave(){
 function saveReloadFromOther(){RESETTING=true;if(_saveT){clearTimeout(_saveT);_saveT=0}location.reload()}
 function saveForceOverwrite(){const k=saveReadToken();_knownLs=Math.max(_knownLs,k?Number(k.ls)||0:0);_saveState="ok";saveNow()}
 window.addEventListener("storage",e=>{if(e.key===SAVE_TOKEN_KEY&&_saveState!=="conflict"&&saveForeignWrite()){_saveState="conflict";updateSaveInfo()}});
-function save(){if(RESETTING||_saveT)return;_saveT=setTimeout(()=>{_saveT=0;writeSave()},120)}
+function save(){if(RESETTING||_saveT)return;_saveT=setTimeout(()=>{_saveT=0;writeSave()},300)}
 setInterval(()=>updateSaveInfo(),1000);
 function saveNow(){if(RESETTING)return;if(_saveT){clearTimeout(_saveT);_saveT=0}writeSave()}
 if(RARITY_MIGRATED||VARIANT_MIGRATED)saveNow();
@@ -232,11 +233,17 @@ applyTheme();
 const $=id=>document.getElementById(id);
 
 const SPR_COLOR_CACHE={};
+// v2.04: as cores calculadas dos sprites ficam salvas entre sessões (evita refazer canvas/getImageData para cada espécie ao abrir a Box)
+const SPR_COLOR_STORE="pkchoc-beta-sprcolors";let SPR_RGB={},_sprSaveT=0,_sprCanvas=null;
+try{SPR_RGB=JSON.parse(localStorage.getItem(SPR_COLOR_STORE))||{}}catch(e){SPR_RGB={}}
+const sprGradient=(r,g,b)=>`radial-gradient(circle at 35% 30%, rgba(${Math.min(255,r+55)},${Math.min(255,g+55)},${Math.min(255,b+55)},0.92), rgba(${r},${g},${b},0.88) 72%, rgba(${Math.max(0,r-45)},${Math.max(0,g-45)},${Math.max(0,b-45)},0.95))`;
+function sprSaveRgb(){if(_sprSaveT)return;_sprSaveT=setTimeout(()=>{_sprSaveT=0;try{localStorage.setItem(SPR_COLOR_STORE,JSON.stringify(SPR_RGB))}catch(e){}},2000)}
 function applySpriteBgColor(imgEl,d,s){
   if(!imgEl)return;
   const wrap=imgEl.closest(".dot-in");
   if(!wrap)return;
   const key=d+"_"+(s?1:0);
+  if(!SPR_COLOR_CACHE[key]&&Array.isArray(SPR_RGB[key]))SPR_COLOR_CACHE[key]=sprGradient(...SPR_RGB[key]);
   if(SPR_COLOR_CACHE[key]){
     if(wrap.dataset.spKey!==key){
       wrap.style.background=SPR_COLOR_CACHE[key];
@@ -245,9 +252,10 @@ function applySpriteBgColor(imgEl,d,s){
     return;
   }
   try{
-    const cv=document.createElement("canvas");
+    const cv=_sprCanvas||(_sprCanvas=document.createElement("canvas"));
     cv.width=32;cv.height=32;
     const ctx=cv.getContext("2d",{willReadFrequently:true});
+    ctx.clearRect(0,0,32,32);
     ctx.drawImage(imgEl,0,0,32,32);
     const data=ctx.getImageData(0,0,32,32).data;
     let rSum=0,gSum=0,bSum=0,wSum=0;
@@ -263,8 +271,8 @@ function applySpriteBgColor(imgEl,d,s){
     }
     if(wSum>0){
       const r=Math.round(rSum/wSum),g=Math.round(gSum/wSum),b=Math.round(bSum/wSum);
-      const grad=`radial-gradient(circle at 35% 30%, rgba(${Math.min(255,r+55)},${Math.min(255,g+55)},${Math.min(255,b+55)},0.92), rgba(${r},${g},${b},0.88) 72%, rgba(${Math.max(0,r-45)},${Math.max(0,g-45)},${Math.max(0,b-45)},0.95))`;
-      SPR_COLOR_CACHE[key]=grad;
+      const grad=sprGradient(r,g,b);
+      SPR_COLOR_CACHE[key]=grad;SPR_RGB[key]=[r,g,b];sprSaveRgb();
       wrap.style.background=grad;
     }
   }catch(e){}
