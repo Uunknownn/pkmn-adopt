@@ -5,12 +5,13 @@ let BR_SEL1="",BR_SEL2="",BR_MODE="ditto";
 function isBreedBlocked(c){
   return !c||c.t!="mon"||c.d===132;
 }
+// v1.88: todo ovo gerado é sempre da primeira forma da linha evolutiva (Hitmontop → Tyrogue, Charizard → Charmander, Jolteon → Eevee...)
 function breedEggSpecies(d){
   if(!d)return d;
-  return isMega(d)?root(MEGA_BASE[d]):isSpecial(d)?(SPECIAL_EGG_SPECIES[d]||SPECIAL_BASE[d]):d;
+  return root(isSpecial(d)?(SPECIAL_EGG_SPECIES[d]||SPECIAL_BASE[d]):d);
 }
 function breedMatchSpecies(d){return root(breedEggSpecies(d))}
-function breedOffspringSpecies(d1,d2){const special=[d1,d2].find(isSpecial);return special?(SPECIAL_EGG_SPECIES[special]||SPECIAL_BASE[special]):breedEggSpecies(d1)}
+function breedOffspringSpecies(d1,d2){const special=[d1,d2].find(isSpecial);return special?root(SPECIAL_EGG_SPECIES[special]||SPECIAL_BASE[special]):breedEggSpecies(d1)}
 // v1.39: card de destaque do Ditto (status no modo Pokémon + Ditto e parceiro no processo ativo)
 function brDittoCard(mode){
   const m=(typeof allMonObjs==="function"?allMonObjs():[...S.party,...S.box]).find(c=>c&&c.t==="mon"&&c.d===132),has=mode==="active"||hasDitto(),mon=m||{t:"mon",d:132,r:0,s:0,fey:0,lv:0};
