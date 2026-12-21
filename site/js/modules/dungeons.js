@@ -222,6 +222,16 @@ function collectAll(){
   render();dgui();
 }
 
+function collectAndSendAll(){
+  const done=[];S.ex.forEach((e,i)=>{if(e&&Date.now()>=e.end)done.push(e)});
+  if(!done.length)return dm("Nenhuma expedição finalizada para coletar.");
+  done.forEach(e=>processDungeonLoot(e,e.end));
+  const eggs=done.reduce((a,e)=>a+((e.eggLoot||[]).length),0),freeParty=Math.max(0,6-(S.party||[]).length);
+  if(eggs>freeParty&&!confirm(`⚠️ Party cheia! Ao confirmar a coleta com a Party cheia, ${eggs-freeParty===1?"o ovo coletado será perdido":`${eggs-freeParty} ovos coletados serão perdidos`}. Deseja coletar mesmo assim?`))return;
+  done.forEach(e=>{const i=S.ex.indexOf(e);if(i>=0)collectAndSend(i)});
+  render();dgui();
+}
+
 function collectAndSend(i){
   const e=S.ex[i];if(!e||Date.now()<e.end)return;
   const g=DGS[e.k],fee=g[3]||0,prevMons=e.ms.slice(),prevDu=e.du;
@@ -290,7 +300,7 @@ function dgui(){
   const now=Date.now();
   $("DX").innerHTML=`
     <h3>Expedições Ativas (${S.ex.length}/${mx()})</h3>
-    ${(()=>{const n=S.ex.filter(e=>e&&Date.now()>=e.end).length;return n?`<div style="margin:0 0 10px"><button class="b ok-b" onclick="collectAll()">📦 Coletar Tudo (${n})</button></div>`:""})()}
+    ${(()=>{const n=S.ex.filter(e=>e&&Date.now()>=e.end).length;return n?`<div style="display:flex;gap:8px;margin:0 0 10px"><button class="b" style="flex:1 1 0;min-width:0" onclick="collectAll()">📦 Coletar Tudo (${n})</button><button class="b ok-b" style="flex:1 1 0;min-width:0" onclick="collectAndSendAll()">🔄 Coletar & Reenviar Todos (${n})</button></div>`:""})()}
     <div class="grid">${S.ex.map((e,i)=>{
       const g=DGS[e.k];
       return`<div class="card dg-run-card" role="button" tabindex="0" aria-label="Ver progresso de ${g[0]}" onclick="openDungeonProgress(${i})" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openDungeonProgress(${i})}">
