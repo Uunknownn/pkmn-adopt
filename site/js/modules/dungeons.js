@@ -195,21 +195,31 @@ function send(k){
 function collect(i,keepUi=false){
   const e=S.ex[i];if(!e||Date.now()<e.end)return;
   processDungeonLoot(e,e.end);
-  const eggCount=(e.eggLoot||[]).length,freeParty=Math.max(0,6-(S.party||[]).length);
-  if(eggCount>freeParty)return dm(`Party cheia: libere ${eggCount-freeParty} vaga(s) na Party para receber ${eggCount===1?"o ovo":"os ovos"} da expedição.`);
-  const requiredSlots=(e.ms||[]).length+(e.eggLoot||[]).length,availableSlots=Math.max(0,6-(S.party||[]).length)+Math.max(0,(S.boxCap||100)-(S.box||[]).length);
-  if(requiredSlots>availableSlots)return dm(`Libere ${requiredSlots-availableSlots} espaço(s) na Party ou Box antes de coletar as recompensas.`);
+  // v2.00: o time volta sempre para a Box; apenas os ovos vão para a Party (e podem ser perdidos com a Party cheia, mediante confirmação)
+  const eggCount=(e.eggLoot||[]).length,freeParty=Math.max(0,6-(S.party||[]).length),lostEggs=Math.max(0,eggCount-freeParty),freeBox=Math.max(0,(S.boxCap||100)-(S.box||[]).length);
+  if((e.ms||[]).length>freeBox)return dm(`📦 Box sem espaço para o time: libere ${(e.ms||[]).length-freeBox} espaço(s) na Box antes de coletar as recompensas.`);
+  if(lostEggs>0&&!skipConfirm&&!confirm(`⚠️ Party cheia! Ao confirmar a coleta com a Party cheia, ${lostEggs===1?"o ovo coletado será perdido":`${lostEggs} ovos coletados serão perdidos`}. Deseja coletar mesmo assim?`))return;
   const g=DGS[e.k]||DGS[0],df=g[2],m=e.du/60,teamSize=Math.max(1,Number(e.teamSize)||e.ms.length||1),xp=Math.round((18+m*35)*(1+df*.65)*(1+(1-teamSize/6)*.65)*DUNGEON_XP_MULT),coins=Math.max(0,Math.floor(Number(e.coinsCredited)||0)),t=[`🪙 ${coins} moedas coletadas durante a expedição`];
   S.co=(S.co||0)+coins;Object.keys(e.loot||{}).forEach(id=>{if(IT[id]){const qty=Math.max(0,Math.floor(Number(e.loot[id])||0));S.inv[id]=(S.inv[id]||0)+qty;t.push(`${IT[id][0]} ×${qty}`)}});
-  (e.eggLoot||[]).forEach(x=>{t.push(`🥚 Ovo ${RN[x.r]} · ${N[x.d-1]}`)});
+  (e.eggLoot||[]).forEach((x,j)=>{t.push(j<freeParty?`🥚 Ovo ${RN[x.r]} · ${N[x.d-1]}`:`🥚 Ovo ${RN[x.r]} · ${N[x.d-1]} — perdido (Party cheia)`)})
   t.push(`+${xp} XP`);
-  (e.eggLoot||[]).forEach(x=>deliverToPartyOrBox({t:"egg",d:x.d,r:x.r,need:NEED[x.r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0}));
+  (e.eggLoot||[]).forEach((x,j)=>{if(j<freeParty){S.party.push({t:"egg",d:x.d,r:x.r,need:NEED[x.r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0});grantDuelCard(S.party[S.party.length-1])}});
   e.ms.forEach(c=>{
     let monXp=xp;if(c.it&&IT[c.it]&&IT[c.it][2]==="dx"){monXp=Math.round(xp*(1+IT[c.it][3]/100));c.it=0}
-    const x=gain(c,monXp);if(x)t.push(x);deliverToPartyOrBox(c);
+    const x=gain(c,monXp);if(x)t.push(x);if(!addToBox(c))toast(`📦 Box cheia; ${N[c.d-1]} não retornou da expedição.`,"err");
   });
   gainTrainerXp(Math.round((15+m*25)*df));S.st.dn++;S.st.dm+=(e.sec??e.du)/60;S.ex.splice(i,1);
   dm("Expedição concluída: "+t.join(" · "));if(!keepUi){render();dgui()}saveNow();
+}
+
+function collectAll(){
+  const done=[];S.ex.forEach((e,i)=>{if(e&&Date.now()>=e.end)done.push(i)});
+  if(!done.length)return dm("Nenhuma expedição finalizada para coletar.");
+  done.forEach(i=>processDungeonLoot(S.ex[i],S.ex[i].end));
+  const eggs=done.reduce((a,i)=>a+((S.ex[i].eggLoot||[]).length),0),freeParty=Math.max(0,6-(S.party||[]).length);
+  if(eggs>freeParty&&!confirm(`⚠️ Party cheia! Ao confirmar a coleta com a Party cheia, ${eggs-freeParty===1?"o ovo coletado será perdido":`${eggs-freeParty} ovos coletados serão perdidos`}. Deseja coletar mesmo assim?`))return;
+  done.sort((a,b)=>b-a).forEach(i=>collect(i,true,true));
+  render();dgui();
 }
 
 function collectAndSend(i){
@@ -280,6 +290,7 @@ function dgui(){
   const now=Date.now();
   $("DX").innerHTML=`
     <h3>Expedições Ativas (${S.ex.length}/${mx()})</h3>
+    ${(()=>{const n=S.ex.filter(e=>e&&Date.now()>=e.end).length;return n?`<div style="margin:0 0 10px"><button class="b ok-b" onclick="collectAll()">📦 Coletar Tudo (${n})</button></div>`:""})()}
     <div class="grid">${S.ex.map((e,i)=>{
       const g=DGS[e.k];
       return`<div class="card dg-run-card" role="button" tabindex="0" aria-label="Ver progresso de ${g[0]}" onclick="openDungeonProgress(${i})" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openDungeonProgress(${i})}">
