@@ -75,7 +75,9 @@
 .ty .type-badge{height:25px}
 /* v1.58: badges de tipo na Party/Box +10% (15.4px) e no Laboratorio -30% (9.8px) */
 #P .ty .type-badge,#B .ty .type-badge{height:19.3px}
-#L .ty .type-badge{height:20px}
+/* v1.98: insignias de tipo do Laboratorio lado a lado (sem quebra de linha) */
+#L .ty{flex-wrap:nowrap;gap:3px;justify-content:center}
+#L .ty .type-badge{height:20px;max-width:calc(50% - 2px);flex:0 1 auto;object-fit:contain}
 .duel-card .duel-type-tags{gap:2px!important;justify-content:center!important;align-items:center!important;background:transparent!important}
 
 .explore-type-badge{height:20px}
