@@ -1,5 +1,5 @@
 // @part Dungeons: enviar, coletar, recompensas
-const DUNGEON_XP_MULT=1.2;
+const DUNGEON_XP_MULT=1.2;// v2.01: XP por duracao: base (25+m*45) com fator exponencial 1.65^(m/2) — m = minutos da expedição
 
 // --- DUNGEONS ---
 const DG_MIN_LVS=[1,20,30,50,75,100,120,150,175,200,250];
@@ -199,7 +199,7 @@ function collect(i,keepUi=false){
   const eggCount=(e.eggLoot||[]).length,freeParty=Math.max(0,6-(S.party||[]).length),lostEggs=Math.max(0,eggCount-freeParty),freeBox=Math.max(0,(S.boxCap||100)-(S.box||[]).length);
   if((e.ms||[]).length>freeBox)return dm(`📦 Box sem espaço para o time: libere ${(e.ms||[]).length-freeBox} espaço(s) na Box antes de coletar as recompensas.`);
   if(lostEggs>0&&!skipConfirm&&!confirm(`⚠️ Party cheia! Ao confirmar a coleta com a Party cheia, ${lostEggs===1?"o ovo coletado será perdido":`${lostEggs} ovos coletados serão perdidos`}. Deseja coletar mesmo assim?`))return;
-  const g=DGS[e.k]||DGS[0],df=g[2],m=e.du/60,teamSize=Math.max(1,Number(e.teamSize)||e.ms.length||1),xp=Math.round((18+m*35)*(1+df*.65)*(1+(1-teamSize/6)*.65)*DUNGEON_XP_MULT),coins=Math.max(0,Math.floor(Number(e.coinsCredited)||0)),t=[`🪙 ${coins} moedas coletadas durante a expedição`];
+  const g=DGS[e.k]||DGS[0],df=g[2],m=e.du/60,teamSize=Math.max(1,Number(e.teamSize)||e.ms.length||1),xp=Math.round((25+m*45)*(1+df*.65)*(1+(1-teamSize/6)*.65)*DUNGEON_XP_MULT*Math.pow(1.65,m/2)),coins=Math.max(0,Math.floor(Number(e.coinsCredited)||0)),t=[`🪙 ${coins} moedas coletadas durante a expedição`];
   S.co=(S.co||0)+coins;Object.keys(e.loot||{}).forEach(id=>{if(IT[id]){const qty=Math.max(0,Math.floor(Number(e.loot[id])||0));S.inv[id]=(S.inv[id]||0)+qty;t.push(`${IT[id][0]} ×${qty}`)}});
   (e.eggLoot||[]).forEach((x,j)=>{t.push(j<freeParty?`🥚 Ovo ${RN[x.r]} · ${N[x.d-1]}`:`🥚 Ovo ${RN[x.r]} · ${N[x.d-1]} — perdido (Party cheia)`)})
   t.push(`+${xp} XP`);
@@ -271,7 +271,7 @@ function openDungeonProgress(i){
   const update=()=>{
     const idx=S.ex.indexOf(e);if(idx<0){closeDungeonProgress();return}
     const now=Date.now(),lootChanged=processDungeonLoot(e,now);if(lootChanged){save();renderHeader()}const left=Math.max(0,e.end-now),totalSec=Math.max(1,Number(e.sec)||Number(e.du)||1),progress=Math.min(1,Math.max(0,(totalSec*1000-left)/(totalSec*1000))),pct=Math.round(progress*100),df=Number(g[2])||1,m=Math.max(0,Number(e.du)||0)/60;
-    const teamSize=Math.max(1,Number(e.teamSize)||e.ms?.length||1),teamFactor=.4+.6*teamSize/6,liveCoinBonus=Math.max(0,Number(tb("m"))||0),liveDropBonus=Math.max(0,Number(tb("d"))||0),coinsTotal=Math.round((5+m*10)*df*(1+liveCoinBonus/100)*teamFactor),coinsNow=Number(e.coinsCredited)||0,xpTotal=Math.round((18+m*35)*(1+df*0.65)*(1+(1-teamSize/6)*.65)*DUNGEON_XP_MULT);
+    const teamSize=Math.max(1,Number(e.teamSize)||e.ms?.length||1),teamFactor=.4+.6*teamSize/6,liveCoinBonus=Math.max(0,Number(tb("m"))||0),liveDropBonus=Math.max(0,Number(tb("d"))||0),coinsTotal=Math.round((5+m*10)*df*(1+liveCoinBonus/100)*teamFactor),coinsNow=Number(e.coinsCredited)||0,xpTotal=Math.round((25+m*45)*(1+df*0.65)*(1+(1-teamSize/6)*.65)*DUNGEON_XP_MULT*Math.pow(1.65,m/2));
     const lootRows=Object.entries(e.loot||{}).filter(([id,n])=>IT[id]&&n>0).map(([id,n])=>`<div class="dg-progress-mon"><span class="${IT[id][2]==="y"?"berry-label":""}">${IT[id][2]==="y"?berrySpriteHtml(id):id==="mg1"?'<img src="assets/items/eelektrossite.png" alt="Mega Stone" class="mgs-icon" style="width:20px;height:20px">':"🎒"} ${esc(IT[id][0])}</span><b>×${n}</b></div>`).join("");
     const eggRows=(e.eggLoot||[]).map(x=>`<div class="dg-progress-mon"><span>🥚 Ovo ${esc(RN[x.r]||"")} · ${esc(N[x.d-1]||"Pokémon")}</span><b>Obtido</b></div>`).join("");
     const bonusParts=[];if(liveDropBonus)bonusParts.push(`+${liveDropBonus}% quantidade de itens`);if(liveCoinBonus)bonusParts.push(`+${liveCoinBonus}% moedas`);const heldItem=S.eq?.[0]&&IT[S.eq[0]]?IT[S.eq[0]][0]:"";
