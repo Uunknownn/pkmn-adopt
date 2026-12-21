@@ -68,13 +68,31 @@ function upd(){
       mxa.innerHTML=urgent?`⬆️ <b>Próximo treino</b> sobe para o Nv ${c.lv+1}!<small>Faltam ${left} XP</small>`:`⬆️ Faltam <b>${left} XP</b> para o Nv ${c.lv+1}<small>≈ ${trn} treino${trn>1?"s":""} (+${per} XP por treino)</small>`;
     }
   }
-  const enQuick=Object.keys(IT).filter(k=>IT[k][2]==="en"&&S.inv[k]>0).map(k=>`<button class="b ok-b" style="font-size:11.5px;padding:5px 8px" onclick="useEnergyItem('${k}')">⚡ ${IT[k][0]} (+${IT[k][3]}) ×${S.inv[k]}</button>`).join("");
-  const cpQuick=Object.keys(IT).filter(k=>IT[k][2]==="cp"&&S.inv[k]>0).map(k=>`<button class="b ok-b" style="font-size:11.5px;padding:5px 8px" onclick="useEnergyItem('${k}')">🥤 ${IT[k][0]} (Restaura tudo · máx 200/1h · energia ×2) ×${S.inv[k]}</button>`).join("");
+  const hasEnQuick=Object.keys(IT).some(k=>(IT[k][2]==="en"||IT[k][2]==="cp")&&S.inv[k]>0);
   const shzQuick=(!e&&c.t==="mon"&&!c.s)?Object.keys(IT).filter(k=>IT[k][2]==="shz"&&S.inv[k]>0).map(k=>`<button class="b ok-b" style="font-size:11.5px;padding:5px 8px" onclick="useShinizerOnCurrent('${k}')">✨ ${IT[k][0]} ×${S.inv[k]}</button>`).join(""):"";
-  $("MI").innerHTML=(enQuick?`<div class="ap" style="justify-content:center;width:100%">${enQuick}</div>`:"")+(cpQuick?`<div class="ap" style="justify-content:center;width:100%">${cpQuick}</div>`:"")+(shzQuick?`<div class="ap" style="justify-content:center;width:100%">${shzQuick}</div>`:"")+(e?"":`<select onchange="eqP('party',cur,this.value)">${opts(["x","xm","w","dx","bx","gift","br","ev"],c.it)}</select><div class="berry-tools">${(()=>{const bKeys=Object.keys(IT).filter(k=>(IT[k][2]=="y"||IT[k][2]=="fj")&&S.inv[k]>0).sort((a,b)=>(IT[a][2]=="fj")-(IT[b][2]=="fj")||IT[a][3]-IT[b][3]);return`<select aria-label="Berry para o próximo treino" onchange="setBerrySelection(this.value)"><option value="" ${!BERRY_SEL?"selected":""}>— Sem berries —</option>`+bKeys.map(k=>`<option value="${k}" ${BERRY_SEL===k?"selected":""}>${IT[k][2]=="fj"?"🧃 Suco de Frutas":IT[k][0]} ×${S.inv[k]} (+${IT[k][3]} XP)</option>`).join("")+`</select>`})()}</div><button class="b dn-b" onclick="rel()">Soltar</button>`);
+  $("MI").innerHTML=(hasEnQuick?`<div class="ap" style="justify-content:center;width:100%"><button class="b ok-b" style="font-size:12px;padding:6px 14px" onclick="openEnergyItemsModal()">⚡ Itens de Energia</button></div>`:"")+(shzQuick?`<div class="ap" style="justify-content:center;width:100%">${shzQuick}</div>`:"")+(e?"":`<select onchange="eqP('party',cur,this.value)">${opts(["x","xm","w","dx","bx","gift","br","ev"],c.it)}</select><div class="berry-tools">${(()=>{const bKeys=Object.keys(IT).filter(k=>(IT[k][2]=="y"||IT[k][2]=="fj")&&S.inv[k]>0).sort((a,b)=>(IT[a][2]=="fj")-(IT[b][2]=="fj")||IT[a][3]-IT[b][3]);return`<select aria-label="Berry para o próximo treino" onchange="setBerrySelection(this.value)"><option value="" ${!BERRY_SEL?"selected":""}>— Sem berries —</option>`+bKeys.map(k=>`<option value="${k}" ${BERRY_SEL===k?"selected":""}>${IT[k][2]=="fj"?"🧃 Suco de Frutas":IT[k][0]} ×${S.inv[k]} (+${IT[k][3]} XP)</option>`).join("")+`</select>`})()}</div><button class="b dn-b" onclick="rel()">Soltar</button>`);
 }
 
 function setBerrySelection(id){BERRY_SEL=id||"";if(cur>=0&&S.party[cur])upd()}
+
+// v1.94: um único botão "Itens de Energia" na Party abre um modal com todos os itens de recuperação de energia possuídos
+function openEnergyItemsModal(){
+  let m=document.getElementById("EN_ITEMS_MODAL");
+  if(m)m.remove();
+  const rows=Object.keys(IT).filter(k=>(IT[k][2]==="en"||IT[k][2]==="cp")&&S.inv[k]>0).sort((a,b)=>((IT[a][2]==="cp")-(IT[b][2]==="cp"))||((Number(IT[a][3])||0)-(Number(IT[b][3])||0)));
+  if(!rows.length)return toast("Você não possui itens de recuperação de energia.");
+  const list=rows.map(k=>{const isCp=IT[k][2]==="cp",label=isCp?`🥤 ${IT[k][0]} <small>(Restaura tudo · máx 200/1h · energia ×2)</small>`:`⚡ ${IT[k][0]} <small>(+${IT[k][3]} ⚡)</small>`;return`<button class="b ok-b" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left" onclick="closeEnergyItemsModal();useEnergyItem('${k}')"><span>${label}</span><b>×${S.inv[k]}</b></button>`}).join("");
+  m=document.createElement("div");m.id="EN_ITEMS_MODAL";m.className="dg-progress-backdrop";m.setAttribute("role","presentation");
+  m.onclick=ev=>{if(ev.target===m)closeEnergyItemsModal()};
+  m.innerHTML=`<section class="dg-progress-modal" role="dialog" aria-modal="true" aria-labelledby="EN_ITEMS_TITLE"><header class="dg-progress-head"><div><small>Recuperação de energia do treinador</small><h2 id="EN_ITEMS_TITLE">⚡ Itens de Energia</h2></div><button type="button" class="b sec-b" aria-label="Fechar" onclick="closeEnergyItemsModal()">✕</button></header><div class="ap" style="flex-direction:column;align-items:stretch;gap:8px">${list}</div></section>`;
+  m._escHandler=ev=>{if(ev.key==="Escape")closeEnergyItemsModal()};
+  document.addEventListener("keydown",m._escHandler);
+  document.body.appendChild(m);
+}
+function closeEnergyItemsModal(){
+  const m=document.getElementById("EN_ITEMS_MODAL");
+  if(m){if(m._escHandler)document.removeEventListener("keydown",m._escHandler);m.remove()}
+}
 
 function born(c){const sp=c.d||1,ra=c.r??0,hadBefore=ownedSpecies(c).has(sp),sh=c.s===1?1:(c.s===0?0:(Math.random()*100<1+tb("s")?1:0)),fey=sh?0:(c.fey===1?1:c.fey===0?0:rollFey(false));const mon=Object.assign({t:"mon",d:sp,r:ra,lv:1,xp:0,it:0,s:sh,fey,g:rollGender(sp),nh:1,had:hadBefore},c.mn?{mn:1}:{});grantDuelCard(mon);return mon}
 
