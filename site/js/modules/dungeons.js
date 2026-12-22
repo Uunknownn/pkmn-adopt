@@ -192,7 +192,7 @@ function send(k){
   SEL[k]=[];dm(`🗺️ Expedição enviada para ${g[0]}!`);render();dgui();saveNow();
 }
 
-function collect(i,keepUi=false){
+function collect(i,keepUi=false,skipConfirm=false){
   const e=S.ex[i];if(!e||Date.now()<e.end)return;
   processDungeonLoot(e,e.end);
   // v2.00: o time volta sempre para a Box; apenas os ovos vão para a Party (e podem ser perdidos com a Party cheia, mediante confirmação)
@@ -226,8 +226,6 @@ function collectAndSendAll(){
   const done=[];S.ex.forEach((e,i)=>{if(e&&Date.now()>=e.end)done.push(e)});
   if(!done.length)return dm("Nenhuma expedição finalizada para coletar.");
   done.forEach(e=>processDungeonLoot(e,e.end));
-  const eggs=done.reduce((a,e)=>a+((e.eggLoot||[]).length),0),freeParty=Math.max(0,6-(S.party||[]).length);
-  if(eggs>freeParty&&!confirm(`⚠️ Party cheia! Ao confirmar a coleta com a Party cheia, ${eggs-freeParty===1?"o ovo coletado será perdido":`${eggs-freeParty} ovos coletados serão perdidos`}. Deseja coletar mesmo assim?`))return;
   done.forEach(e=>{const i=S.ex.indexOf(e);if(i>=0)collectAndSend(i)});
   render();dgui();
 }
@@ -235,7 +233,7 @@ function collectAndSendAll(){
 function collectAndSend(i){
   const e=S.ex[i];if(!e||Date.now()<e.end)return;
   const g=DGS[e.k],fee=g[3]||0,prevMons=e.ms.slice(),prevDu=e.du;
-  collect(i,true);
+  collect(i,true,true);
   const refreshUi=()=>{render();dgui()};
   if(S.ex.includes(e)){refreshUi();return}
   if(S.ex.length>=mx()){dm(`Coletado! Limite de ${mx()} expedições.`);refreshUi();return}
