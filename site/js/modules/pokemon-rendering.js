@@ -2,7 +2,7 @@
 
 function egg(){
   const b=tb("r")+(S.bu>Date.now()?20:0),x=Math.random()*100,r=x<1+b*.05?4:x<6+b*.12?3:x<16+b*.5?2:x<46+b?1:0,p=POOL[r];
-  return{t:"egg",d:p[Math.random()*p.length|0],r,need:NEED[r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0}
+  return{t:"egg",src:"lab",d:p[Math.random()*p.length|0],r,need:NEED[r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0}
 }
 function newLab(){const cap=Math.min(6,Math.max(3,S.labCap||3));S.lab=Array.from({length:cap},()=>egg());S.lt=Date.now()+30000;render()}
 const xn=lv=>{
@@ -10,6 +10,8 @@ const xn=lv=>{
   return Math.ceil((base+Math.floor(steps*steps/4)+steps)*1.3);
 };
 
+const MON_SRC_LABELS={lab:"Obtido em Laborat\u00f3rio",starter:"Escolha Inicial",tallgrass:"Obtido na Grama Alta",breeding:"Obtido no Breeding",eggchange:"Obtido no Eggchange",dungeon:"Obtido em Dungeons",trade:"Obtido em Trocas",explore:"Obtido em Explora\u00e7\u00e3o",transfer:"Recebido via Transfer",admin:"Concedido (Admin)"};
+const monSrcHtml=c=>{const l=MON_SRC_LABELS[c&&c.src];return l?`<small style="font-size:10.5px;opacity:.68;text-align:center;width:100%">${l}</small>`:""};
 function mon(c,i,w){
   const rar=(c.t==="mon"&&isMega(c.d))?5:c.r;
   const x=Math.min(100,(c.xp/xn(c.lv))*100);
@@ -27,6 +29,7 @@ function mon(c,i,w){
       </div>
       <div class="bar" style="height:9px"><i style="width:${x}%"></i></div>
     </div>
+    ${monSrcHtml(c)}
     ${adm()?`<div class="adm"><button class="b" title="Diminuir 10 níveis" onclick="event.stopPropagation();lvl('${w}',${i},-10)">−10</button><button class="b" title="Diminuir 1 nível" onclick="event.stopPropagation();lvl('${w}',${i},-1)">−</button><button class="b" title="Aumentar 1 nível" onclick="event.stopPropagation();lvl('${w}',${i},1)">+</button><button class="b" title="Aumentar 10 níveis" onclick="event.stopPropagation();lvl('${w}',${i},10)">+10</button></div>`:""}
     ${evb(c,w,i)}
     ${w=="box"?`<select onclick="event.stopPropagation()" onchange="eqP('box',${i},this.value)" style="width:100%;font-size:11px;padding:4px">${opts(["x","xm","w","dx","bx","gift","br","ev"],c.it)}</select>`:""}

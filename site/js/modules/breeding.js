@@ -66,7 +66,7 @@ function makeBreedEgg(spId,seqBonus){
   const shinyChance=1+tb("s")+seq;
   const isShiny=Math.random()*100<shinyChance?1:0;
   const rVal=rarityOf(spId);
-  return{t:"egg",d:spId,r:rVal,need:NEED[rVal],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0,s:isShiny};
+  return{t:"egg",src:"breeding",d:spId,r:rVal,need:NEED[rVal],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0,s:isShiny};
 }
 function recordGeneratedEgg(spId,eggObj){
   const prevSp=S.br.lastEggSpecies;

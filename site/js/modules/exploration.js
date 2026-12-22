@@ -437,7 +437,7 @@ async function exploreThrowBall(ball){
   const c=exploreGetPokemonByUid(e.playerUid);if(!c)return;
   if(S.party.length>=6&&!boxHasRoom())return toast("Party e Box estão cheias; libere espaço antes de capturar.");
   S.inv[ball]--;const chance=exploreCatchChance(e,ball),success=Math.random()<chance;
-  if(success){const mon={t:"mon",d:e.d,r:e.r,lv:e.lv,xp:0,it:0,s:0,fey:0,g:typeof rollGender==="function"?rollGender(e.d):0,battleHp:e.hp,battleMaxHp:e.maxHp,battleActions:(e.wildActions||exploreFixedActions(e.types,[])).map(a=>({...a}))};
+  if(success){const mon={t:"mon",src:"explore",d:e.d,r:e.r,lv:e.lv,xp:0,it:0,s:0,fey:0,g:typeof rollGender==="function"?rollGender(e.d):0,battleHp:e.hp,battleMaxHp:e.maxHp,battleActions:(e.wildActions||exploreFixedActions(e.types,[])).map(a=>({...a}))};
     deliverToPartyOrBox(mon);s.events[e.area]={text:`🎉 Capturou ${N[e.d-1]} Nv ${e.lv}!`,detail:`${Math.round(chance*100)}% de chance estimada com ${IT[ball][0]}.`,at:Date.now(),kind:"catch"};s.encounter=null;toast(`${N[mon.d-1]} foi adicionado à ${S.party.length<=6?"Party ou Box":"Box"}!`)
   }else{exploreAppendLog(e,`A ${IT[ball][0]} escapou! Chance estimada: ${Math.round(chance*100)}%.`);s.events[e.area]={text:`${N[e.d-1]} escapou da ${IT[ball][0]}!`,detail:`Chance estimada: ${Math.round(chance*100)}%.`,at:Date.now(),kind:"catch-fail"};
     exploreWildTurn(e)

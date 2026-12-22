@@ -23,7 +23,7 @@ function pickStarter(d){
 }
 function confirmStarter(){
   const d=ST_PICK;if(!d||!S.starterPending)return;
-  const r=R(d),e={t:"egg",d,r,need:NEED[r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0,mn:1,rv:1};
+  const r=R(d),e={t:"egg",src:"starter",d,r,need:NEED[r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0,mn:1,rv:1};
   cleanParty();S.party.unshift(e);delete S.starterPending;
   $("SM").hidden=true;
   toast(`⭐ Ovo de ${N[d-1]} adicionado à Party como seu Main!`);

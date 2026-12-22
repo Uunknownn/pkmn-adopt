@@ -203,7 +203,7 @@ function collect(i,keepUi=false,skipConfirm=false){
   S.co=(S.co||0)+coins;Object.keys(e.loot||{}).forEach(id=>{if(IT[id]){const qty=Math.max(0,Math.floor(Number(e.loot[id])||0));S.inv[id]=(S.inv[id]||0)+qty;t.push(`${IT[id][0]} ×${qty}`)}});
   (e.eggLoot||[]).forEach((x,j)=>{t.push(j<freeParty?`🥚 Ovo ${RN[x.r]} · ${N[x.d-1]}`:`🥚 Ovo ${RN[x.r]} · ${N[x.d-1]} — perdido (Party cheia)`)})
   t.push(`+${xp} XP`);
-  (e.eggLoot||[]).forEach((x,j)=>{if(j<freeParty){S.party.push({t:"egg",d:x.d,r:x.r,need:NEED[x.r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0});grantDuelCard(S.party[S.party.length-1])}});
+  (e.eggLoot||[]).forEach((x,j)=>{if(j<freeParty){S.party.push({t:"egg",src:"dungeon",d:x.d,r:x.r,need:NEED[x.r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0});grantDuelCard(S.party[S.party.length-1])}});
   e.ms.forEach(c=>{
     let monXp=xp;if(c.it&&IT[c.it]&&IT[c.it][2]==="dx"){monXp=Math.round(xp*(1+IT[c.it][3]/100));c.it=0}
     const x=gain(c,monXp);if(x)t.push(x);if(!addToBox(c))toast(`📦 Box cheia; ${N[c.d-1]} não retornou da expedição.`,"err");

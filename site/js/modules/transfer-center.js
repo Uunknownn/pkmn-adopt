@@ -156,7 +156,8 @@ function redeemTransferCode(){
     fey:m.fey?1:0,
     g:(m.g&&["M","F","N"].includes(m.g))?m.g:rollGender(m.d),
     nh:1,
-    had:ownedSpecies().has(m.d)
+    had:ownedSpecies().has(m.d),
+    src:"transfer"
   };
   if(data.item&&data.item.id){
     const itemId=String(data.item.id).slice(0,32);

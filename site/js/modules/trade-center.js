@@ -9,7 +9,7 @@ function generateTradeOffer(c){
   if(pool.length>1&&d===c.d){const alt=pool.filter(x=>x!==c.d);d=alt[Math.random()*alt.length|0]}
   const lv=Math.max(1,c.lv+(Math.floor(Math.random()*7)-2));
   const shiny=Math.random()*100<(1+tb("s"));
-  return{t:"mon",d,r,lv,xp:0,it:0,s:shiny?1:0,fey:rollFey(shiny),g:rollGender(d)};
+  return{t:"mon",src:"trade",d,r,lv,xp:0,it:0,s:shiny?1:0,fey:rollFey(shiny),g:rollGender(d)};
 }
 function tradeWaitSec(c){
   const baseSec=240+Math.floor(Math.random()*2641);
@@ -164,7 +164,7 @@ function rollEggFavoringMissing(){
     d=pool[Math.random()*pool.length|0];
   }
   const actualR=R(d);
-  return{t:"egg",d,r:actualR,need:NEED[actualR],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0};
+  return{t:"egg",src:"eggchange",d,r:actualR,need:NEED[actualR],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0};
 }
 function doLegendTrade(){
   cleanParty();

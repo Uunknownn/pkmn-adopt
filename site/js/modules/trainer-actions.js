@@ -20,7 +20,7 @@ function megaEvolve(w,i,to){
 }
 function lvl(w,i,n){if(!adm())return;const c=(w=="party"?S.party:S.box)[i];if(!c)return;c.lv=Math.max(1,c.lv+n);c.xp=0;render();if(cur>=0)upd()}
 function hatch(i){if(!adm())return;const c=S.party[i];if(!c||c.t!="egg")return;S.party[i]=born(c);render();if(cur==i){$("MS").textContent="🎉 Nasceu "+N[c.d-1]+"!";upd()}}
-function addm(w){if(!adm())return;if(w=="party"&&S.party.length>=6)return;if(w!="party"&&!boxHasRoom())return toast("Box cheia; aumente a capacidade antes de adicionar.");const d=+$("AS").value,l=Math.max(1,Math.floor(+$("AL").value||1));const shiny=$("ASH").checked,fey=!shiny&&$("AFY").checked,mon={t:"mon",d,r:isMega(d)?5:R(root(d)),lv:l,xp:0,it:0,s:shiny?1:0,fey:fey?1:0,g:rollGender(d)};(w=="party"?S.party:S.box).push(mon);grantDuelCard(mon);render()}
+function addm(w){if(!adm())return;if(w=="party"&&S.party.length>=6)return;if(w!="party"&&!boxHasRoom())return toast("Box cheia; aumente a capacidade antes de adicionar.");const d=+$("AS").value,l=Math.max(1,Math.floor(+$("AL").value||1));const shiny=$("ASH").checked,fey=!shiny&&$("AFY").checked,mon={t:"mon",d,r:isMega(d)?5:R(root(d)),lv:l,xp:0,it:0,s:shiny?1:0,fey:fey?1:0,g:rollGender(d),src:"admin"};(w=="party"?S.party:S.box).push(mon);grantDuelCard(mon);render()}
 $("AS").innerHTML=N.map((n,i)=>`<option value="${i+1}">#${dexNum(i+1)} ${n}</option>`).join("");
 
 let cur=-1,RL=-1;
@@ -95,7 +95,7 @@ function closeEnergyItemsModal(){
   if(m){if(m._escHandler)document.removeEventListener("keydown",m._escHandler);m.remove()}
 }
 
-function born(c){const sp=c.d||1,ra=c.r??0,hadBefore=ownedSpecies(c).has(sp),sh=c.s===1?1:(c.s===0?0:(Math.random()*100<1+tb("s")?1:0)),fey=sh?0:(c.fey===1?1:c.fey===0?0:rollFey(false));const mon=Object.assign({t:"mon",d:sp,r:ra,lv:1,xp:0,it:0,s:sh,fey,g:rollGender(sp),nh:1,had:hadBefore},c.mn?{mn:1}:{});grantDuelCard(mon);return mon}
+function born(c){const sp=c.d||1,ra=c.r??0,hadBefore=ownedSpecies(c).has(sp),sh=c.s===1?1:(c.s===0?0:(Math.random()*100<1+tb("s")?1:0)),fey=sh?0:(c.fey===1?1:c.fey===0?0:rollFey(false));const mon=Object.assign({t:"mon",d:sp,r:ra,lv:1,xp:0,it:0,s:sh,fey,g:rollGender(sp),nh:1,had:hadBefore,src:c.src||""},c.mn?{mn:1}:{});grantDuelCard(mon);return mon}
 
 function useWeakestEnergyItem(){
   const candidates=Object.keys(IT).filter(k=>IT[k][2]==="en"&&Number(S.inv[k])>0).sort((a,b)=>(Number(IT[a][3])||0)-(Number(IT[b][3])||0));
@@ -241,7 +241,7 @@ function pickTallGrass(i){
   const run=S.tgRun;if(!run||run.selected!==null||tallGrassMowed(run,i)||!Number.isInteger(i)||i<0||i>=run.prizes.length)return;
   run.selected=i;const result=run.prizes[i];
   if(result==="pokemon"){
-    const rarity=Math.min(4,run.r),egg={t:"egg",d:run.d,r:rarity,need:NEED[rarity],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0,rv:1,s:Math.random()<0.5?1:0};
+    const rarity=Math.min(4,run.r),egg={t:"egg",src:"tallgrass",d:run.d,r:rarity,need:NEED[rarity],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0,rv:1,s:Math.random()<0.5?1:0};
     if(S.party.length>=6&&!boxHasRoom()){run.message="A Party e a Box estão cheias; libere espaço para receber o ovo.";run.selected=null;renderTallGrass();toast(run.message,"err");return}
     deliverToPartyOrBox(egg);run.message=`O ${N[run.d-1]} fugiu, mas deixou um Ovo ${RN[rarity]}! O ovo foi enviado à Party ou à Box.`;
   }else if(result==="coin"){
