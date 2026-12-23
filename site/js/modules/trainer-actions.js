@@ -24,12 +24,12 @@ function openEvolveModal(w,i){
   const items=rows.map(r=>{
     const owned=ownsPokemonSpecies(r.t,c),cls=owned?"dn-b":"ok-b";
     let dis,label;
-    if(r.mega){dis=!haveMgs;label=haveMgs?MGS_ICON+" Mega Evoluir":"Requer "+MGS_ICON+" Mega Stone"}
-    else{dis=c.lv<r.l;label=c.lv>=r.l?"✨ Evoluir":"Requer Nv "+r.l}
+    if(r.mega){dis=!haveMgs;label=haveMgs?"✨ Evoluir":"Requer "+MGS_ICON+" Mega Stone"}
+    else{dis=c.lv<r.l;label=c.lv>=r.l?"✨ Evoluir":"Requer nível "+r.l}
     return`<div class="ev-modal-item" style="border-color:${owned?"#dc2626":"#16a34a"}">
       <img class="ev-modal-sprite" loading="lazy" src="${creatureSpriteUrl({d:r.t,s:c.s||0,fey:c.fey||0})}" alt="" onerror="fallbackCreatureSprite(this,${r.t},${c.s?1:0})">
       <div class="ev-modal-info"><b>${N[r.t-1]}</b><small class="mut">${r.mega?"Mega Evolução":owned?"Já possui este Pokémon":"Ainda não possui"}</small></div>
-      <button class="b ${cls}" style="font-size:12.5px;white-space:nowrap"${dis?" disabled":""} onclick="event.stopPropagation();closeEvolveModal();${r.mega?`megaEvolve('${w}',${i},${r.t})`:`evolve('${w}',${i},${r.t})`}">${label} → ${N[r.t-1]}</button>
+      <button class="b ${cls}" style="font-size:12.5px;white-space:nowrap"${dis?" disabled":""} onclick="event.stopPropagation();closeEvolveModal();${r.mega?`megaEvolve('${w}',${i},${r.t})`:`evolve('${w}',${i},${r.t})`}">${label}</button>
     </div>`;
   }).join("");
   const ov=document.createElement("div");ov.id="EV_MODAL";ov.className="ev-modal-overlay";ov.setAttribute("role","presentation");
