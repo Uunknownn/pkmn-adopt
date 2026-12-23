@@ -19,7 +19,7 @@ function mon(c,i,w){
     ${c.mn?'<span class="mn-tag">⭐ Main</span>':""}<span class="dex-tag">${dexLabel(c)}</span>
     <span class="rar-tag" style="background:${RC[rar]}">${RN[rar]}</span>
     <div class="dot" style="background:${RC[rar]}"><div class="dot-in${c.fey?" fey-sprite-wrap":""}" style="background:${TC[TYP[c.d-1][0]]}"><img crossorigin="anonymous" loading="lazy" decoding="async" src="${creatureSpriteUrl(c)}" alt="" onload="applySpriteBgColor(this,${c.d},${c.s?1:0})" onerror="fallbackCreatureSprite(this,${c.d},${c.s?1:0})"></div></div>
-    <b>${monNameHtml(c)} ${genderBadge(c)}${c.nh?ownDot(c.had):""}</b>
+    <b>${monNameHtml(c)} ${genderBadge(c)}${c.nh?ownDot(c.had,c.d):""}</b>
     <div class="ty">${tyi(c.d)}</div>
     ${c.it&&IT[c.it]?`<small title="${esc(formatItemDescription(IT[c.it][2],IT[c.it][3]))}">🎒 ${IT[c.it][0]}</small>`:""}
     <div style="width:100%;background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:5px 8px;display:flex;flex-direction:column;gap:4px">
@@ -141,7 +141,7 @@ function renderLab(){
     if(e.a)return`<div class="card empty">Adotado</div>`;
     const rev=e.rv||allVis;
     let info="<small>Ovo misterioso</small>";
-    if(rev)info=`<small style="color:${RC[e.r]}"><b>${N[e.d-1]}</b>${ownDot(ownedLab.has(isMega(e.d)?MEGA_BASE[e.d]:e.d))} · ${RN[e.r]}</small>${tyi(e.d)}`;
+    if(rev)info=`<small style="color:${RC[e.r]}"><b>${N[e.d-1]}</b>${ownDot(ownedLab.has(isMega(e.d)?MEGA_BASE[e.d]:e.d),isMega(e.d)?MEGA_BASE[e.d]:e.d)} · ${RN[e.r]}</small>${tyi(e.d)}`;
     else{
       const parts=[];
       if(showRa)parts.push(`<small style="color:${RC[e.r]}"><b>${RN[e.r]}</b></small>`);
