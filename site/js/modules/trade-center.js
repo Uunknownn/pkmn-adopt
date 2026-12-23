@@ -70,20 +70,7 @@ function ownedSpecies(excludeMon){
   allMonObjs().forEach(c=>{if(c&&c.t=="mon"&&c!==excludeMon)s.add(isMega(c.d)?MEGA_BASE[c.d]:c.d)});
   return s;
 }
-// v2.14: bolinha vermelha apenas quando o treinador possui a espécie E todas as suas evoluções (incluindo Mega, se houver)
-function speciesFamilyComplete(d){
-  if(!d)return false;
-  const owned=ownedSpecies(),seen=new Set(),stack=[isMega(d)?MEGA_BASE[d]:d];
-  while(stack.length){
-    const x=stack.pop();
-    if(seen.has(x))continue;seen.add(x);
-    if(!owned.has(x))return false;
-    (evl(x)||[]).forEach(([t])=>stack.push(t));
-    (MEGA_BY_BASE[x]||[]).forEach(m=>stack.push(m));
-  }
-  return true;
-}
-const ownDot=(has,sp)=>{const ok=has&&(!sp||speciesFamilyComplete(sp));return `<span class="own-dot ${ok?"yes":"no"}" title="${ok?"Família completa na Pokédex":has?"Registrado — evoluções incompletas":"Novo na Pokédex"}"></span>`};
+const ownDot=has=>`<span class="own-dot ${has?"yes":"no"}" title="${has?"Já registrado":"Novo na Pokédex"}"></span>`;
 
 function maxTradeSlots(){return 3+(S.trExtra||0)}
 function nextTradeSlotCost(){
@@ -143,7 +130,7 @@ function tradeui(){
           <div class="ts-mini" style="border-color:${RC[of.r]}">
             <small>Proposta</small>
             <div class="ts-sprite-stage${of.fey?" fey-sprite-wrap":""}"><img loading="lazy" src="${creatureSpriteUrl(of)}" alt="" onerror="fallbackCreatureSprite(this,${of.d},${of.s?1:0})"></div>
-            <b>${monNameHtml(of)}${ownDot(hasSpecies,of.d)}</b>
+            <b>${monNameHtml(of)}${ownDot(hasSpecies)}</b>
             <div class="ty">${tyi(of.d)}</div>
             <small style="color:${RC[of.r]}">${RN[of.r]} · Nv ${of.lv}</small>
           </div>
