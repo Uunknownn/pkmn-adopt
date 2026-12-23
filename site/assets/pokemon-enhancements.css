@@ -200,3 +200,8 @@ nav{grid-auto-rows:1fr}
 nav button{flex-direction:column;gap:3px;min-height:62px;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav button .tab-icon{width:24px;height:24px;image-rendering:pixelated}
 nav button small{font-size:9px}
+
+/* v2.10: botões das abas mais compactos — título colado no ícone, menos respiro vertical */
+nav button{flex-direction:column;justify-content:center;gap:1px;min-height:0;padding:6px 6px;font-size:9.5px}
+nav button .tab-icon{width:22px;height:22px}
+nav{gap:5px;margin-bottom:12px}
