@@ -162,3 +162,9 @@
 /* v1.75: botão Fertilizar do Jardim */
 .garden-boost-button{background:#7c3aed!important;border-color:#c4b5fd!important;color:#fff!important}
 .garden-boost-button:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed;box-shadow:none}
+
+/* v2.11: abas do menu — texto colado no ícone. O <br> entre o ícone e o título virava um item flex com altura de linha (e mais um gap), e o line-height herdado esticava a linha do texto. */
+nav button br{display:none!important}
+nav button{gap:0!important;line-height:1.05!important;padding-top:5px!important;padding-bottom:5px!important;align-items:center;justify-content:center}
+nav button .tab-icon{display:block;margin:0 auto!important;flex:0 0 auto}
+nav button small,nav button span{line-height:1}
