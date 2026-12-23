@@ -36,6 +36,12 @@ else{
 }
 setInterval(()=>{
   const now=Date.now();
+  if(S.eggExploderExp&&now>=S.eggExploderExp){S.eggExploderExp=0;toast("\ud83d\udca5 O efeito do Egg Exploder terminou.");save()}
+  else if(S.eggExploderExp>now){
+    let hx=0;
+    (S.party||[]).forEach((c,i)=>{if(c&&c.t==="egg"){S.party[i]=born(c);hx++}});
+    if(hx){toast(`\ud83d\udca5 Egg Exploder: ${hx} ovo${hx>1?"s":""} chocaram imediatamente!`);renderHeader();if($("P")?.classList.contains("on"))preserveUiState(renderParty);save()}
+  }
   const gardenChanged=typeof gardenProcess==="function"?gardenProcess(now):false;
   if(gardenChanged)save();
   if($("GARDEN")?.classList.contains("on")&&now-gardenUiTick>=1000){gardenUiTick=now;renderGarden()}

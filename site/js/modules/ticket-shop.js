@@ -21,6 +21,36 @@ const TICKET_PACKS = [
 
 const TICKET_SHOP_CATALOG = [
   {
+    id: "exploder_1",
+    badge: "OVOS",
+    badgeBg: "#a855f7",
+    borderColor: "#a855f7",
+    icon: "\ud83e\udd5a\ud83d\udca5",
+    title: "Egg Exploder I",
+    desc: "Durante <b>12 horas</b>, todos os ovos enviados para a Party chocam <b>imediatamente</b>. Comprar novamente acumula o tempo restante.",
+    tickets: 10,
+    grant: () => {
+      const now = Date.now();
+      S.eggExploderExp = Math.max(now, Number(S.eggExploderExp) || 0) + 12 * 60 * 60 * 1000;
+      return "\ud83d\udca5 Egg Exploder I ativo! Ovos na Party chocam imediatamente por 12 horas.";
+    }
+  },
+  {
+    id: "exploder_2",
+    badge: "OVOS",
+    badgeBg: "#7c3aed",
+    borderColor: "#7c3aed",
+    icon: "\ud83e\udd5a\ud83d\udca5",
+    title: "Egg Exploder II",
+    desc: "Durante <b>36 horas</b>, todos os ovos enviados para a Party chocam <b>imediatamente</b>. Comprar novamente acumula o tempo restante.",
+    tickets: 20,
+    grant: () => {
+      const now = Date.now();
+      S.eggExploderExp = Math.max(now, Number(S.eggExploderExp) || 0) + 36 * 60 * 60 * 1000;
+      return "\ud83d\udca5 Egg Exploder II ativo! Ovos na Party chocam imediatamente por 36 horas.";
+    }
+  },
+  {
     id: "coke_pop_100",
     badge: "ENERGIA",
     badgeBg: "#e11d48",
