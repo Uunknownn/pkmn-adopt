@@ -194,3 +194,9 @@ img.berry-sprite,img.garden-berry-sprite,img.explore-item-sprite,img.mgs-icon{im
 .box-top-btn.show{opacity:1;visibility:visible;transform:translateY(0)}
 .box-top-btn:hover{filter:brightness(1.06)}
 .box-top-btn:active{transform:translateY(2px)}
+
+/* v2.09: abas uniformes — ícone em cima, título uppercase em uma linha abaixo */
+nav{grid-auto-rows:1fr}
+nav button{flex-direction:column;gap:3px;min-height:62px;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav button .tab-icon{width:24px;height:24px;image-rendering:pixelated}
+nav button small{font-size:9px}
