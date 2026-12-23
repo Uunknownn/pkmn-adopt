@@ -5,8 +5,17 @@ function generateTradeOffer(c){
   const roll=Math.random();let r=c.r;
   if(roll<0.18&&r<2)r++;else if(roll>0.88&&r>0)r--;
   const pool=(ALL_NON_LEG[r]&&ALL_NON_LEG[r].length)?ALL_NON_LEG[r]:POOL[r];
-  let d=pool[Math.random()*pool.length|0];
-  if(pool.length>1&&d===c.d){const alt=pool.filter(x=>x!==c.d);d=alt[Math.random()*alt.length|0]}
+  // v2.13: chance consideravelmente maior de a oferta ser uma especie que o jogador ainda nao possui
+  const owned=ownedSpecies(),bandPool=b=>(ALL_NON_LEG[b]&&ALL_NON_LEG[b].length)?ALL_NON_LEG[b]:POOL[b];
+  const unownedSame=pool.filter(x=>!owned.has(x)&&x!==c.d);
+  const unownedNear=[r-1,r,r+1].filter(b=>b>=0&&b<=3).reduce((a,b)=>a.concat((bandPool(b)||[]).filter(x=>!owned.has(x))),[]);
+  let d;
+  if(unownedSame.length&&Math.random()<0.78)d=unownedSame[Math.random()*unownedSame.length|0];
+  else if(unownedNear.length&&Math.random()<0.55){d=unownedNear[Math.random()*unownedNear.length|0];r=R(d)}
+  else{
+    d=pool[Math.random()*pool.length|0];
+    if(pool.length>1&&d===c.d){const alt=pool.filter(x=>x!==c.d);d=alt[Math.random()*alt.length|0]}
+  }
   const lv=Math.max(1,c.lv+(Math.floor(Math.random()*7)-2));
   const shiny=Math.random()*100<(1+tb("s"));
   return{t:"mon",src:"trade",d,r,lv,xp:0,it:0,s:shiny?1:0,fey:rollFey(shiny),g:rollGender(d)};

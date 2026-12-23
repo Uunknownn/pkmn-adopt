@@ -12,7 +12,7 @@ let SEQ_PHASE = "idle";
 let SEQ_PATTERN = [];
 let SEQ_INPUT = [];
 let SEQ_LEVEL = 1;
-let SEQ_PRIZE = 3;
+let SEQ_PRIZE = 5;
 let SEQ_COMPLETED = 0;
 let SEQ_LIT = -1;
 let SEQ_RUN_ID = 0;
@@ -84,7 +84,7 @@ function startSequencer(){
   if((S.co||0)<100)return toast("Você precisa de 100 moedas para iniciar o Sequencer.");
   S.co-=100;
   SEQ_ACTIVE=true;SEQ_PHASE="show";SEQ_PATTERN=[Math.floor(Math.random()*9)];SEQ_INPUT=[];
-  SEQ_LEVEL=1;SEQ_PRIZE=3;SEQ_COMPLETED=0;SEQ_LIT=-1;
+  SEQ_LEVEL=1;SEQ_PRIZE=5;SEQ_COMPLETED=0;SEQ_LIT=-1;
   SEQ_RUN_ID++;
   render();
   sequencerShow(SEQ_RUN_ID);

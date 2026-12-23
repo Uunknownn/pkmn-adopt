@@ -156,7 +156,7 @@ function dungeonRollItemEvent(e,index,cfg){
   if(index===totalDrops+extraBerryRolls+1){const chance=Math.min(.9,(.16+df*.07+(m>=10?.20:m>=2?.08:0))*(1+scarcity*.35));return Math.random()<chance?dungeonAddItem(e,rollValuable(df,e.du),1):false}
   const g=cfg.g;if(!g[4])return false;
   const factor=(e.du>=600?1.5:e.du>=120?1.2:1)*(1+scarcity*.2);
-  for(const [r,p] of g[4])if(Math.random()<p*factor){const pool=POOL[r],egg={d:pool[Math.random()*pool.length|0],r};e.eggLoot.push(egg);return true}
+  for(const [r,p] of g[4])if(Math.random()<p*factor){const pool=POOL[r],owned=ownedSpecies(),unowned=pool.filter(x=>!owned.has(x));const egg={d:unowned.length&&Math.random()<.7?unowned[Math.random()*unowned.length|0]:pool[Math.random()*pool.length|0],r};e.eggLoot.push(egg);return true}
   return false;
 }
 function processDungeonLoot(e,now=Date.now()){
