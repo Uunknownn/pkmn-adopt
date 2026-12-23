@@ -168,3 +168,6 @@ nav button br{display:none!important}
 nav button{gap:0!important;line-height:1.05!important;padding-top:5px!important;padding-bottom:5px!important;align-items:center;justify-content:center}
 nav button .tab-icon{display:block;margin:0 auto!important;flex:0 0 auto}
 nav button small,nav button span{line-height:1}
+
+/* v2.12: badges de tipo das abas Party e Box 15% maiores (19.3px → 22.2px) */
+#P .ty .type-badge,#B .ty .type-badge{height:22.2px}
