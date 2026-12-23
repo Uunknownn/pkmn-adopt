@@ -7,8 +7,43 @@ const hasEverstone=c=>!!(c&&c.it==="ev1");
 // v1.37: usa a lista central (inclui Breeding)
 const ownsPokemonSpecies=(species,exclude)=>allMonObjs().some(m=>m&&m.t==="mon"&&m!==exclude&&m.d===species);
 const MGS_ICON='<img src="assets/items/eelektrossite.png" alt="Mega Stone" class="mgs-icon" style="width:16px;height:16px">';
-const megaBtns=(c,w,i)=>{if(!c||c.t!=="mon"||hasEverstone(c)||evl(c.d).length||!MEGA_BY_BASE[c.d])return"";const have=(S.inv.mg1||0)>0;return MEGA_BY_BASE[c.d].map(t=>`<button class="b ${ownsPokemonSpecies(t,c)?"dn-b":"ok-b"}" style="font-size:12.5px"${have?"":" disabled"} onclick="event.stopPropagation();megaEvolve('${w}',${i},${t})">${have?MGS_ICON+" Mega Evoluir":"Requer "+MGS_ICON+" Mega Stone"} → ${N[t-1]}</button>`).join("")};
-const evb=(c,w,i)=>hasEverstone(c)?"":evl(c.d).map(([t,l])=>`<button class="b ${ownsPokemonSpecies(t,c)?"dn-b":"ok-b"}" style="font-size:12.5px"${c.lv>=l?"":" disabled"} onclick="event.stopPropagation();evolve('${w}',${i},${t})">${c.lv>=l?"✨ Evoluir":"Nv "+l} → ${N[t-1]}</button>`).join("")+megaBtns(c,w,i);
+
+// v2.15: botão único "Evoluir" que abre um modal com toda a linha evolutiva (evoluções + Megas)
+const evb=(c,w,i)=>{
+  if(!c||c.t!=="mon"||hasEverstone(c))return"";
+  const hasEv=evl(c.d).length>0,hasMega=(MEGA_BY_BASE[c.d]||[]).length>0;
+  if(!hasEv&&!hasMega)return"";
+  return`<button class="b" style="font-size:12.5px" onclick="event.stopPropagation();openEvolveModal('${w}',${i})">✨ Evoluir</button>`;
+};
+function openEvolveModal(w,i){
+  const c=(w=="party"?S.party:S.box)[i];
+  if(!c||c.t!=="mon")return;
+  const haveMgs=(S.inv.mg1||0)>0;
+  const rows=[...evl(c.d).map(([t,l])=>({t,l,mega:false})),...(MEGA_BY_BASE[c.d]||[]).map(t=>({t,l:0,mega:true}))];
+  if(!rows.length)return toast("Este Pokémon não possui evoluções disponíveis.");
+  const items=rows.map(r=>{
+    const owned=ownsPokemonSpecies(r.t,c),cls=owned?"dn-b":"ok-b";
+    let dis,label;
+    if(r.mega){dis=!haveMgs;label=haveMgs?MGS_ICON+" Mega Evoluir":"Requer "+MGS_ICON+" Mega Stone"}
+    else{dis=c.lv<r.l;label=c.lv>=r.l?"✨ Evoluir":"Requer Nv "+r.l}
+    return`<div class="ev-modal-item" style="border-color:${owned?"#dc2626":"#16a34a"}">
+      <img class="ev-modal-sprite" loading="lazy" src="${creatureSpriteUrl({d:r.t,s:c.s||0,fey:c.fey||0})}" alt="" onerror="fallbackCreatureSprite(this,${r.t},${c.s?1:0})">
+      <div class="ev-modal-info"><b>${N[r.t-1]}</b><small class="mut">${r.mega?"Mega Evolução":owned?"Já possui este Pokémon":"Ainda não possui"}</small></div>
+      <button class="b ${cls}" style="font-size:12.5px;white-space:nowrap"${dis?" disabled":""} onclick="event.stopPropagation();closeEvolveModal();${r.mega?`megaEvolve('${w}',${i},${r.t})`:`evolve('${w}',${i},${r.t})`}">${label} → ${N[r.t-1]}</button>
+    </div>`;
+  }).join("");
+  const ov=document.createElement("div");ov.id="EV_MODAL";ov.className="ev-modal-overlay";ov.setAttribute("role","presentation");
+  ov.innerHTML=`<div class="ev-modal-box" role="dialog" aria-modal="true" aria-labelledby="EV_MODAL_TITLE">
+    <h2 id="EV_MODAL_TITLE" style="margin:0 0 4px">✨ Linha Evolutiva</h2>
+    <p class="hint">Evoluções disponíveis para ${monNameHtml(c)}. <b style="color:#16a34a">Verde:</b> você ainda não possui · <b style="color:#dc2626">Vermelho:</b> já possui.</p>
+    <div class="ev-modal-grid">${items}</div>
+    <button class="b sec-b" style="width:100%" onclick="closeEvolveModal()">Fechar</button>
+  </div>`;
+  ov.addEventListener("click",e=>{if(e.target===ov)closeEvolveModal()});
+  document.body.appendChild(ov);
+}
+function closeEvolveModal(){const m=document.getElementById("EV_MODAL");if(m)m.remove()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEvolveModal()});
 function evolve(w,i,to){const c=(w=="party"?S.party:S.box)[i],e=c&&c.t=="mon"&&evl(c.d).find(x=>x[0]==to);if(!e||hasEverstone(c)||c.lv<e[1])return;const o=c.d;c.d=to;grantDuelCard(c);delete c.nh;toast(`✨ ${N[o-1]} evoluiu para ${N[to-1]}!`);render()}
 function megaEvolve(w,i,to){
   const c=(w=="party"?S.party:S.box)[i];
