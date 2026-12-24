@@ -210,7 +210,7 @@ function useTallGrassMower(){
 function tallGrassEligible(d){return Number.isInteger(d)&&!isSpecial(d)&&d>=1&&d<=MAX_DEX&&d<MEGA_FIRST&&root(d)===d}
 function tallGrassSpeciesList(){return N.slice(0,MAX_DEX).map((name,i)=>({name,d:i+1})).filter(x=>tallGrassEligible(x.d))}
 const TG_COIN_RATES=[.10,.12,.14,.18,.22],TG_BERRY_RATES=[.10,.11,.12,.15,.18];
-function tallGrassRewardCounts(r,total){const rank=Math.max(0,Math.min(4,Number(r)||0));return{coinCount:Math.max(1,Math.ceil(total*TG_COIN_RATES[rank])),berryCount:Math.max(1,Math.ceil(total*TG_BERRY_RATES[rank]))}}
+function tallGrassRewardCounts(r,total){const rank=Math.max(0,Math.min(4,Number(r)||0));return{coinCount:Math.max(2,Math.ceil(total*TG_COIN_RATES[rank])*2),berryCount:Math.max(2,Math.ceil(total*TG_BERRY_RATES[rank])*2)}}
 function tallGrassMowedIndices(run){return Array.isArray(run&&run.mowed)?run.mowed:(Number.isInteger(run&&run.mowedAt)?[run.mowedAt]:[])}
 function tallGrassMowerUses(run){return Math.max(tallGrassMowedIndices(run).length,Math.max(0,Math.floor(Number(run&&run.mowerUses)||0)))}
 function tallGrassMowerMaxUses(r){const rank=Math.max(0,Math.min(4,Number(r)||0));return rank>=3?3:rank===2?2:1}

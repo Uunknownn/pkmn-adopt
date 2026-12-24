@@ -117,12 +117,12 @@ function cauldronAward(){
   if(r<.02){S.inv.mg1=(S.inv.mg1||0)+2;return{plain:"💎 2× Mega Stone",html:CAULDRON_MGS_ICON+" 2× Mega Stone"}}
   if(r<Math.min(.95,.15+megaStoneBonus)){S.inv.mg1=(S.inv.mg1||0)+1;return{plain:"💎 Mega Stone",html:CAULDRON_MGS_ICON+" Mega Stone"}}
   const type=Math.floor(Math.random()*4);
-  if(type===0){const n=Math.round((200+Math.floor(Math.random()*801))*berryCoinMultiplier*2.5);S.co=(S.co||0)+n;return`🪙 ${n.toLocaleString("pt-BR")} moedas`}
+  if(type===0){const n=Math.round((200+Math.floor(Math.random()*801))*berryCoinMultiplier*5);S.co=(S.co||0)+n;return`🪙 ${n.toLocaleString("pt-BR")} moedas`}
   if(type===1){const n=Math.round((50+Math.floor(Math.random()*71))*2.5);S.cc=(S.cc||0)+n;return`🎟️ ${n} Cassino Coins`}
   if(type===2){const n=Math.round((50+Math.floor(Math.random()*71))*2.5);S.triadCoins=(S.triadCoins||0)+n;return`🪙 ${n} Triad Coins`}
   const latestBerries=["bd4","bd5","bd6"],rareBerry=Math.random()<.01;
   const berries=rareBerry?latestBerries:["ba1","ba2","ba3","ba4","ba5","ba6","bd1","bd2","bd3"];
-  const id=berries[Math.floor(Math.random()*berries.length)],n=Math.round((rareBerry?1+Math.floor(Math.random()*3):50+Math.floor(Math.random()*71))*berryCoinMultiplier);
+  const id=berries[Math.floor(Math.random()*berries.length)],n=Math.round((rareBerry?2+Math.floor(Math.random()*3)*2:100+Math.floor(Math.random()*71)*2)*berryCoinMultiplier);
   S.inv[id]=(S.inv[id]||0)+n;return`🍓 ${n} ${IT[id][0]}`
 }
 function cauldronTryGem(id){
