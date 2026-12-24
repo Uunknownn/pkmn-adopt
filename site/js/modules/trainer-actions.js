@@ -26,12 +26,20 @@ function ownedSpeciesSet(){
 const evolveTargetsNotOwned=c=>{const own=ownedSpeciesSet();return evolveLineRows(c).some(r=>!own.has(r.t))};
 // v2.18: toda a linha evolutiva do Pokémon, etapa por etapa (depth 1 = próxima forma; 2+ só liberam depois de evoluir em ordem)
 function evolveLineRows(c){
-  const rows=[],seen=new Set([c.d]),queue=[{d:c.d,depth:0}];// v2.26: DFS (pop) em vez de BFS (shift) - cada Mega aparece logo apos sua forma-base, e nao depois de irmaos de outra etapa
-  while(queue.length){
-    const{d,depth}=queue.pop();
-    for(const[t,l]of evl(d)){if(seen.has(t))continue;seen.add(t);rows.push({t,l,mega:false,depth:depth+1,from:d});queue.push({d:t,depth:depth+1})}
-    for(const t of(MEGA_BY_BASE[d]||[])){if(seen.has(t))continue;seen.add(t);rows.push({t,l:0,mega:true,depth:depth+1,from:d})}
-  }
+  // v2.27: pre-ordem recursiva - cada evolucao (e a Mega dela) entra na lista logo abaixo da forma de quem descende
+  const rows=[],seen=new Set([c.d]);
+  const walk=(d,depth)=>{
+    for(const[t,l]of evl(d)){
+      if(seen.has(t))continue;seen.add(t);
+      rows.push({t,l,mega:false,depth:depth+1,from:d});
+      walk(t,depth+1);
+    }
+    for(const t of(MEGA_BY_BASE[d]||[])){
+      if(seen.has(t))continue;seen.add(t);
+      rows.push({t,l:0,mega:true,depth:depth+1,from:d});
+    }
+  };
+  walk(c.d,0);
   return rows;
 }
 function openEvolveModal(w,i){
