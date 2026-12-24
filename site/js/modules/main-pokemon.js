@@ -66,7 +66,7 @@ function preserveUiState(update){
 function render(){
   return preserveUiState(()=>renderCurrent());
 }
-function renderCurrent(){
+function renderCurrent(){_ownedSpeciesSet=null;
   pinMain();
   if(adm())duelGrantAdminMegaCards();
   S.party=(S.party||[]).filter(c=>c&&typeof c==="object"&&(c.t==="egg"||c.t==="mon"));
