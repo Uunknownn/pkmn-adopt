@@ -99,7 +99,7 @@ function renderAdmItems(){
     if(q&&!it[0].toLowerCase().includes(q)&&!k.toLowerCase().includes(q))return false;
     return true;
   });
-  $("ADM_IT_LIST").innerHTML=keys.map(k=>{
+  const itemCard=k=>{
     const it=IT[k],ty=it[2],desc=formatItemDescription(ty,it[3]),price=it[1]||0,sellVal=sp(k),bagQty=S.inv[k]||0;
     const sourceTag=price>0?`🪙 Loja: ${price}`:`🗺️ Exclusivo Dungeon`;
     return`<div class="card" style="cursor:default;align-items:stretch;text-align:left;gap:6px">
@@ -116,7 +116,22 @@ function renderAdmItems(){
         <button class="b sec-b" style="flex:1;padding:6px 8px;font-size:12px" onclick="openAdmItemEdit('${k}')">✏️ Editar</button>
       </div>
     </div>`;
-  }).join("")||'<p class="mut">Nenhum item encontrado.</p>';
+  };
+  // v2.23: itens agrupados por categoria (rótulo do tipo), respeitando busca e filtro
+  const groups={};
+  keys.forEach(k=>{const ty=IT[k][2]||"outros";(groups[ty]=groups[ty]||[]).push(k)});
+  const orderedTypes=Object.keys(groups).sort((a,b)=>{
+    const ia=["x","xm","w","dx","bx","br","ev","mk","tk","tx","hc","bb","r","s","t","m","d"].indexOf(a),ib=["x","xm","w","dx","bx","br","ev","mk","tk","tx","hc","bb","r","s","t","m","d"].indexOf(b);
+    if(ia>=0||ib>=0)return(ia<0?99:ia)-(ib<0?99:ib);
+    return(ADM_ITEM_TYPE_LABELS[a]||a).localeCompare(ADM_ITEM_TYPE_LABELS[b]||b,"pt-BR");
+  });
+  $("ADM_IT_LIST").innerHTML=orderedTypes.map(ty=>`
+    <div style="grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:10px">
+      <h3 style="margin:0;font-size:14.5px">${esc(ADM_ITEM_TYPE_LABELS[ty]||`Tipo ${ty}`)}</h3>
+      <small class="mut">${groups[ty].length} item${groups[ty].length>1?"s":""}</small>
+    </div>
+    <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">${groups[ty].map(itemCard).join("")}</div>
+  `).join("")||'<p class="mut">Nenhum item encontrado.</p>';
 }
 const fs=(id,h)=>{const e=$(id);if(!e)return;const v=e.value;e.innerHTML=h;e.value=v};
 function fillAdm(){
