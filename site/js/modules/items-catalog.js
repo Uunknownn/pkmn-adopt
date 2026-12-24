@@ -35,6 +35,12 @@ ITEM_CATALOG_DATA.typeDescriptions.bb="equipamento do treinador: XP e recompensa
 if(!ITEM_CATALOG_DATA.items.cp1)ITEM_CATALOG_DATA.items.cp1={name:"Coke Pop",price:0,type:"cp",value:100,storeFlag:1,sellPrice:1,sprite:"assets/items/coke-pop.png"};
 ITEM_CATALOG_DATA.typeDescriptions.cp=ITEM_CATALOG_DATA.typeDescriptions.cp||"refrigerante premium de energia";
 ITEM_CATALOG_DATA.descriptionTemplates.cp=ITEM_CATALOG_DATA.descriptionTemplates.cp||"Restaura toda a energia do Treinador e define o máximo de energia para 200 por 1 hora";
+// v2.20: Marcas (Ticket Shop)
+if(!ITEM_CATALOG_DATA.items.mk1)ITEM_CATALOG_DATA.items.mk1={name:"Marca do Pokémon",price:0,type:"mk",value:100,storeFlag:1,sellPrice:1};
+if(!ITEM_CATALOG_DATA.items.tk1)ITEM_CATALOG_DATA.items.tk1={name:"Marca do Treinador",price:0,type:"tk",value:100,storeFlag:1,sellPrice:1};
+ITEM_CATALOG_DATA.typeDescriptions.mk="equipamento: Marca do Pokémon";ITEM_CATALOG_DATA.typeDescriptions.tk="equipamento: Marca do Treinador";
+ITEM_CATALOG_DATA.descriptionTemplates.mk="Equipada em um Pokémon: +100 XP por treino e +10 XP/s";
+ITEM_CATALOG_DATA.descriptionTemplates.tk="Equipada no Treinador: +100 XP ao treinar Pokémon e +5 cliques ao aquecer ovos";
 ITEM_CATALOG_DATA.descriptionTemplates.bb="Seus Pokémon ganham +#% de XP e recompensas (Moedas, Berries e Cubos de Açúcar) ao vencer batalhas no Explorar";
 
 const IT=Object.fromEntries(Object.entries(ITEM_CATALOG_DATA.items).map(([id,item])=>{
@@ -62,8 +68,10 @@ const formatItemDescription=(type,value)=>type==="potion"?`Recupera ${value==="f
 const itemTypeTierComparator=(left,right)=>{const a=Array.isArray(left)?left:(IT[left]||[]),b=Array.isArray(right)?right:(IT[right]||[]),type=String(a[2]||"").localeCompare(String(b[2]||""));if(type)return type;const av=Number(a[3]),bv=Number(b[3]);if(Number.isFinite(av)&&Number.isFinite(bv)&&av!==bv)return av-bv;const suffix=x=>{const m=String(x||"").match(/(\d+)$/);return m?Number(m[1]):Number.POSITIVE_INFINITY},as=suffix(Array.isArray(left)?a[0]:left),bs=suffix(Array.isArray(right)?b[0]:right);if(as!==bs)return as-bs;return String(a[0]||left||"").localeCompare(String(b[0]||right||""),"pt-BR",{numeric:true,sensitivity:"base"})};
 const itemTypeTierSort=ids=>ids.slice().sort(itemTypeTierComparator);
 
-const xb=c=>c.it&&IT[c.it]&&IT[c.it][2]=="x"?IT[c.it][3]:0;
-const tb=t=>S.eq.reduce((a,id)=>a+(id&&IT[id]&&IT[id][2]==t?IT[id][3]:0),0);
+// v2.20: Marca do Pokémon (tipo "mk": +100 XP por treino e +10 XP/s) e Marca do Treinador (tipo "tk": +100 XP por treino de Pokémon e +5 cliques ao aquecer ovos)
+const MARK_POKEMON_XP=100,MARK_POKEMON_XPS=10,MARK_TRAINER_XP=100,MARK_TRAINER_HEAT=5;
+const xb=c=>{const t=c.it&&IT[c.it]?IT[c.it][2]:"";return t=="x"?IT[c.it][3]:t=="mk"?MARK_POKEMON_XP:0};
+const tb=t=>S.eq.reduce((a,id)=>{const it=id&&IT[id];if(!it)return a;return a+(it[2]==t?it[3]:it[2]=="tk"?(t=="tx"?MARK_TRAINER_XP:t=="hc"?MARK_TRAINER_HEAT:0):0)},0);
 const opts=(ty,cur)=>'<option value="">— Sem item —</option>'+Object.keys(IT).filter(k=>ty.includes(IT[k][2])&&(S.inv[k]>0||k==cur)).map(k=>`<option value="${k}"${k==cur?" selected":""}>${IT[k][0]}${S.inv[k]>0?" ×"+S.inv[k]:""}</option>`).join("");
 
 function buy(id,qty=1){

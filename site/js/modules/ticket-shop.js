@@ -438,6 +438,34 @@ const TICKET_SHOP_CATALOG = [
       S.inv.bb2 = (S.inv.bb2 || 0) + 1;
       return "🔥 +1× Battle Booster II adicionado à Bag! Equipe no Treinador para ativar o bônus.";
     }
+  },
+  {
+    id: "mark_pokemon",
+    badge: "EQUIP. POKÉMON",
+    badgeBg: "#0891b2",
+    borderColor: "#06b6d4",
+    icon: "🏷️",
+    title: "Marca do Pokémon",
+    desc: "<b>Equipamento do Pokémon</b>: enquanto equipada, o Pokémon recebe <b>+100 XP</b> em cada clique/treino e ainda ganha <b>+10 XP por segundo</b>.",
+    tickets: 25,
+    grant: () => {
+      S.inv.mk1 = (S.inv.mk1 || 0) + 1;
+      return "🏷️ +1× Marca do Pokémon adicionada à Bag! Equipe em um Pokémon para ativar o bônus.";
+    }
+  },
+  {
+    id: "mark_trainer",
+    badge: "EQUIP. TREINADOR",
+    badgeBg: "#7c3aed",
+    borderColor: "#8b5cf6",
+    icon: "🎖️",
+    title: "Marca do Treinador",
+    desc: "<b>Equipamento do Treinador</b>: enquanto equipada, concede <b>+100 XP</b> ao treinar Pokémon e <b>+5 cliques</b> ao aquecer Ovos.",
+    tickets: 25,
+    grant: () => {
+      S.inv.tk1 = (S.inv.tk1 || 0) + 1;
+      return "🎖️ +1× Marca do Treinador adicionada à Bag! Equipe no Treinador para ativar o bônus.";
+    }
   }
 ];
 

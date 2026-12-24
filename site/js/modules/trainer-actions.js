@@ -15,7 +15,7 @@ const evb=(c,w,i)=>{
   if(!hasEv&&!hasMega)return"";
   // v2.19: verde quando há alguma evolução/Mega da linha que o jogador ainda não possui; vermelho quando já possui todas
   const hasNew=evolveTargetsNotOwned(c);
-  return`<button class="b ${hasNew?"ok-b":"dn-b"}" style="font-size:12.5px" onclick="event.stopPropagation();openEvolveModal('${w}',${i})">✨ Evoluir</button>`;
+  return`<button class="b ${hasNew?"ok-b":"dn-b"}" style="font-size:12.5px;display:block;width:100%;flex:1 1 100%;box-sizing:border-box" onclick="event.stopPropagation();openEvolveModal('${w}',${i})">✨ Evoluir</button>`;
 };
 // espécies que o jogador já possui, calculadas uma vez por renderização (evita varrer a Box inteira a cada card)
 let _ownedSpeciesSet=null;
@@ -46,10 +46,9 @@ function openEvolveModal(w,i){
     if(r.depth>1){dis=true;label="Requer evolução anterior"}
     else if(r.mega){const notFinal=evl(c.d).length>0;dis=notFinal||!haveMgs;label=notFinal?"Requer forma final":haveMgs?"✨ Evoluir":"Requer "+MGS_ICON+" Mega Stone"}
     else{dis=c.lv<r.l;label=c.lv>=r.l?"✨ Evoluir":"Requer nível "+r.l}
-    const after=r.depth>1?` · após ${N[r.from-1]}`:"";
     return`<div class="ev-modal-item" style="margin-left:${(r.depth-1)*14}px;border-color:${owned?"#dc2626":"#16a34a"}">
       <img class="ev-modal-sprite" loading="lazy" src="${creatureSpriteUrl({d:r.t,s:c.s||0,fey:c.fey||0})}" alt="" onerror="fallbackCreatureSprite(this,${r.t},${c.s?1:0})">
-      <div class="ev-modal-info"><b>${N[r.t-1]}</b><small class="mut">${(r.mega?"Mega Evolução":owned?"Já possui este Pokémon":"Ainda não possui")+after}</small></div>
+      <div class="ev-modal-info"><b>${N[r.t-1]}</b><small class="mut">${owned?"Já possui":"Ainda não possui"}</small></div>
       <button class="b ${cls}" style="font-size:12.5px;white-space:nowrap"${dis?" disabled":""} onclick="event.stopPropagation();closeEvolveModal();${r.mega?`megaEvolve('${w}',${i},${r.t})`:`evolve('${w}',${i},${r.t})`}">${label}</button>
     </div>`;
   }).join("");

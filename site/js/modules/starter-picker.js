@@ -72,7 +72,7 @@ function processPartyXmSeconds(secs){
   for(let idx=0;idx<S.party.length;idx++){
     const c=S.party[idx];
     if(!c||c.t!=="mon")continue;
-    const itemRate=(c.it&&IT[c.it]&&IT[c.it][2]==="xm")?(IT[c.it][3]||0):0;
+    const itemType=c.it&&IT[c.it]?IT[c.it][2]:"",itemRate=itemType==="xm"?(IT[c.it][3]||0):itemType==="mk"?MARK_POKEMON_XPS:0;
     let add=itemRate*secs;
     if(c.mn){ // Main: +5 XP por minuto (1 XP a cada 12 s, contado em segundos inteiros)
       const tot=(c.mxs||0)+secs;

@@ -4,7 +4,7 @@ function renderTrainerEquipmentTop(){
   const box=$("TEQ_TOP");
   if(!box)return;
   const item=S.eq[0]&&IT[S.eq[0]];
-  box.innerHTML=`<div class="trainer-equipment-top-control"><select aria-label="Equipamento do Treinador" onchange="eqT(0,this.value)">${opts(["r","s","t","m","d","tx","hc","bb"],S.eq[0])}</select></div>${item?`<p class="trainer-equipment-effect" role="status">${formatItemDescription(item[2],item[3])}</p>`:""}`;
+  box.innerHTML=`<div class="trainer-equipment-top-control"><select aria-label="Equipamento do Treinador" onchange="eqT(0,this.value)">${opts(["r","s","t","m","d","tx","hc","tk","bb"],S.eq[0])}</select></div>${item?`<p class="trainer-equipment-effect" role="status">${formatItemDescription(item[2],item[3])}</p>`:""}`;
 }
 
 function trainer(){
@@ -119,6 +119,7 @@ function shop(){
     ["x","Equipamento (Pokémon) · Treino Ativo",["x"]],
     ["ev","Equipamento (Pokémon) · Evolução",["ev"]],
     ["xm","Equipamento (Pokémon) · XP Passivo (Segundo)",["xm"]],
+    ["marks","Equipamentos · Marcas (Premium)",["mk","tk"]],
     ["dx","Equipamento (Pokémon) · Dungeons (Uso Único)",["dx"]],
     ["bx","Equipamento (Pokémon) · XP de Combate",["bx"]],
     ["w","Equipamento (Pokémon) · Trade Station",["w"]],
@@ -158,8 +159,8 @@ function bag(){
       ${t=="v"?"<small>Use nos ovos do Laboratório.</small>":""}
       ${t=="ball"?"<small>Use durante uma batalha na aba Explorar.</small>":""}
       ${t=="potion"?"<small>Use durante uma batalha na aba Explorar para recuperar HP.</small>":""}
-      ${["x","xm","w","dx","bx","gift","br","ev"].includes(t)?`<select id="EP_${k}">${mopts("")}</select><button class="b ok-b" onclick="equipMonFromBag('${k}')">🎒 Equipar no Pokémon</button>`:""}
-      ${"rstmd".includes(t)||t=="tx"||t=="hc"||t=="bb"?`<button class="b ok-b" onclick="equipTrainerFromBag('${k}')">${S.eq[0]===k?"✓ Equipado no Treinador":"🏅 Equipar no Treinador"}</button>`:""}
+      ${["x","xm","mk","w","dx","bx","gift","br","ev"].includes(t)?`<select id="EP_${k}">${mopts("")}</select><button class="b ok-b" onclick="equipMonFromBag('${k}')">🎒 Equipar no Pokémon</button>`:""}
+      ${"rstmd".includes(t)||t=="tx"||t=="hc"||t=="tk"||t=="bb"?`<button class="b ok-b" onclick="equipTrainerFromBag('${k}')">${S.eq[0]===k?"✓ Equipado no Treinador":"🏅 Equipar no Treinador"}</button>`:""}
       ${t=="g"?"<small>Item valioso para venda.</small>":""}
       ${t=="mgs"?"<small>Use no card de um Pokémon em sua forma final (Party ou Box).</small>":""}
       <div class="sell-row">${bagSellButtons(k,q,u)}</div>
@@ -173,6 +174,7 @@ function bag(){
     ["Equipamentos (Treinador) · Mentoria",["tx"]],
     ["Equipamento (Pokémon) · Treino Ativo",["x"]],
     ["Equipamento (Pokémon) · XP Passivo (Segundo)",["xm"]],
+    ["Equipamentos · Marcas (Premium)",["mk","tk"]],
     ["Equipamento (Pokémon) · Dungeons (Uso Único)",["dx"]],
     ["Equipamento (Pokémon) · XP de Combate",["bx"]],
     ["Equipamento (Pokémon) · Trade Station",["w"]],
