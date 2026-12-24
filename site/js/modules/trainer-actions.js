@@ -26,9 +26,9 @@ function ownedSpeciesSet(){
 const evolveTargetsNotOwned=c=>{const own=ownedSpeciesSet();return evolveLineRows(c).some(r=>!own.has(r.t))};
 // v2.18: toda a linha evolutiva do Pokémon, etapa por etapa (depth 1 = próxima forma; 2+ só liberam depois de evoluir em ordem)
 function evolveLineRows(c){
-  const rows=[],seen=new Set([c.d]),queue=[{d:c.d,depth:0}];
+  const rows=[],seen=new Set([c.d]),queue=[{d:c.d,depth:0}];// v2.26: DFS (pop) em vez de BFS (shift) - cada Mega aparece logo apos sua forma-base, e nao depois de irmaos de outra etapa
   while(queue.length){
-    const{d,depth}=queue.shift();
+    const{d,depth}=queue.pop();
     for(const[t,l]of evl(d)){if(seen.has(t))continue;seen.add(t);rows.push({t,l,mega:false,depth:depth+1,from:d});queue.push({d:t,depth:depth+1})}
     for(const t of(MEGA_BY_BASE[d]||[])){if(seen.has(t))continue;seen.add(t);rows.push({t,l:0,mega:true,depth:depth+1,from:d})}
   }
@@ -48,7 +48,7 @@ function openEvolveModal(w,i){
     else{dis=c.lv<r.l;label=c.lv>=r.l?"✨ Evoluir":"Requer nível "+r.l}
     return`<div class="ev-modal-item" style="margin-left:${(r.depth-1)*14}px;border-color:${owned?"#dc2626":"#16a34a"}">
       <img class="ev-modal-sprite" loading="lazy" src="${creatureSpriteUrl({d:r.t,s:c.s||0,fey:c.fey||0})}" alt="" onerror="fallbackCreatureSprite(this,${r.t},${c.s?1:0})">
-      <div class="ev-modal-info"><b>${N[r.t-1]}</b><small class="mut">${owned?"Já possui":"Ainda não possui"}</small></div>
+      <div class="ev-modal-info"><b>${N[r.t-1]}</b><small class="mut">${owned?"Já possui":"Ainda não possui"}${r.depth>1?` · de ${N[r.from-1]}`:""}</small></div>
       <button class="b ${cls}" style="font-size:12.5px;white-space:nowrap"${dis?" disabled":""} onclick="event.stopPropagation();closeEvolveModal();${r.mega?`megaEvolve('${w}',${i},${r.t})`:`evolve('${w}',${i},${r.t})`}">${label}</button>
     </div>`;
   }).join("");
