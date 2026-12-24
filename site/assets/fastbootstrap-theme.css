@@ -171,6 +171,3 @@ nav button small,nav button span{line-height:1}
 
 /* v2.12: badges de tipo das abas Party e Box 15% maiores (19.3px → 22.2px) */
 #P .ty .type-badge,#B .ty .type-badge{height:22.2px}
-
-/* v2.17: botão Evoluir (Party/Box) com borda verde à direita quando há evolução/Mega ainda não possuída */
-.b.ev-has-new{border-right:4px solid #16a34a!important}

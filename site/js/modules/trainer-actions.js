@@ -13,9 +13,9 @@ const evb=(c,w,i)=>{
   if(!c||c.t!=="mon"||hasEverstone(c))return"";
   const hasEv=evl(c.d).length>0,hasMega=(MEGA_BY_BASE[c.d]||[]).length>0;
   if(!hasEv&&!hasMega)return"";
-  // v2.17: borda verde à direita quando existe alguma evolução (inclusive Mega) que o jogador ainda não possui
+  // v2.19: verde quando há alguma evolução/Mega da linha que o jogador ainda não possui; vermelho quando já possui todas
   const hasNew=evolveTargetsNotOwned(c);
-  return`<button class="b${hasNew?" ev-has-new":""}" style="font-size:12.5px"${hasNew?' title="Há uma evolução que você ainda não possui"':""} onclick="event.stopPropagation();openEvolveModal('${w}',${i})">✨ Evoluir</button>`;
+  return`<button class="b ${hasNew?"ok-b":"dn-b"}" style="font-size:12.5px" onclick="event.stopPropagation();openEvolveModal('${w}',${i})">✨ Evoluir</button>`;
 };
 // espécies que o jogador já possui, calculadas uma vez por renderização (evita varrer a Box inteira a cada card)
 let _ownedSpeciesSet=null;
@@ -23,7 +23,7 @@ function ownedSpeciesSet(){
   if(!_ownedSpeciesSet){_ownedSpeciesSet=new Set();for(const m of allMonObjs())if(m&&m.t==="mon")_ownedSpeciesSet.add(m.d);queueMicrotask(()=>{_ownedSpeciesSet=null})}
   return _ownedSpeciesSet;
 }
-const evolveTargetsNotOwned=c=>{const own=ownedSpeciesSet();return[...evl(c.d).map(e=>e[0]),...(MEGA_BY_BASE[c.d]||[])].some(t=>!own.has(t))};
+const evolveTargetsNotOwned=c=>{const own=ownedSpeciesSet();return evolveLineRows(c).some(r=>!own.has(r.t))};
 // v2.18: toda a linha evolutiva do Pokémon, etapa por etapa (depth 1 = próxima forma; 2+ só liberam depois de evoluir em ordem)
 function evolveLineRows(c){
   const rows=[],seen=new Set([c.d]),queue=[{d:c.d,depth:0}];
@@ -55,7 +55,7 @@ function openEvolveModal(w,i){
   }).join("");
   const ov=document.createElement("div");ov.id="EV_MODAL";ov.className="ev-modal-overlay";ov.setAttribute("role","presentation");
   ov.innerHTML=`<div class="ev-modal-box" role="dialog" aria-modal="true" aria-labelledby="EV_MODAL_TITLE">
-    <h2 id="EV_MODAL_TITLE" style="margin:0 0 4px">✨ Linha Evolutiva</h2>
+    <h2 id="EV_MODAL_TITLE" style="margin:0 0 4px">Linha Evolutiva</h2>
     <div class="ev-modal-grid">${items}</div>
     <button class="b sec-b" style="width:100%" onclick="closeEvolveModal()">Fechar</button>
   </div>`;
