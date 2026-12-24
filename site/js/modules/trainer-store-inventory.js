@@ -205,28 +205,61 @@ function bag(){
 
 
 S.gifts=S.gifts||{};
+let GIFT_OPEN_ID="";
+function giftEntries(){
+  const g=S.gifts&&S.gifts[GIFT_OPEN_ID];
+  if(!g)return[];
+  const out=[];
+  if(Number(g.co)>0)out.push({type:"coins",qty:Math.max(1,Math.floor(Number(g.co)))});
+  (Array.isArray(g.items)?g.items:[]).forEach((e,i)=>{
+    if(e&&e.id&&IT[e.id]&&Number(e.qty)>0)out.push({type:"item",id:e.id,qty:Math.max(1,Math.floor(Number(e.qty))),ref:i});
+  });
+  return out;
+}
 function openGift(k){
   if(!IT[k]||IT[k][2]!=="gift"||!(S.inv[k]>0))return;
-  S.inv[k]--;
-  const g=S.gifts&&S.gifts[k];
-  const rewards=[];
-  if(g){
-    if(g.co>0){
-      S.co=(S.co||0)+g.co;
-      rewards.push(`🪙 +${g.co} moedas`);
-    }
-    if(Array.isArray(g.items)){
-      g.items.forEach(entry=>{
-        if(entry&&entry.id&&IT[entry.id]&&entry.qty>0){
-          S.inv[entry.id]=(S.inv[entry.id]||0)+entry.qty;
-          rewards.push(`${IT[entry.id][0]} ×${entry.qty}`);
-        }
-      });
-    }
+  GIFT_OPEN_ID=k;
+  giftRenderModal();
+}
+function giftClose(){GIFT_OPEN_ID="";const m=document.getElementById("GIFT_MODAL");if(m)m.remove()}
+function giftConsume(){
+  if(GIFT_OPEN_ID&&S.inv[GIFT_OPEN_ID]>0)S.inv[GIFT_OPEN_ID]--;
+  if(S.gifts)delete S.gifts[GIFT_OPEN_ID];
+  giftClose();render();saveNow();
+}
+function giftWithdraw(idx){
+  const k=GIFT_OPEN_ID,g=S.gifts&&S.gifts[k];if(!g)return;
+  const e=giftEntries()[idx];if(!e)return;
+  if(e.type==="coins"){S.co=(S.co||0)+e.qty;g.co=0;toast(`🪙 +${e.qty} moedas retiradas do Presente!`)}
+  else{S.inv[e.id]=(S.inv[e.id]||0)+e.qty;g.items[e.ref].qty=0;toast(`🎁 ${IT[e.id][0]} ×${e.qty} retirado do Presente!`)}
+  if(!giftEntries().length){giftConsume();toast("🎁 Presente esvaziado e descartado.")}
+  else{giftRenderModal();render()}
+  saveNow();
+}
+function giftWithdrawAll(){
+  const g=S.gifts&&S.gifts[GIFT_OPEN_ID];if(!g)return;
+  const entries=giftEntries();if(!entries.length)return;
+  const parts=[];
+  entries.forEach(e=>{
+    if(e.type==="coins"){S.co=(S.co||0)+e.qty;g.co=0;parts.push(`🪙 +${e.qty} moedas`)}
+    else{S.inv[e.id]=(S.inv[e.id]||0)+e.qty;g.items[e.ref].qty=0;parts.push(`${IT[e.id][0]} ×${e.qty}`)}
+  });
+  giftConsume();
+  toast(`🎁 Presente aberto: ${parts.join(" · ")}`);
+}
+function giftDiscardEmpty(){giftConsume();toast("🎁 Presente vazio descartado.")}
+function giftRenderModal(){
+  let m=document.getElementById("GIFT_MODAL");
+  if(!m){
+    m=document.createElement("div");m.id="GIFT_MODAL";m.className="release-confirm-overlay";m.setAttribute("role","presentation");
+    m.onclick=e=>{if(e.target===m)giftClose()};
+    document.body.appendChild(m);
   }
-  const msg=rewards.length?`🎁 Você abriu ${IT[k][0]} e recebeu: ${rewards.join(" · ")}!`:"🎁 Você abriu o Presente, mas estava vazio.";
-  toast(msg);
-  render();
+  const k=GIFT_OPEN_ID,entries=giftEntries(),name=IT[k]?IT[k][0]:"Presente";
+  const rows=entries.map((e,i)=>e.type==="coins"
+    ?`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px solid var(--bd);border-radius:10px;padding:8px 10px"><b>🪙 Moedas</b><div style="display:flex;align-items:center;gap:8px"><small>×${e.qty}</small><button class="b ok-b" onclick="giftWithdraw(${i})">Retirar</button></div></div>`
+    :`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px solid var(--bd);border-radius:10px;padding:8px 10px"><b>${esc(IT[e.id][0])}</b><div style="display:flex;align-items:center;gap:8px"><small>×${e.qty}</small><button class="b ok-b" onclick="giftWithdraw(${i})">Retirar</button></div></div>`).join("");
+  m.innerHTML=`<section class="release-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="GIFT_TITLE" onclick="event.stopPropagation()"><h2 id="GIFT_TITLE">🎁 ${esc(name)}</h2><p class="mut" style="margin:0">Conteúdo do presente:</p><div style="display:flex;flex-direction:column;gap:6px;max-height:45vh;overflow:auto">${rows||'<small class="mut">Presente vazio.</small>'}</div><div class="release-confirm-actions">${entries.length>1?'<button class="b ok-b" onclick="giftWithdrawAll()">Retirar Tudo</button>':""}${entries.length?'<button class="b sec-b" onclick="giftClose()">Fechar</button>':'<button class="b" onclick="giftDiscardEmpty">Descartar Presente</button>'}</div></section>`;
 }
 let ADM_GIFT_DRAFT=[];
 function admAddGiftEntry(){

@@ -64,6 +64,7 @@ setInterval(()=>{
   wasVis=isVis;
 
   if($("TBU"))$("TBU").textContent=S.tb>now?"⚡ Turbo: "+fmt(S.tb-now):"";
+  if($("EXU"))$("EXU").textContent=S.eggExploderExp>now?"💥 Egg Exploder: "+fmt(S.eggExploderExp-now):"";
 
   // Dungeons
   let dgDone=0,dgLootChanged=0;
