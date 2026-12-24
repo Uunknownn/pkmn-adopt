@@ -210,7 +210,7 @@ function useTallGrassMower(){
 function tallGrassEligible(d){return Number.isInteger(d)&&!isSpecial(d)&&d>=1&&d<=MAX_DEX&&d<MEGA_FIRST&&root(d)===d}
 function tallGrassSpeciesList(){return N.slice(0,MAX_DEX).map((name,i)=>({name,d:i+1})).filter(x=>tallGrassEligible(x.d))}
 const TG_COIN_RATES=[.10,.12,.14,.18,.22],TG_BERRY_RATES=[.10,.11,.12,.15,.18];
-function tallGrassRewardCounts(r,total){const rank=Math.max(0,Math.min(4,Number(r)||0));return{coinCount:Math.max(2,Math.ceil(total*TG_COIN_RATES[rank])*2),berryCount:Math.max(2,Math.ceil(total*TG_BERRY_RATES[rank])*2)}}
+function tallGrassRewardCounts(r,total){const rank=Math.max(0,Math.min(4,Number(r)||0));return{coinCount:Math.max(1,Math.ceil(total*TG_COIN_RATES[rank])),berryCount:Math.max(1,Math.ceil(total*TG_BERRY_RATES[rank]))}}
 function tallGrassMowedIndices(run){return Array.isArray(run&&run.mowed)?run.mowed:(Number.isInteger(run&&run.mowedAt)?[run.mowedAt]:[])}
 function tallGrassMowerUses(run){return Math.max(tallGrassMowedIndices(run).length,Math.max(0,Math.floor(Number(run&&run.mowerUses)||0)))}
 function tallGrassMowerMaxUses(r){const rank=Math.max(0,Math.min(4,Number(r)||0));return rank>=3?3:rank===2?2:1}
@@ -299,9 +299,9 @@ function pickTallGrass(i){
     if(S.party.length>=6&&!boxHasRoom()){run.message="A Party e a Box estão cheias; libere espaço para receber o ovo.";run.selected=null;renderTallGrass();toast(run.message,"err");return}
     deliverToPartyOrBox(egg);run.message=`O ${N[run.d-1]} fugiu, mas deixou um Ovo ${RN[rarity]}! O ovo foi enviado à Party ou à Box.`;
   }else if(result==="coin"){
-    const coinRange=[[10,40],[30,80],[60,140],[120,240],[250,500]][Math.max(0,Math.min(4,run.r))],amount=coinRange[0]+Math.floor(Math.random()*(coinRange[1]-coinRange[0]+1));S.co+=amount;run.message=`Você encontrou 🪙 ${amount} moedas entre as folhas!`;
+    const coinRange=[[20,80],[60,160],[120,280],[240,480],[500,1000]][Math.max(0,Math.min(4,run.r))],amount=coinRange[0]+Math.floor(Math.random()*(coinRange[1]-coinRange[0]+1));S.co+=amount;run.message=`Você encontrou 🪙 ${amount} moedas entre as folhas!`;
   }else if(result==="berry"){
-    const berryRange=[[5,7],[7,9],[9,12],[12,16],[16,20]][Math.max(0,Math.min(4,run.r))],qty=3*(berryRange[0]+Math.floor(Math.random()*(berryRange[1]-berryRange[0]+1))),item=Math.random()<.7?"ba1":"ba2";S.inv[item]=(S.inv[item]||0)+qty;run.rewardItem=item;run.message=`Você encontrou 🍓 ${qty}× ${IT[item][0]}!`;
+    const berryRange=[[5,7],[7,9],[9,12],[12,16],[16,20]][Math.max(0,Math.min(4,run.r))],qty=6*(berryRange[0]+Math.floor(Math.random()*(berryRange[1]-berryRange[0]+1))),item=Math.random()<.7?"ba1":"ba2";S.inv[item]=(S.inv[item]||0)+qty;run.rewardItem=item;run.message=`Você encontrou 🍓 ${qty}× ${IT[item][0]}!`;
   }else run.message="Não havia nada nesta grama. O Pokémon-alvo permaneceu escondido.";
   renderTallGrass();renderHeader();saveNow();if(run.message)toast(run.message);
 }
