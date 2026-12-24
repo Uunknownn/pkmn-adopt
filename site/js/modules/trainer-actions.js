@@ -24,27 +24,38 @@ function ownedSpeciesSet(){
   return _ownedSpeciesSet;
 }
 const evolveTargetsNotOwned=c=>{const own=ownedSpeciesSet();return[...evl(c.d).map(e=>e[0]),...(MEGA_BY_BASE[c.d]||[])].some(t=>!own.has(t))};
+// v2.18: toda a linha evolutiva do Pokémon, etapa por etapa (depth 1 = próxima forma; 2+ só liberam depois de evoluir em ordem)
+function evolveLineRows(c){
+  const rows=[],seen=new Set([c.d]),queue=[{d:c.d,depth:0}];
+  while(queue.length){
+    const{d,depth}=queue.shift();
+    for(const[t,l]of evl(d)){if(seen.has(t))continue;seen.add(t);rows.push({t,l,mega:false,depth:depth+1,from:d});queue.push({d:t,depth:depth+1})}
+    for(const t of(MEGA_BY_BASE[d]||[])){if(seen.has(t))continue;seen.add(t);rows.push({t,l:0,mega:true,depth:depth+1,from:d})}
+  }
+  return rows;
+}
 function openEvolveModal(w,i){
   const c=(w=="party"?S.party:S.box)[i];
   if(!c||c.t!=="mon")return;
   const haveMgs=(S.inv.mg1||0)>0;
-  const rows=[...evl(c.d).map(([t,l])=>({t,l,mega:false})),...(MEGA_BY_BASE[c.d]||[]).map(t=>({t,l:0,mega:true}))];
+  const rows=evolveLineRows(c);
   if(!rows.length)return toast("Este Pokémon não possui evoluções disponíveis.");
   const items=rows.map(r=>{
     const owned=ownsPokemonSpecies(r.t,c),cls=owned?"dn-b":"ok-b";
     let dis,label;
-    if(r.mega){dis=!haveMgs;label=haveMgs?"✨ Evoluir":"Requer "+MGS_ICON+" Mega Stone"}
+    if(r.depth>1){dis=true;label="Requer evolução anterior"}
+    else if(r.mega){const notFinal=evl(c.d).length>0;dis=notFinal||!haveMgs;label=notFinal?"Requer forma final":haveMgs?"✨ Evoluir":"Requer "+MGS_ICON+" Mega Stone"}
     else{dis=c.lv<r.l;label=c.lv>=r.l?"✨ Evoluir":"Requer nível "+r.l}
-    return`<div class="ev-modal-item" style="border-color:${owned?"#dc2626":"#16a34a"}">
+    const after=r.depth>1?` · após ${N[r.from-1]}`:"";
+    return`<div class="ev-modal-item" style="margin-left:${(r.depth-1)*14}px;border-color:${owned?"#dc2626":"#16a34a"}">
       <img class="ev-modal-sprite" loading="lazy" src="${creatureSpriteUrl({d:r.t,s:c.s||0,fey:c.fey||0})}" alt="" onerror="fallbackCreatureSprite(this,${r.t},${c.s?1:0})">
-      <div class="ev-modal-info"><b>${N[r.t-1]}</b><small class="mut">${r.mega?"Mega Evolução":owned?"Já possui este Pokémon":"Ainda não possui"}</small></div>
+      <div class="ev-modal-info"><b>${N[r.t-1]}</b><small class="mut">${(r.mega?"Mega Evolução":owned?"Já possui este Pokémon":"Ainda não possui")+after}</small></div>
       <button class="b ${cls}" style="font-size:12.5px;white-space:nowrap"${dis?" disabled":""} onclick="event.stopPropagation();closeEvolveModal();${r.mega?`megaEvolve('${w}',${i},${r.t})`:`evolve('${w}',${i},${r.t})`}">${label}</button>
     </div>`;
   }).join("");
   const ov=document.createElement("div");ov.id="EV_MODAL";ov.className="ev-modal-overlay";ov.setAttribute("role","presentation");
   ov.innerHTML=`<div class="ev-modal-box" role="dialog" aria-modal="true" aria-labelledby="EV_MODAL_TITLE">
     <h2 id="EV_MODAL_TITLE" style="margin:0 0 4px">✨ Linha Evolutiva</h2>
-    <p class="hint">Evoluções disponíveis para ${monNameHtml(c)}. <b style="color:#16a34a">Verde:</b> você ainda não possui · <b style="color:#dc2626">Vermelho:</b> já possui.</p>
     <div class="ev-modal-grid">${items}</div>
     <button class="b sec-b" style="width:100%" onclick="closeEvolveModal()">Fechar</button>
   </div>`;
