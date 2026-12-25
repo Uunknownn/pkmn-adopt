@@ -152,7 +152,8 @@ function dungeonRollItemEvent(e,index,cfg){
     const sugarGot=Math.random()<Math.min(.35,.10+df*.02)?dungeonAddItem(e,"sugar",Math.max(1,Math.round((1+Math.floor(Math.random()*2))*teamFactor))):false;
     return berryGot||sugarGot;
   }
-  if(index===totalDrops+extraBerryRolls){const chance=Math.min(.02,.01+((Math.max(1,Math.min(10,df))-1)/9)*.01);return Math.random()<chance?dungeonAddItem(e,"mg1",1):false}
+  if(index===totalDrops+extraBerryRolls){// v2.32: Rubi/Safira/Esmeralda so caem em Dungeons Nv 150+ e sao bastante raros
+if(dgMinLv(e.k)>=150){const gf=(m>=10?1.5:m>=2?1.25:1),gemChance=Math.min(.05,.012*gf*(1+scarcity*.4));if(Math.random()<gemChance){const gems=["rubi","safira","esmeralda"].filter(id=>IT[id]);if(gems.length)return dungeonAddItem(e,gems[Math.floor(Math.random()*gems.length)],1)}}const chance=Math.min(.02,.01+((Math.max(1,Math.min(10,df))-1)/9)*.01);return Math.random()<chance?dungeonAddItem(e,"mg1",1):false}
   if(index===totalDrops+extraBerryRolls+1){const chance=Math.min(.9,(.16+df*.07+(m>=10?.20:m>=2?.08:0))*(1+scarcity*.35));return Math.random()<chance?dungeonAddItem(e,rollValuable(df,e.du),1):false}
   const g=cfg.g;if(!g[4])return false;
   const factor=(e.du>=600?1.5:e.du>=120?1.2:1)*(1+scarcity*.2);

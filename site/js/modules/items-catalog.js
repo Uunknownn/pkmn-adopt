@@ -43,7 +43,9 @@ ITEM_CATALOG_DATA.descriptionTemplates.vc="Use na Bag para receber Tickets";
 // v2.20: Marcas (Ticket Shop)
 if(!ITEM_CATALOG_DATA.items.mk1)ITEM_CATALOG_DATA.items.mk1={name:"Marca do Pokémon",price:0,type:"mk",value:100,storeFlag:1,sellPrice:1};
 if(!ITEM_CATALOG_DATA.items.tk1)ITEM_CATALOG_DATA.items.tk1={name:"Marca do Treinador",price:0,type:"tk",value:100,storeFlag:1,sellPrice:1};
-ITEM_CATALOG_DATA.typeDescriptions.mk="equipamento: Marca do Pokémon";ITEM_CATALOG_DATA.typeDescriptions.tk="equipamento: Marca do Treinador";
+ITEM_CATALOG_DATA.typeDescriptions.mk="equipamento: Marca do Pokémon";
+// v2.32: Rubi (Primal Groudon), Safira (Primal Kyogre) e Esmeralda (Mega Rayquaza) - exclusivos de Dungeons Nv 150+
+[["rubi","Rubi"],["safira","Safira"],["esmeralda","Esmeralda"]].forEach(([id,name])=>{if(!ITEM_CATALOG_DATA.items[id])ITEM_CATALOG_DATA.items[id]={name,price:0,type:"mgs",value:1,storeFlag:0,sellPrice:6000}});ITEM_CATALOG_DATA.typeDescriptions.tk="equipamento: Marca do Treinador";
 ITEM_CATALOG_DATA.descriptionTemplates.mk="Equipada em um Pokémon: +100 XP por treino e +10 XP/s";
 ITEM_CATALOG_DATA.descriptionTemplates.tk="Equipada no Treinador: +100 XP ao treinar Pokémon e +5 cliques ao aquecer ovos";
 ITEM_CATALOG_DATA.descriptionTemplates.bb="Seus Pokémon ganham +#% de XP e recompensas (Moedas, Berries e Cubos de Açúcar) ao vencer batalhas no Explorar";

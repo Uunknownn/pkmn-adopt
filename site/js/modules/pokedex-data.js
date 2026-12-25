@@ -57,7 +57,10 @@ const MEGAS2=[[26,"Mega Raichu X","e",10304,[60,135,95,90,95,110]],
   [689,"Mega Barbaracle","rc",10298,[72,140,130,64,106,88]],
   [691,"Mega Dragalge","pa",10299,[65,85,105,132,163,44]],
   [701,"Mega Hawlucha","cy",10300,[78,137,100,74,93,118]],
-  [718,"Mega Zygarde","ad",10301,[216,70,91,216,85,100]]];
+  [718,"Mega Zygarde","ad",10301,[216,70,91,216,85,100]],
+// v2.32: formas Primais (nao usam Mega Stone: Rubi para Groudon, Safira para Kyogre), no FIM da lista para nao deslocar os IDs salvos
+  [383,"Primal Groudon","df",10077,[100,150,140,150,90,90]],
+  [382,"Primal Kyogre","w",10078,[100,150,90,180,160,90]]];
 const MEGA2_FIRST=SPECIAL_FIRST+SPECIAL_POKEMON_DATA.length,MEGA_LAST=MEGA2_FIRST+MEGAS2.length-1;
 MEGAS2.forEach((m,i)=>{const d=MEGA2_FIRST+i;N.push(m[1]);TYP.push(m[2]);MEGA_BASE[d]=m[0];(MEGA_BY_BASE[m[0]]=MEGA_BY_BASE[m[0]]||[]).push(d);MEGA_API[d]=m[3]});
 const ALL_MEGA_IDS=[];for(let d=MEGA_FIRST;d<SPECIAL_FIRST;d++)ALL_MEGA_IDS.push(d);for(let d=MEGA2_FIRST;d<=MEGA_LAST;d++)ALL_MEGA_IDS.push(d);
