@@ -15,7 +15,7 @@ const evb=(c,w,i)=>{
   if(!hasEv&&!hasMega)return"";
   // v2.19: verde quando há alguma evolução/Mega da linha que o jogador ainda não possui; vermelho quando já possui todas
   const hasNew=evolveTargetsNotOwned(c);
-  return`<button class="b ${hasNew?"ok-b":"dn-b"}" style="font-size:12.5px;width:100%;flex:0 0 auto;box-sizing:border-box" onclick="event.stopPropagation();openEvolveModal('${w}',${i})">✨ Evoluir</button>`;
+  return`<button class="b ${hasNew?"ok-b":"dn-b"}" style="font-size:12.5px;width:100%;flex:0 0 auto;box-sizing:border-box" onclick="event.stopPropagation();openEvolveModal('${w}',${i})">${hasNew?"Não possui":"Já possui"}</button>`;
 };
 // espécies que o jogador já possui, calculadas uma vez por renderização (evita varrer a Box inteira a cada card)
 let _ownedSpeciesSet=null;
