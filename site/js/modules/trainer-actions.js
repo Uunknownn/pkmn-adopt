@@ -9,6 +9,9 @@ const ownsPokemonSpecies=(species,exclude)=>allMonObjs().some(m=>m&&m.t==="mon"&
 const MGS_ICON='<img src="assets/items/eelektrossite.png" alt="Mega Stone" class="mgs-icon" style="width:16px;height:16px">';
 
 // v2.15: botão único "Evoluir" que abre um modal com toda a linha evolutiva (evoluções + Megas)
+// v2.31: Mega Evolução só é permitida para formas finais (sem evolução seguinte). Exceção: Floette (#670) — sua Mega (Flor Eterna) não depende de evoluir para Florges.
+const MEGA_FROM_NON_FINAL=new Set([670]);
+const megaBlockedByEvolution=c=>evl(c.d).length>0&&!MEGA_FROM_NON_FINAL.has(c.d);
 const evb=(c,w,i)=>{
   if(!c||c.t!=="mon"||hasEverstone(c))return"";
   const hasEv=evl(c.d).length>0,hasMega=(MEGA_BY_BASE[c.d]||[]).length>0;
@@ -52,7 +55,7 @@ function openEvolveModal(w,i){
     const owned=ownsPokemonSpecies(r.t,c),cls=owned?"dn-b":"ok-b";
     let dis,label;
     if(r.depth>1){dis=true;label="Requer evolução anterior"}
-    else if(r.mega){const notFinal=evl(c.d).length>0;dis=notFinal||!haveMgs;label=notFinal?"Requer forma final":haveMgs?"✨ Evoluir":"Requer "+MGS_ICON+" Mega Stone"}
+    else if(r.mega){const notFinal=megaBlockedByEvolution(c);dis=notFinal||!haveMgs;label=notFinal?"Requer forma final":haveMgs?"✨ Evoluir":"Requer "+MGS_ICON+" Mega Stone"}
     else{dis=c.lv<r.l;label=c.lv>=r.l?"✨ Evoluir":"Requer nível "+r.l}
     return`<div class="ev-modal-item" style="margin-left:${(r.depth-1)*14}px;border-color:${owned?"#dc2626":"#16a34a"}">
       <img class="ev-modal-sprite" loading="lazy" src="${creatureSpriteUrl({d:r.t,s:c.s||0,fey:c.fey||0})}" alt="" onerror="fallbackCreatureSprite(this,${r.t},${c.s?1:0})">
@@ -74,7 +77,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEvolveModal()})
 function evolve(w,i,to){const c=(w=="party"?S.party:S.box)[i],e=c&&c.t=="mon"&&evl(c.d).find(x=>x[0]==to);if(!e||hasEverstone(c)||c.lv<e[1])return;const o=c.d;c.d=to;grantDuelCard(c);delete c.nh;toast(`✨ ${N[o-1]} evoluiu para ${N[to-1]}!`);render()}
 function megaEvolve(w,i,to){
   const c=(w=="party"?S.party:S.box)[i];
-  if(!c||c.t!="mon"||hasEverstone(c)||evl(c.d).length||!(MEGA_BY_BASE[c.d]||[]).includes(to))return;
+  if(!c||c.t!="mon"||hasEverstone(c)||megaBlockedByEvolution(c)||!(MEGA_BY_BASE[c.d]||[]).includes(to))return;
   if((S.inv.mg1||0)<=0)return toast("Você precisa de uma 💎 Mega Stone no inventário.");
   if(!pkConfirm(`Usar 1 Mega Stone para Mega Evoluir ${N[c.d-1]} em ${N[to-1]}?\nA pedra será consumida.`))return;
   const o=c.d;S.inv.mg1--;c.d=to;c.r=5;grantDuelCard(c);delete c.nh;
