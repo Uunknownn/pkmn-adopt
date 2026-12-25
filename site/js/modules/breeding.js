@@ -31,14 +31,14 @@ function brDittoOpts(sel){
   S.party.forEach((c,i)=>!isBreedBlocked(c)&&a.push(["p:"+i,c]));
   S.box.forEach((c,i)=>!isBreedBlocked(c)&&a.push(["b:"+i,c]));
   a.sort(([,x],[,y])=>(dexNum(x.d)||9999)-(dexNum(y.d)||9999)||(y.lv||1)-(x.lv||1));
-  return'<option value="">— Escolher Pokémon —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"Fey ":""}${c.s?"✨ ":""}${N[c.d-1]} (${ensureGender(c)}) Nv ${c.lv}${brItemTxt(c)}${(isMega(c.d)||isSpecial(c.d))?` → Ovo: ${N[breedEggSpecies(c.d)-1]}`:""}</option>`).join("");
+  return'<option value="">— Escolher Pokémon —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"Galaxy ":""}${c.s?"✨ ":""}${N[c.d-1]} (${ensureGender(c)}) Nv ${c.lv}${brItemTxt(c)}${(isMega(c.d)||isSpecial(c.d))?` → Ovo: ${N[breedEggSpecies(c.d)-1]}`:""}</option>`).join("");
 }
 function brPairMaleOpts(sel){
   const a=[];
   S.party.forEach((c,i)=>!isBreedBlocked(c)&&ensureGender(c)==="M"&&a.push(["p:"+i,c]));
   S.box.forEach((c,i)=>!isBreedBlocked(c)&&ensureGender(c)==="M"&&a.push(["b:"+i,c]));
   a.sort(([,x],[,y])=>(dexNum(x.d)||9999)-(dexNum(y.d)||9999)||(y.lv||1)-(x.lv||1));
-  return'<option value="">— Escolher Macho (♂) —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"Fey ":""}${c.s?"✨ ":""}${N[c.d-1]} (♂) Nv ${c.lv}${brItemTxt(c)}${(isMega(c.d)||isSpecial(c.d))?` → Ovo: ${N[breedEggSpecies(c.d)-1]}`:""}</option>`).join("");
+  return'<option value="">— Escolher Macho (♂) —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"Galaxy ":""}${c.s?"✨ ":""}${N[c.d-1]} (♂) Nv ${c.lv}${brItemTxt(c)}${(isMega(c.d)||isSpecial(c.d))?` → Ovo: ${N[breedEggSpecies(c.d)-1]}`:""}</option>`).join("");
 }
 function brPairFemaleOpts(sel,maleMon){
   const maleBase=maleMon?breedMatchSpecies(maleMon.d):null;
@@ -46,7 +46,7 @@ function brPairFemaleOpts(sel,maleMon){
   S.party.forEach((c,i)=>!isBreedBlocked(c)&&ensureGender(c)==="F"&&(!maleMon||breedMatchSpecies(c.d)===maleBase)&&a.push(["p:"+i,c]));
   S.box.forEach((c,i)=>!isBreedBlocked(c)&&ensureGender(c)==="F"&&(!maleMon||breedMatchSpecies(c.d)===maleBase)&&a.push(["b:"+i,c]));
   a.sort(([,x],[,y])=>(dexNum(x.d)||9999)-(dexNum(y.d)||9999)||(y.lv||1)-(x.lv||1));
-  return'<option value="">— Escolher Fêmea (♀) mesma espécie —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"Fey ":""}${c.s?"✨ ":""}${N[c.d-1]} (♀) Nv ${c.lv}${brItemTxt(c)}${(isMega(c.d)||isSpecial(c.d))?` → Ovo: ${N[breedEggSpecies(c.d)-1]}`:""}</option>`).join("");
+  return'<option value="">— Escolher Fêmea (♀) mesma espécie —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"Galaxy ":""}${c.s?"✨ ":""}${N[c.d-1]} (♀) Nv ${c.lv}${brItemTxt(c)}${(isMega(c.d)||isSpecial(c.d))?` → Ovo: ${N[breedEggSpecies(c.d)-1]}`:""}</option>`).join("");
 }
 function rollBreedWaitMs(spId){
   const ranges=[[60,120],[121,240],[241,480],[481,720],[721,1200],[1201,1800]];

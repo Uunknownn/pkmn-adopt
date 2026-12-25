@@ -108,7 +108,7 @@ function store(i,choice){
   if(c.mn)return toast("⭐ O Pokémon Main não pode ser guardado na Box.");
   if(c.it&&!choice){
     if(document.getElementById("STORE_EQUIP_CONFIRM"))return;
-    const itemName=IT[c.it]?IT[c.it][0]:c.it,pokemonName=(c.fey?"Fey ":"")+(c.s?"Shiny ":"")+(N[c.d-1]||"Pokémon"),ov=document.createElement("div");
+    const itemName=IT[c.it]?IT[c.it][0]:c.it,pokemonName=(c.fey?"Galaxy ":"")+(c.s?"Shiny ":"")+(N[c.d-1]||"Pokémon"),ov=document.createElement("div");
     ov.id="STORE_EQUIP_CONFIRM";ov.className="release-confirm-overlay";ov.setAttribute("role","presentation");
     ov.innerHTML=`<section class="release-confirm-dialog store-equip-dialog" role="dialog" aria-modal="true" aria-labelledby="STORE_EQUIP_TITLE"><h2 id="STORE_EQUIP_TITLE">🎒 Pokémon equipado</h2><p><b>${esc(pokemonName)}</b> está usando <b>${esc(itemName)}</b>. Como deseja guardá-lo na Box?</p><div class="release-confirm-actions"><button class="b ok-b" id="STORE_EQUIP_REMOVE">Remover item e guardar</button><button class="b" id="STORE_EQUIP_KEEP">Mover com o item</button></div><button class="b sec-b" id="STORE_EQUIP_CANCEL">Cancelar</button></section>`;
     document.body.appendChild(ov);

@@ -265,7 +265,7 @@ function apostarUi(){
 function useShinizerOnCurrent(k){
   const c=S.party[cur];if(!c||c.t!=="mon")return;
   if(!(S.inv[k]>0))return toast("Você não possui Shinizer no inventário.");
-  if(c.fey)return toast("Pokémon Fey não pode ser transformado em Shiny.");
+  if(c.fey)return toast("Pokémon Galaxy não pode ser transformado em Shiny.");
   if(c.s)return toast(`${N[c.d-1]} já é ✨ Shiny!`);
   S.inv[k]--;c.s=1;
   toast(`✨ ${N[c.d-1]} agora é Shiny!`);
@@ -276,7 +276,7 @@ function useShinizer(k){
   if(!v||!(S.inv[k]>0))return toast("Selecione um Pokémon para aplicar o Shinizer.");
   const c=(v[0]=="p"?S.party:S.box)[+v.slice(2)];
   if(!c||c.t!="mon")return;
-  if(c.fey)return toast("Pokémon Fey não pode ser transformado em Shiny.");
+  if(c.fey)return toast("Pokémon Galaxy não pode ser transformado em Shiny.");
   if(c.s)return toast(`${N[c.d-1]} já é ✨ Shiny!`);
   S.inv[k]--;c.s=1;
   const msg=`✨ ${N[c.d-1]} (Nv ${c.lv}) tornou-se Shiny!`;

@@ -131,7 +131,7 @@ function labEggChanceData(){
 function renderLabChanceLegend(){
   const el=$("LB_CHANCES");if(!el)return;
   const p=labEggChanceData(),fmtChance=n=>`${n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}%`;
-  el.innerHTML=`<h3>📊 Chances dos ovos</h3><div class="lab-chance-grid">${["Comum","Incomum","Raro","Épico","Lendário"].map((name,i)=>`<div class="lab-chance-item" style="--egg-rarity:${RC[i]}"><span>${name}</span><b>${fmtChance(p.rarity[i])}</b></div>`).join("")}<div class="lab-chance-item shiny"><span>✨ Shiny</span><b>${fmtChance(p.shiny)}</b></div><div class="lab-chance-item fey"><span>Fey</span><b>${fmtChance(p.fey)}</b></div></div><small>Probabilidades atuais na geração/eclosão. Bônus de raridade (não afeta Lendários): +${p.rarityBonus}%${p.shinyBonus?` · Bônus Shiny: +${p.shinyBonus}%`:""}. Shiny e Fey não podem ocorrer juntos.</small>`;
+  el.innerHTML=`<h3>📊 Chances dos ovos</h3><div class="lab-chance-grid">${["Comum","Incomum","Raro","Épico","Lendário"].map((name,i)=>`<div class="lab-chance-item" style="--egg-rarity:${RC[i]}"><span>${name}</span><b>${fmtChance(p.rarity[i])}</b></div>`).join("")}<div class="lab-chance-item shiny"><span>✨ Shiny</span><b>${fmtChance(p.shiny)}</b></div><div class="lab-chance-item fey"><span>Galaxy</span><b>${fmtChance(p.fey)}</b></div></div><small>Probabilidades atuais na geração/eclosão. Bônus de raridade (não afeta Lendários): +${p.rarityBonus}%${p.shinyBonus?` · Bônus Shiny: +${p.shinyBonus}%`:""}. Shiny e Galaxy não podem ocorrer juntos.</small>`;
 }
 
 function renderLab(){
@@ -181,7 +181,7 @@ function renderParty(){
   }).join("");
 }
 
-// Fey: aplica a máscara de galáxia no formato exato de cada sprite (usa o próprio sprite como mask-image).
+// Galaxy: aplica a máscara de galáxia no formato exato de cada sprite (usa o próprio sprite como mask-image).
 (function feyGalaxyMask(){
   const sync=w=>{const img=w.querySelector("img");const src=img&&img.getAttribute("src");if(!src){w.style.removeProperty("--fey-mask");return}const v=`url("${new URL(src,location.href).href.replace(/"/g,"%22")}")`;if(w.style.getPropertyValue("--fey-mask")!==v)w.style.setProperty("--fey-mask",v)};
   const scan=root=>{if(!root||root.nodeType!==1)return;if(root.classList.contains("fey-sprite-wrap"))sync(root);root.querySelectorAll(".fey-sprite-wrap").forEach(sync)};

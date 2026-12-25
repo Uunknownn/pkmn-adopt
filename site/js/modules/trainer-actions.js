@@ -95,7 +95,7 @@ function addm(w){if(!adm())return;if(w=="party"&&S.party.length>=6)return;if(w!=
 $("AS").innerHTML=N.map((n,i)=>`<option value="${i+1}">#${dexNum(i+1)} ${n}</option>`).join("");
 
 let cur=-1,RL=-1;
-function rel(){const c=S.party[cur];if(!c||c.t!="mon"||$("REL_CONFIRM"))return;const idx=cur,mon=c,name=(c.fey?"Fey ":"")+(c.s?"Shiny ":"")+(N[c.d-1]||"Pokémon"),ov=document.createElement("div");ov.id="REL_CONFIRM";ov.className="release-confirm-overlay";ov.setAttribute("role","presentation");ov.innerHTML=`<section class="release-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="REL_TITLE"><h2 id="REL_TITLE">⚠️ Confirmar soltura</h2><p>Você está prestes a soltar <b>${name}</b>. Esta é uma ação <b>sem volta</b>: o Pokémon será removido permanentemente da sua Party e não poderá ser recuperado.</p><label class="release-confirm-check"><input id="REL_ACK" type="checkbox"><span>Entendi que esta ação é irreversível e quero prosseguir.</span></label><div class="release-confirm-actions"><button id="REL_YES" class="b dn-b" disabled>Soltar Pokémon</button><button id="REL_NO" class="b sec-b">Cancelar</button></div></section>`;document.body.appendChild(ov);$("REL_NO").onclick=()=>ov.remove();$("REL_ACK").onchange=()=>{$("REL_YES").disabled=!$("REL_ACK").checked};$("REL_YES").onclick=()=>{if(!$("REL_ACK").checked||S.party[idx]!==mon)return; if(mon.it)S.inv[mon.it]=(S.inv[mon.it]||0)+1;S.party.splice(idx,1);ov.remove();toast(`${name} foi solto.`);$("CL").click();render()};$("REL_ACK").focus()}
+function rel(){const c=S.party[cur];if(!c||c.t!="mon"||$("REL_CONFIRM"))return;const idx=cur,mon=c,name=(c.fey?"Galaxy ":"")+(c.s?"Shiny ":"")+(N[c.d-1]||"Pokémon"),ov=document.createElement("div");ov.id="REL_CONFIRM";ov.className="release-confirm-overlay";ov.setAttribute("role","presentation");ov.innerHTML=`<section class="release-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="REL_TITLE"><h2 id="REL_TITLE">⚠️ Confirmar soltura</h2><p>Você está prestes a soltar <b>${name}</b>. Esta é uma ação <b>sem volta</b>: o Pokémon será removido permanentemente da sua Party e não poderá ser recuperado.</p><label class="release-confirm-check"><input id="REL_ACK" type="checkbox"><span>Entendi que esta ação é irreversível e quero prosseguir.</span></label><div class="release-confirm-actions"><button id="REL_YES" class="b dn-b" disabled>Soltar Pokémon</button><button id="REL_NO" class="b sec-b">Cancelar</button></div></section>`;document.body.appendChild(ov);$("REL_NO").onclick=()=>ov.remove();$("REL_ACK").onchange=()=>{$("REL_YES").disabled=!$("REL_ACK").checked};$("REL_YES").onclick=()=>{if(!$("REL_ACK").checked||S.party[idx]!==mon)return; if(mon.it)S.inv[mon.it]=(S.inv[mon.it]||0)+1;S.party.splice(idx,1);ov.remove();toast(`${name} foi solto.`);$("CL").click();render()};$("REL_ACK").focus()}
 function play(i){cur=i;RL=-1;$("MS").textContent="";$("MS").hidden=false;$("M").hidden=false;upd()}
 
 function upd(){
@@ -166,7 +166,7 @@ function closeEnergyItemsModal(){
   if(m){if(m._escHandler)document.removeEventListener("keydown",m._escHandler);m.remove()}
 }
 
-function born(c){const sp=c.d||1,ra=c.r??0,hadBefore=ownedSpecies(c).has(sp),sh=c.s===1?1:(c.s===0?0:(Math.random()*100<1+tb("s")?1:0)),fey=sh?0:(c.fey===1?1:c.fey===0?0:rollFey(false));const mon=Object.assign({t:"mon",d:sp,r:ra,lv:1,xp:0,it:0,s:sh,fey,g:rollGender(sp),nh:1,had:hadBefore,src:c.src||""},c.mn?{mn:1}:{});grantDuelCard(mon);return mon}
+function born(c){const sp=c.d||1,ra=c.r??0,hadBefore=ownedSpecies(c).has(sp),sh=c.s===1?1:(c.s===0?0:(Math.random()*100<1+tb("s")?1:0)),fey=sh?0:(c.fey===1?1:c.fey===0?0:rollGalaxy(false));const mon=Object.assign({t:"mon",d:sp,r:ra,lv:1,xp:0,it:0,s:sh,fey,g:rollGender(sp),nh:1,had:hadBefore,src:c.src||""},c.mn?{mn:1}:{});grantDuelCard(mon);return mon}
 
 function useWeakestEnergyItem(){
   const candidates=Object.keys(IT).filter(k=>IT[k][2]==="en"&&Number(S.inv[k])>0).sort((a,b)=>(Number(IT[a][3])||0)-(Number(IT[b][3])||0));
@@ -185,7 +185,7 @@ function hit(){
     const bonusClicks=tb("hc");
     const eggClicks=1+bonusClicks+Math.floor((Number(S.tlv)||1)/5);
     c.p=(c.p||0)+eggClicks;const req=c.need||NEED[c.r]||4;
-    if(c.p>=req){const n=born(c),hXp=10+Math.floor(Math.random()*11);gain(n,hXp);gainTrainerXp(hXp);S.party[cur]=n;S.co+=10;didHatch=true;m=`🎉 Nasceu ${n.fey?"Fey ":""}${n.s?"✨ ":""}${N[n.d-1]} (${RN[n.r]})! +${hXp} XP`}
+    if(c.p>=req){const n=born(c),hXp=10+Math.floor(Math.random()*11);gain(n,hXp);gainTrainerXp(hXp);S.party[cur]=n;S.co+=10;didHatch=true;m=`🎉 Nasceu ${n.fey?"Galaxy ":""}${n.s?"✨ ":""}${N[n.d-1]} (${RN[n.r]})! +${hXp} XP`}
     else{m=`🔥 Ovo aquecido (${c.p}/${req}) · +${eggClicks} cliques · -1 ⚡`}
   }else{
     let bx=0;

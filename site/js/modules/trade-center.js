@@ -18,7 +18,7 @@ function generateTradeOffer(c){
   }
   const lv=Math.max(1,c.lv+(Math.floor(Math.random()*7)-2));
   const shiny=Math.random()*100<(1+tb("s"));
-  return{t:"mon",src:"trade",d,r,lv,xp:0,it:0,s:shiny?1:0,fey:rollFey(shiny),g:rollGender(d)};
+  return{t:"mon",src:"trade",d,r,lv,xp:0,it:0,s:shiny?1:0,fey:rollGalaxy(shiny),g:rollGender(d)};
 }
 function tradeWaitSec(c){
   const baseSec=240+Math.floor(Math.random()*2641);
@@ -155,7 +155,7 @@ function legOpts(sel,onlyDup=false){
   S.party.forEach((c,i)=>isLegendMon(c)&&(!onlyDup||counts[c.d]>1)&&a.push(["p:"+i,c]));
   S.box.forEach((c,i)=>isLegendMon(c)&&(!onlyDup||counts[c.d]>1)&&a.push(["b:"+i,c]));
   a.sort(([,x],[,y])=>(x.d||9999)-(y.d||9999)||(y.lv||1)-(x.lv||1));
-  return'<option value="">— Escolher Lendário —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"Fey ":""}${c.s?"✨ ":""}${N[c.d-1]} Nv ${c.lv}${c.it&&IT[c.it]?` [${IT[c.it][0]}]`:""}</option>`).join("");
+  return'<option value="">— Escolher Lendário —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"Galaxy ":""}${c.s?"✨ ":""}${N[c.d-1]} Nv ${c.lv}${c.it&&IT[c.it]?` [${IT[c.it][0]}]`:""}</option>`).join("");
 }
 function rollEggFavoringMissing(){
   const owned=ownedSpecies();

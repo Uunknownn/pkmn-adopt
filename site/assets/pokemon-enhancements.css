@@ -170,8 +170,8 @@ nav .nav-top button{flex:1 1 0;min-width:0}
 #NM:not(.edit){background:linear-gradient(rgba(9,13,22,.2),rgba(9,13,22,.55)),url("login-bg.webp") center/cover no-repeat;-webkit-backdrop-filter:none;backdrop-filter:none}
 #NM:not(.edit) .box{background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
-/* Fey: sprite em tons de roxo com máscara de galáxia recortada no formato do sprite. */
-.fey-sprite-wrap::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url(fey-galaxy.jpg?v=1.16) 50% 18%/cover no-repeat;-webkit-mask:var(--fey-mask) center/contain no-repeat;mask:var(--fey-mask) center/contain no-repeat;mix-blend-mode:hard-light;opacity:.85;image-rendering:pixelated}
+/* Galaxy: sprite em tons de roxo com máscara de galáxia recortada no formato do sprite. */
+.fey-sprite-wrap::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url(fey-galaxy.jpg?v=1.16) 50% 18%/cover no-repeat;-webkit-mask:var(--fey-mask) center/contain no-repeat;mask:var(--fey-mask) center/contain no-repeat;mix-blend-mode:screen;opacity:.95;filter:brightness(1.35) contrast(1.25) saturate(1.3);image-rendering:pixelated}
 .dot-in.fey-sprite-wrap::after{inset:-23%}
 .ts-sprite-stage.fey-sprite-wrap::after{inset:0}
 .fey-sprite-wrap:not([style*="--fey-mask"])::after{content:none}
