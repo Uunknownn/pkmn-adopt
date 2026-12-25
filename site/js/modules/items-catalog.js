@@ -35,6 +35,11 @@ ITEM_CATALOG_DATA.typeDescriptions.bb="equipamento do treinador: XP e recompensa
 if(!ITEM_CATALOG_DATA.items.cp1)ITEM_CATALOG_DATA.items.cp1={name:"Coke Pop",price:0,type:"cp",value:100,storeFlag:1,sellPrice:1,sprite:"assets/items/coke-pop.png"};
 ITEM_CATALOG_DATA.typeDescriptions.cp=ITEM_CATALOG_DATA.typeDescriptions.cp||"refrigerante premium de energia";
 ITEM_CATALOG_DATA.descriptionTemplates.cp=ITEM_CATALOG_DATA.descriptionTemplates.cp||"Restaura toda a energia do Treinador e define o máximo de energia para 200 por 1 hora";
+// v2.30: Vouchers de Tickets — usados na Bag; hoje só podem ser obtidos pelo Admin. Faixas de Tickets concedidos (inclusive) por uso.
+const VOUCHER_RANGES={vb1:[1,5],vp1:[5,10],vo1:[11,20],vd1:[21,30]};
+[["vb1","Voucher Bronze"],["vp1","Voucher Prata"],["vo1","Voucher Ouro"],["vd1","Voucher Diamante"]].forEach(([id,name])=>{if(!ITEM_CATALOG_DATA.items[id])ITEM_CATALOG_DATA.items[id]={name,price:0,type:"vc",value:VOUCHER_RANGES[id][1],storeFlag:1,sellPrice:1}});
+ITEM_CATALOG_DATA.typeDescriptions.vc="voucher de Tickets";
+ITEM_CATALOG_DATA.descriptionTemplates.vc="Use na Bag para receber Tickets";
 // v2.20: Marcas (Ticket Shop)
 if(!ITEM_CATALOG_DATA.items.mk1)ITEM_CATALOG_DATA.items.mk1={name:"Marca do Pokémon",price:0,type:"mk",value:100,storeFlag:1,sellPrice:1};
 if(!ITEM_CATALOG_DATA.items.tk1)ITEM_CATALOG_DATA.items.tk1={name:"Marca do Treinador",price:0,type:"tk",value:100,storeFlag:1,sellPrice:1};

@@ -120,6 +120,7 @@ function shop(){
     ["ev","Equipamento (Pokémon) · Evolução",["ev"]],
     ["xm","Equipamento (Pokémon) · XP Passivo (Segundo)",["xm"]],
     ["marks","Equipamentos · Marcas (Premium)",["mk","tk"]],
+    ["vouchers","Vouchers (Tickets)",["vc"]],
     ["dx","Equipamento (Pokémon) · Dungeons (Uso Único)",["dx"]],
     ["bx","Equipamento (Pokémon) · XP de Combate",["bx"]],
     ["w","Equipamento (Pokémon) · Trade Station",["w"]],
@@ -153,6 +154,7 @@ function bag(){
       ${t==="cp"?`<button class="b ok-b" onclick="useEnergyItem('${k}')">Consumir (Coke Pop)</button>`:""}
       ${t=="em"?`<button class="b" onclick="useEnergyItem('${k}')">🔋 Ativar</button>`:""}
       ${t=="z"?`<button class="b" onclick="revealAll('${k}')">Usar</button>`:""}
+      ${t==="vc"&&VOUCHER_RANGES[k]?`<button class="b ok-b" onclick="useVoucher('${k}')">🎟️ Usar</button>${q>1?`<button class="b" onclick="useVoucher('${k}',true)">Usar todos (${q})</button>`:""}<small>Concede de ${VOUCHER_RANGES[k][0]} a ${VOUCHER_RANGES[k][1]} Tickets.</small>`:""}
       ${t=="y"||t=="fj"?`<small>Selecione na janela de treino.</small>`:""}
       ${t=="sg"?`<button class="b ok-b" onclick="openMixerTab()">🧃 Usar no Mixer</button>`:""}
       ${t=="b"?`<button class="b" onclick="boost('${k}')">Ativar</button>`:""}
@@ -175,6 +177,7 @@ function bag(){
     ["Equipamento (Pokémon) · Treino Ativo",["x"]],
     ["Equipamento (Pokémon) · XP Passivo (Segundo)",["xm"]],
     ["Equipamentos · Marcas (Premium)",["mk","tk"]],
+    ["Vouchers (Tickets)",["vc"]],
     ["Equipamento (Pokémon) · Dungeons (Uso Único)",["dx"]],
     ["Equipamento (Pokémon) · XP de Combate",["bx"]],
     ["Equipamento (Pokémon) · Trade Station",["w"]],
@@ -320,6 +323,16 @@ const sp=k=>{
   return Math.max(1,Math.min(200,Math.floor(Number(raw)||1)));
 };
 // v1.87: venda sem re-renderizar o jogo inteiro (Box/Party/Lab) nem reconstruir a Bag; só o card vendido e as moedas são atualizados
+// v2.30: Vouchers — cada uso sorteia uma quantidade de Tickets dentro da faixa do voucher
+function useVoucher(k,all){
+  const range=VOUCHER_RANGES[k],have=Math.floor(Number(S.inv[k])||0);
+  if(!range||have<=0)return;
+  const n=all?have:1;let total=0;
+  for(let i=0;i<n;i++)total+=range[0]+Math.floor(Math.random()*(range[1]-range[0]+1));
+  S.inv[k]=have-n;S.tk=(Number(S.tk)||0)+total;
+  toast(`🎟️ ${IT[k][0]}${n>1?` ×${n}`:""}: +${total} Tickets (saldo: ${typeof fmtTickets==="function"?fmtTickets(S.tk):S.tk})`);
+  render();
+}
 function bagSellButtons(k,q,u){
   return`<button class="b sec-b" onclick="sell('${k}',1)">Vender 🪙 ${u}</button>${q>1?`<button class="b sec-b" onclick="if(confirm('Vender ${q}× ${IT[k][0]} por 🪙 ${u*q}?'))sell('${k}',${q})">Tudo 🪙 ${u*q}</button>`:""}`;
 }
