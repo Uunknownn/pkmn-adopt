@@ -35,7 +35,21 @@ const exUpLv=()=>Math.min(3,Math.max(0,Number(S.exUp&&S.exUp.lv)||0));
 const mx=()=>3+exUpLv();
 
 const SHP=["50% 50% 50% 50%/60% 60% 40% 40%","50%","45% 45% 55% 55%/70% 70% 30% 30%","40% 40% 50% 50%/55% 55% 45% 45%","50% 50% 40% 40%/40% 40% 60% 60%"];
-const eg=e=>{const h=e.h??40,shape=(e.f??0)%SHP.length,rx=[7,7,7,7,6][shape],ry=[9,10,8,9,9][shape],rows=[];for(let y=0;y<21;y++)for(let x=0;x<16;x++){const dx=(x-7.5)/rx,dy=(y-10)/ry;if(dx*dx+dy*dy>1)continue;const light=Math.max(43,88-Math.round((y/20)*38)-Math.round(Math.abs(dx)*9)),spot=((x-10.5)**2+(y-14.5)**2)<6;rows.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="hsl(${spot?(h+50)%360:h} ${spot?75:78}% ${spot?45:light}%)"/>`)}const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="21" viewBox="0 0 16 21" shape-rendering="crispEdges">${rows.join("")}</svg>`,src=`data:image/svg+xml,${encodeURIComponent(svg)}`;return`<img class="egg" src="${src}" alt="Ovo" draggable="false">`};
+const eg=e=>{
+  const h=e.h??40,shape=(e.f??0)%SHP.length,cx=24,cy=32;
+  // v2.35: silhueta e textura por variacao (h = matiz, shape = forma), gradiente + brilho + sementes deterministas
+  const rx=[15,16,14,13,14][shape],ry=[21,23,19,18,20][shape],wob=[1,.95,1.05,.92,1][shape];
+  const bw=rx*wob,bh=ry;
+  let speckles="";
+  for(let i=0;i<5;i++){
+    const a=((h*7+i*137)%360)*Math.PI/180,d=.35+(((h+i*53)%40))/100;
+    const sx=(cx+Math.cos(a)*bw*d*.9).toFixed(1),sy=(cy+Math.sin(a)*bh*d*.85).toFixed(1);
+    speckles+=`<ellipse cx="${sx}" cy="${sy}" rx="${(2+((h+i*29)%3)).toFixed(1)}" ry="${(1.4+((h+i*17)%2)).toFixed(1)}" fill="hsl(${(h+50)%360} 60% 38%)" opacity=".3" transform="rotate(${(h+i*41)%40-20} ${sx} ${sy})"/>`;
+  }
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="64" viewBox="0 0 48 64"><defs><radialGradient id="g" cx="35%" cy="28%" r="80%"><stop offset="0%" stop-color="hsl(${h} 85% 90%)"/><stop offset="55%" stop-color="hsl(${h} 75% 70%)"/><stop offset="100%" stop-color="hsl(${h} 65% 50%)"/></radialGradient></defs><ellipse cx="${cx}" cy="${cy}" rx="${bw.toFixed(1)}" ry="${bh}" fill="url(#g)" stroke="hsl(${h} 55% 36%)" stroke-width="1.4"/><ellipse cx="${cx-6}" cy="${cy-11}" rx="6.5" ry="9.5" fill="hsl(${h} 90% 96%)" opacity=".55"/>${speckles}</svg>`;
+  const src=`data:image/svg+xml,${encodeURIComponent(svg)}`;
+  return`<img class="egg" src="${src}" alt="Ovo Misterioso" draggable="false">`;
+};
 const vk=()=>Object.keys(S.inv).find(k=>S.inv[k]>0&&IT[k]&&IT[k][2]=="v");
 function reveal(i){const k=vk(),e=S.lab[i];if(!k||!e||e.a||e.rv)return;S.inv[k]--;e.rv=1;toast(`🔍 ${N[e.d-1]} (${RN[e.r]})`);render()}
 function revealAll(k="v2"){

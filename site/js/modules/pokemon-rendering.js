@@ -140,7 +140,7 @@ function renderLab(){
   $("lab").innerHTML=S.lab.map((e,i)=>{
     if(e.a)return`<div class="card empty">Adotado</div>`;
     const rev=e.rv||allVis;
-    let info="<small>Ovo misterioso</small>";
+    let info="<small>Ovo Misterioso</small>";
     if(rev)info=`<small style="color:${RC[e.r]}"><b>${N[e.d-1]}</b>${ownDot(ownedLab.has(isMega(e.d)?MEGA_BASE[e.d]:e.d))} · ${RN[e.r]}</small>${tyi(e.d)}`;
     else{
       const parts=[];
@@ -148,7 +148,7 @@ function renderLab(){
       if(showTy)parts.push(tyi(e.d));
       if(parts.length)info=parts.join("");
     }
-    return`<div class="card" style="cursor:default">${eg(e)}${info}${!rev&&vk()?`<button class="b sec-b" onclick="reveal(${i})">🔍 Revelar</button>`:""}<button class="b" onclick="adopt(${i})"${S.party.length>=6?" disabled":""}>Adotar</button></div>`;
+    return`<div class="card" style="cursor:default">${eg(e)}${info}${!rev&&vk()?`<button class="b sec-b" onclick="reveal(${i})">🔍 Revelar</button>`:""}<button class="b" style="width:100%" onclick="adopt(${i})"${S.party.length>=6?" disabled":""}>Adotar</button></div>`;
   }).join("");
   const cap=S.labCap||3;
   $("LB_UPG").innerHTML=cap<6?`<button class="b sec-b" onclick="upgradeLabSlots()"${S.co<labSlotCost()?" disabled":""}>➕ Slot (${cap}/6) · 🪙 ${labSlotCost()}</button>`:`<span class="mut">✓ Máx. 6</span>`;
