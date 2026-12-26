@@ -15,7 +15,7 @@ const monSrcHtml=c=>{const l=MON_SRC_LABELS[c&&c.src];return l?`<small style="fo
 function mon(c,i,w){
   const rar=(c.t==="mon"&&isMega(c.d))?5:c.r;
   const x=Math.min(100,(c.xp/xn(c.lv))*100);
-  return`<div class="card${c.t==="mon"?(c.fey?" is-fey":c.s?" is-shiny":""):""}${c.mn?" is-main":""}${isLegGlow(c)?" is-leg":""}" ${w=="party"?`onclick="play(${i})"`:""} style="border-color:${RC[rar]}">
+  return`<div class="card${c.t==="mon"?(c.fey?" is-fey":c.s?" is-shiny":""):""}${c.mn?" is-main":""}${isLegGlow(c)?" is-leg":""}" ${w=="box"?`data-box-i="${i}" `:""}${w=="party"?`onclick="play(${i})"`:""} style="border-color:${RC[rar]}">
     ${c.mn?'<span class="mn-tag">⭐ Main</span>':""}<span class="dex-tag">${dexLabel(c)}</span>
     <span class="rar-tag" style="background:${RC[rar]}">${RN[rar]}</span>
     <div class="dot" style="background:${RC[rar]}"><div class="dot-in${c.fey?" fey-sprite-wrap":""}" style="background:${TC[TYP[c.d-1][0]]}"><img crossorigin="anonymous" loading="lazy" decoding="async" src="${creatureSpriteUrl(c)}" alt="" onload="applySpriteBgColor(this,${c.d},${c.s?1:0})" onerror="fallbackCreatureSprite(this,${c.d},${c.s?1:0})"></div></div>
@@ -55,7 +55,7 @@ function boxEgg(c,i){
   let info="<small>Ovo misterioso</small>";
   if(revealed)info=`<small style="color:${RC[rarity]}"><b>${esc(N[c.d-1]||"Pokémon")}</b> · ${RN[rarity]}</small>${tyi(c.d)}`;
   else{const parts=[];if(S.vr>Date.now())parts.push(`<small style="color:${RC[rarity]}"><b>${RN[rarity]}</b></small>`);if(S.vt>Date.now())parts.push(tyi(c.d));if(parts.length)info=parts.join("")}
-  return`<div class="card box-egg-card" style="border-color:${RC[rarity]};cursor:default">${c.mn?'<span class="mn-tag">⭐ Main</span>':""}<span class="rar-tag" style="background:${RC[rarity]}">${RN[rarity]}</span><div style="font-size:42px;line-height:1.1;margin:8px 0">${eg(c)}</div>${info}<div style="width:100%;background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:5px 8px;display:flex;flex-direction:column;gap:4px"><b style="font-size:12px">🥚 Aquecimento: ${c.p||0}/${req}</b><div class="bar" style="height:9px"><i style="width:${progress}%"></i></div></div><button class="b" onclick="event.stopPropagation();take(${i})"${S.party.length>=6?" disabled":""}>🥚 Transferir Ovo para Party</button></div>`;
+  return`<div class="card box-egg-card" data-box-i="${i}" style="border-color:${RC[rarity]};cursor:default">${c.mn?'<span class="mn-tag">⭐ Main</span>':""}<span class="rar-tag" style="background:${RC[rarity]}">${RN[rarity]}</span><div style="font-size:42px;line-height:1.1;margin:8px 0">${eg(c)}</div>${info}<div style="width:100%;background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:5px 8px;display:flex;flex-direction:column;gap:4px"><b style="font-size:12px">🥚 Aquecimento: ${c.p||0}/${req}</b><div class="bar" style="height:9px"><i style="width:${progress}%"></i></div></div><button class="b" onclick="event.stopPropagation();take(${i})"${S.party.length>=6?" disabled":""}>🥚 Transferir Ovo para Party</button></div>`;
 }
 function boxItem(c,i){if(c&&c.t==="egg")return boxEgg(c,i);if(c&&c.t==="mon")return mon(c,i,"box");return'<div class="card" style="cursor:default"><b>⚠ Registro não identificado</b><small>Este registro não pode ser transferido.</small></div>'}
 

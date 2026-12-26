@@ -79,7 +79,29 @@ const itemTypeTierSort=ids=>ids.slice().sort(itemTypeTierComparator);
 const MARK_POKEMON_XP=100,MARK_POKEMON_XPS=10,MARK_TRAINER_XP=100,MARK_TRAINER_HEAT=5;
 const xb=c=>{const t=c.it&&IT[c.it]?IT[c.it][2]:"";return t=="x"?IT[c.it][3]:t=="mk"?MARK_POKEMON_XP:0};
 const tb=t=>S.eq.reduce((a,id)=>{const it=id&&IT[id];if(!it)return a;return a+(it[2]==t?it[3]:it[2]=="tk"?(t=="tx"?MARK_TRAINER_XP:t=="hc"?MARK_TRAINER_HEAT:0):0)},0);
-const opts=(ty,cur)=>'<option value="">— Sem item —</option>'+Object.keys(IT).filter(k=>ty.includes(IT[k][2])&&(S.inv[k]>0||k==cur)).map(k=>`<option value="${k}"${k==cur?" selected":""}>${IT[k][0]}${S.inv[k]>0?" ×"+S.inv[k]:""}</option>`).join("");
+// Cache de opções de equipamento: evita varrer IT inteiro a cada card da Box (principal causa de lag)
+let _optsCacheKey="",_optsCacheBase="";
+function opts(ty,cur){
+  const types=Array.isArray(ty)?ty:[];
+  // Assinatura do inventário só dos tipos pedidos
+  const invParts=[];
+  for(const k of Object.keys(S.inv||{})){
+    if((S.inv[k]|0)>0&&IT[k]&&types.includes(IT[k][2]))invParts.push(k+":"+S.inv[k]);
+  }
+  invParts.sort();
+  const key=types.join(",")+"|"+invParts.join(",");
+  let base;
+  if(key===_optsCacheKey)base=_optsCacheBase;
+  else{
+    base=Object.keys(IT).filter(k=>types.includes(IT[k][2])&&(S.inv[k]|0)>0)
+      .map(k=>`<option value="${k}">${IT[k][0]} ×${S.inv[k]}</option>`).join("");
+    _optsCacheKey=key;_optsCacheBase=base;
+  }
+  let html='<option value="">— Sem item —</option>'+base;
+  if(cur&&IT[cur]&&!(S.inv[cur]>0))html+=`<option value="${cur}">${IT[cur][0]}</option>`;
+  if(cur)html=html.replace(`value="${cur}"`,`value="${cur}" selected`);
+  return html;
+}
 
 function buy(id,qty=1){
   const u=IT[id]?.[1]||0,n=Math.max(1,Math.floor(qty)),tot=u*n;

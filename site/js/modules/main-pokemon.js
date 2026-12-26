@@ -122,6 +122,53 @@ function store(i,choice){
     if(!addToBox(c))return toast(`📦 Box cheia (${S.box.length}/${S.boxCap}). Aumente a capacidade ou libere espaço.`);
     S.inv[c.it]=(S.inv[c.it]||0)+1;c.it=0;
   }else if(!addToBox(c))return toast(`📦 Box cheia (${S.box.length}/${S.boxCap}). Aumente a capacidade ou libere espaço.`);
-  delete c.nh;S.party.splice(i,1);renderHeader();renderParty();renderBox();saveNow();
+  delete c.nh;S.party.splice(i,1);renderHeader();renderParty();
+  requestAnimationFrame(()=>{
+    if($("B")?.classList.contains("on"))renderBox();
+    saveNow();
+  });
 }
-function take(i){cleanParty();if(S.party.length>=6)return;const c=S.box[i];if(!c)return;S.party.push(c);S.box.splice(i,1);renderHeader();renderParty();renderBox();saveNow()}
+function take(i){
+  cleanParty();
+  if(S.party.length>=6)return toast("Party cheia (6/6).");
+  const c=S.box[i];
+  if(!c)return;
+  S.party.push(c);
+  S.box.splice(i,1);
+  // Feedback imediato: header + party + remoção visual do card
+  renderHeader();
+  renderParty();
+  const boxRoot=$("box");
+  if(boxRoot){
+    const card=boxRoot.querySelector(`[data-box-i="${i}"]`);
+    if(card)card.remove();
+    // Reindexa cards restantes com índice original > i para cliques rápidos consecutivos
+    boxRoot.querySelectorAll("[data-box-i]").forEach(el=>{
+      const old=Number(el.getAttribute("data-box-i"));
+      if(!Number.isFinite(old)||old<=i)return;
+      const ni=old-1;
+      el.setAttribute("data-box-i",String(ni));
+      el.querySelectorAll("button[onclick*='take(']").forEach(btn=>{
+        btn.setAttribute("onclick",btn.getAttribute("onclick").replace(/take\(\d+\)/,`take(${ni})`));
+      });
+      el.querySelectorAll("select[onchange*='eqP(']").forEach(sel=>{
+        sel.setAttribute("onchange",sel.getAttribute("onchange").replace(/eqP\('box',\d+/,`eqP('box',${ni}`));
+      });
+    });
+    // Atualiza contador de capacidade sem re-render completo
+    const capEl=$("BOX_CAPACITY");
+    if(capEl){
+      const cap=S.boxCap||100;
+      const pokemonCount=S.box.reduce((n,x)=>n+(x&&x.t==="mon"?1:0),0);
+      const eggCount=S.box.reduce((n,x)=>n+(x&&x.t==="egg"?1:0),0);
+      const label=capEl.querySelector("b");
+      if(label)label.innerHTML=`📦 Box: ${pokemonCount} Pokémon${eggCount?` · ${eggCount} ovo${eggCount===1?"":"s"}`:""} (${S.box.length}/${cap} espaços)`;
+    }
+  }
+  // Re-render completo da Box + save fora do caminho crítico do clique
+  // (evita travar o botão Transferir quando a Box tem centenas de cards)
+  requestAnimationFrame(()=>{
+    if($("B")?.classList.contains("on"))renderBox();
+    saveNow();
+  });
+}
