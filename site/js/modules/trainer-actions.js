@@ -59,8 +59,25 @@ function openEvolveModal(w,i){
   const items=rows.map(r=>{
     const owned=ownsPokemonSpecies(r.t,c),cls=owned?"dn-b":"ok-b";
     let dis,label;
-    if(r.mega){const notFinal=megaBlockedByEvolution(c),req=megaRequiredItem(r.t),hasReq=(S.inv[req]||0)>0,stoneName=IT[req]?IT[req][0]:"Mega Stone";dis=notFinal||!hasReq;label=notFinal?"Requer forma final":hasReq?`Evoluir (${megaItemIcon(req)} ${stoneName})`:`Requer ${megaItemIcon(req)} ${stoneName}`}
-    else{dis=c.lv<r.l;label=c.lv>=r.l?"✨ Evoluir":"Requer nível "+r.l}
+    if(r.mega){
+      const notFinal=megaBlockedByEvolution(c),req=megaRequiredItem(r.t),hasReq=(S.inv[req]||0)>0,stoneName=IT[req]?IT[req][0]:"Mega Stone";
+      dis=notFinal||!hasReq;
+      label=notFinal?"Requer forma final":hasReq?`Evoluir (${megaItemIcon(req)} ${stoneName})`:`Requer ${megaItemIcon(req)} ${stoneName}`;
+    }else{
+      // Só a próxima etapa (direta a partir da forma atual) pode ser evoluíida.
+      // Etapas seguintes ficam bloqueadas até evoluir a anterior (ex.: Charmander → Charmeleon antes de Charizard).
+      const isNextStep=r.from===c.d;
+      if(!isNextStep){
+        dis=true;
+        label=`Requer ${N[r.from-1]||"forma anterior"}`;
+      }else if(c.lv<r.l){
+        dis=true;
+        label="Requer nível "+r.l;
+      }else{
+        dis=false;
+        label="✨ Evoluir";
+      }
+    }
     return`<div class="ev-modal-item" style="margin-left:${(r.depth-1)*14}px;border-color:${owned?"#dc2626":"#16a34a"}">
       <img class="ev-modal-sprite" loading="lazy" src="${creatureSpriteUrl({d:r.t,s:c.s||0,fey:c.fey||0})}" alt="" onerror="fallbackCreatureSprite(this,${r.t},${c.s?1:0})">
       <div class="ev-modal-info"><b>${N[r.t-1]}</b>${r.depth>1?`<small class="mut">de ${N[r.from-1]}</small>`:""}</div>
@@ -78,7 +95,15 @@ function openEvolveModal(w,i){
 }
 function closeEvolveModal(){const m=document.getElementById("EV_MODAL");if(m)m.remove()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEvolveModal()});
-function evolve(w,i,to){const c=(w=="party"?S.party:S.box)[i],e=c&&c.t=="mon"&&evl(c.d).find(x=>x[0]==to);if(!e||hasEverstone(c)||c.lv<e[1])return;const o=c.d;c.d=to;grantDuelCard(c);delete c.nh;toast(`✨ ${N[o-1]} evoluiu para ${N[to-1]}!`);render()}
+function evolve(w,i,to){
+  const c=(w=="party"?S.party:S.box)[i];
+  if(!c||c.t!="mon"||hasEverstone(c))return;
+  const e=evl(c.d).find(x=>x[0]==to);
+  // Só permite a evolução direta da forma atual (bloqueia pular etapas da linha)
+  if(!e)return toast(`✨ Evolua para a forma intermediária antes de chegar em ${N[to-1]}.`);
+  if(c.lv<e[1])return toast(`Requer nível ${e[1]}.`);
+  const o=c.d;c.d=to;grantDuelCard(c);delete c.nh;toast(`✨ ${N[o-1]} evoluiu para ${N[to-1]}!`);render();
+}
 function megaEvolve(w,i,to){
   const c=(w=="party"?S.party:S.box)[i];
   if(!c||c.t!="mon"||hasEverstone(c)||megaBlockedByEvolution(c)||!(MEGA_BY_BASE[c.d]||[]).includes(to))return;
