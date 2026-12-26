@@ -196,30 +196,36 @@ function send(k){
 
 
 // v2.37 / v2.36: card flutuante estruturado com as recompensas da expedição
+// Modal de resultado ao coletar recompensas de dungeon (substitui o toast flutuante)
+function closeDungeonRewardModal(){
+  const m=document.getElementById("DG_REWARD_MODAL");
+  if(m)m.remove();
+}
 function dungeonRewardToast(rows,title){
-  if(S&&S.thm&&S.thm.hideToasts)return;
-  let box=document.getElementById("PK_TOAST_CONTAINER");
-  if(!box){box=document.createElement("div");box.id="PK_TOAST_CONTAINER";document.body.appendChild(box)}
-  // Remove toasts simples anteriores para não competir com a lista de recompensas
-  [...box.querySelectorAll(".pk-toast:not(.dg-reward-toast)")].forEach(n=>n.remove());
-  const el=document.createElement("div");
-  el.className="pk-toast dg-reward-toast";
+  closeDungeonRewardModal();
   const items=(rows||[]).filter(r=>r&&r[1]);
   const list=items.length
     ?`<ul class="dg-reward-list">${items.map(([icon,label])=>`<li><span class="dg-reward-icon" aria-hidden="true">${icon}</span><span class="dg-reward-label">${label}</span></li>`).join("")}</ul>`
-    :`<p class="dg-reward-empty">Nenhuma recompensa extra.</p>`;
-  el.innerHTML=`<h4>${title||"🗺️ Expedição concluída"}</h4>${list}<small class="dg-reward-hint">Toque para dispensar</small>`;
-  const dismiss=()=>{el.classList.remove("show");setTimeout(()=>el.remove(),220)};
-  el.addEventListener("click",dismiss);
-  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();dismiss()}});
-  el.setAttribute("role","button");el.setAttribute("tabindex","0");
-  el.setAttribute("aria-label","Recompensas da expedição; toque para dispensar");
-  box.appendChild(el);
-  // .pk-toast começa com opacity:0 — precisa de .show (era o bug: lista invisível)
-  requestAnimationFrame(()=>el.classList.add("show"));
-  // Lista de recompensas fica mais tempo na tela que um toast comum
-  setTimeout(()=>{if(el.isConnected)dismiss()},12000);
+    :`<p class="dg-reward-empty">Nenhuma recompensa extra nesta expedição.</p>`;
+  const ov=document.createElement("div");
+  ov.id="DG_REWARD_MODAL";
+  ov.className="dg-reward-overlay";
+  ov.setAttribute("role","presentation");
+  ov.innerHTML=`<div class="dg-reward-modal" role="dialog" aria-modal="true" aria-labelledby="DG_REWARD_TITLE">
+    <h2 id="DG_REWARD_TITLE">${title||"🗺️ Expedição concluída"}</h2>
+    <p class="dg-reward-sub">Recompensas coletadas</p>
+    ${list}
+    <button type="button" class="b ok-b dg-reward-close" id="DG_REWARD_OK">OK</button>
+  </div>`;
+  const close=()=>closeDungeonRewardModal();
+  ov.addEventListener("click",e=>{if(e.target===ov)close()});
+  document.body.appendChild(ov);
+  const ok=document.getElementById("DG_REWARD_OK");
+  if(ok){ok.onclick=close;ok.focus()}
 }
+// Fecha o modal de recompensas com Escape (junto de outros modais do jogo)
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDungeonRewardModal()});
+
 function collect(i,keepUi=false,skipConfirm=false){
   const e=S.ex[i];if(!e||Date.now()<e.end)return;
   processDungeonLoot(e,e.end);
