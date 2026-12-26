@@ -193,6 +193,18 @@ function send(k){
   SEL[k]=[];dm(`🗺️ Expedição enviada para ${g[0]}!`);render();dgui();saveNow();
 }
 
+
+// v2.37: card flutuante estruturado com as recompensas da expedição
+function dungeonRewardToast(rows){
+  let box=document.getElementById("PK_TOAST_CONTAINER");
+  if(!box){box=document.createElement("div");box.id="PK_TOAST_CONTAINER";document.body.appendChild(box)}
+  const el=document.createElement("div");el.className="pk-toast dg-reward-toast";
+  el.innerHTML=`<h4>🗺️ Expedição concluída</h4><ul>${rows.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join("")}</ul>`;
+  const dismiss=()=>box.replaceChildren();
+  el.addEventListener("click",dismiss);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")dismiss()});
+  el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-label","Recompensas da expedição; toque para dispensar");
+  box.appendChild(el);
+}
 function collect(i,keepUi=false,skipConfirm=false){
   const e=S.ex[i];if(!e||Date.now()<e.end)return;
   processDungeonLoot(e,e.end);
@@ -200,17 +212,18 @@ function collect(i,keepUi=false,skipConfirm=false){
   const eggCount=(e.eggLoot||[]).length,freeParty=Math.max(0,6-(S.party||[]).length),lostEggs=Math.max(0,eggCount-freeParty),freeBox=Math.max(0,(S.boxCap||100)-(S.box||[]).length);
   if((e.ms||[]).length>freeBox)return dm(`📦 Box sem espaço para o time: libere ${(e.ms||[]).length-freeBox} espaço(s) na Box antes de coletar as recompensas.`);
   if(lostEggs>0&&!skipConfirm&&!confirm(`⚠️ Party cheia! Ao confirmar a coleta com a Party cheia, ${lostEggs===1?"o ovo coletado será perdido":`${lostEggs} ovos coletados serão perdidos`}. Deseja coletar mesmo assim?`))return;
-  const g=DGS[e.k]||DGS[0],df=g[2],m=e.du/60,teamSize=Math.max(1,Number(e.teamSize)||e.ms.length||1),xp=Math.round((25+m*45)*(1+df*.65)*(1+(1-teamSize/6)*.65)*DUNGEON_XP_MULT*Math.pow(1.65,m/2)),coins=Math.max(0,Math.floor(Number(e.coinsCredited)||0)),t=[`🪙 ${coins} moedas coletadas durante a expedição`];
-  S.co=(S.co||0)+coins;Object.keys(e.loot||{}).forEach(id=>{if(IT[id]){const qty=Math.max(0,Math.floor(Number(e.loot[id])||0));S.inv[id]=(S.inv[id]||0)+qty;t.push(`${IT[id][0]} ×${qty}`)}});
-  (e.eggLoot||[]).forEach((x,j)=>{t.push(j<freeParty?`🥚 Ovo ${RN[x.r]} · ${N[x.d-1]}`:`🥚 Ovo ${RN[x.r]} · ${N[x.d-1]} — perdido (Party cheia)`)})
-  t.push(`+${xp} XP`);
+  const g=DGS[e.k]||DGS[0],df=g[2],m=e.du/60,teamSize=Math.max(1,Number(e.teamSize)||e.ms.length||1),xp=Math.round((25+m*45)*(1+df*.65)*(1+(1-teamSize/6)*.65)*DUNGEON_XP_MULT*Math.pow(1.65,m/2)),coins=Math.max(0,Math.floor(Number(e.coinsCredited)||0)),t=[],rw=[];
+  S.co=(S.co||0)+coins;rw.push(["🪙",`${coins.toLocaleString("pt-BR")} moedas`]);
+  Object.keys(e.loot||{}).forEach(id=>{if(IT[id]){const qty=Math.max(0,Math.floor(Number(e.loot[id])||0));S.inv[id]=(S.inv[id]||0)+qty;rw.push(["🎒",`${IT[id][0]} ×${qty}`])}});
+  (e.eggLoot||[]).forEach((x,j)=>{rw.push(j<freeParty?["🥚",`Ovo ${RN[x.r]} · ${N[x.d-1]}`]:["❌",`Ovo ${RN[x.r]} · ${N[x.d-1]} (perdido — Party cheia)`])});
+  rw.push(["⚡",`+${xp.toLocaleString("pt-BR")} XP para o time`]);
   (e.eggLoot||[]).forEach((x,j)=>{if(j<freeParty){S.party.push({t:"egg",src:"dungeon",d:x.d,r:x.r,need:NEED[x.r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0});grantDuelCard(S.party[S.party.length-1])}});
   e.ms.forEach(c=>{
     let monXp=xp;if(c.it&&IT[c.it]&&IT[c.it][2]==="dx"){monXp=Math.round(xp*(1+IT[c.it][3]/100));c.it=0}
-    const x=gain(c,monXp);if(x)t.push(x);if(!addToBox(c))toast(`📦 Box cheia; ${N[c.d-1]} não retornou da expedição.`,"err");
+    const x=gain(c,monXp);if(x)rw.push(["⬆️",x]);if(!addToBox(c))toast(`📦 Box cheia; ${N[c.d-1]} não retornou da expedição.`,"err");
   });
   gainTrainerXp(Math.round((15+m*25)*df));S.st.dn++;S.st.dm+=(e.sec??e.du)/60;S.ex.splice(i,1);
-  dm("Expedição concluída: "+t.join(" · "));if(!keepUi){render();dgui()}saveNow();
+  dm("Expedição concluída!");dungeonRewardToast(rw);if(!keepUi){render();dgui()}saveNow();
 }
 
 function collectAll(){

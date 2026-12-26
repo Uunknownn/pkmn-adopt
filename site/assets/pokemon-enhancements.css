@@ -216,3 +216,10 @@ nav{gap:5px;margin-bottom:12px}
 
 /* v2.36: Laboratório — ovos 40% maiores */
 #L .egg{width:64.4px;height:84px}
+
+/* v2.37: card flutuante de recompensas da Dungeon */
+.dg-reward-toast{background:var(--card);color:var(--tx);border:2px solid #f59e0b;border-left-width:5px;border-radius:12px;padding:10px 14px;box-shadow:0 10px 26px #00000047;min-width:230px;max-width:330px;cursor:pointer}
+.dg-reward-toast h4{margin:0 0 6px;font-size:13px;color:#f59e0b;letter-spacing:.4px;text-transform:uppercase}
+.dg-reward-toast ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.dg-reward-toast li{display:flex;gap:7px;align-items:baseline;font-size:13px;font-weight:700;line-height:1.3}
+.dg-reward-toast li span:first-child{flex:0 0 auto}

@@ -114,7 +114,7 @@ function gardenProcess(now=Date.now()){
     const seconds=Math.min(604800,Math.floor(Math.max(0,now-jar.lastProduceAt)/1000));if(seconds<=0)return;
     const chance=Math.min(1,(GARDEN_BERRY_CHANCE[jar.berryId]||.01)*1.6*(jar.fertilized?GARDEN_BOOST_SPEED:1)),lifeCost=jar.fertilized?GARDEN_BOOST_LIFE_COST:1;
     const wetSeconds=Math.min(seconds,Math.max(0,Math.floor((waterEmptyAt-jar.lastProduceAt)/1000)));
-    if(jar.seedReady)for(let i=0;i<wetSeconds;i++)if(Math.random()<chance){g.basket[jar.berryId]=(Number(g.basket[jar.berryId])||0)+1;jar.produced=(jar.produced||0)+1;jar.berriesSinceSeed++;jar.lifeUsed=Math.round((Number(jar.lifeUsed)+lifeCost)*1e6)/1e6;changed=true;if(jar.lifeUsed>=jar.lifespan-1e-6){jar.seedReady=false;break}}
+    if(jar.seedReady)for(let i=0;i<wetSeconds;i++)if(Math.random()<chance){const dbl=Date.now()<(Number(S.gardenDoubleExp)||0);g.basket[jar.berryId]=(Number(g.basket[jar.berryId])||0)+1+(dbl?1:0);jar.produced=(jar.produced||0)+1+(dbl?1:0);jar.berriesSinceSeed++;jar.lifeUsed=Math.round((Number(jar.lifeUsed)+lifeCost)*1e6)/1e6;changed=true;if(jar.lifeUsed>=jar.lifespan-1e-6){jar.seedReady=false;break}}
     jar.lastProduceAt+=seconds*1000;
   });
   g.jars.forEach((jar,i)=>{if(jar&&gardenJarDead(jar)){g.jars[i]=null;changed=true}});

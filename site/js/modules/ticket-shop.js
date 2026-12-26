@@ -21,6 +21,36 @@ const TICKET_PACKS = [
 
 const TICKET_SHOP_CATALOG = [
   {
+    id: "magic_harvest_1",
+    badge: "JARDIM",
+    badgeBg: "#16a34a",
+    borderColor: "#16a34a",
+    icon: "🌾",
+    title: "Colheita Mágica I",
+    desc: "Durante <b>12 horas</b>, todas as plantas do Jardim produzem <b>Berry em dobro</b>. Comprar novamente acumula o tempo restante.",
+    tickets: 10,
+    grant: () => {
+      const now = Date.now();
+      S.gardenDoubleExp = Math.max(now, Number(S.gardenDoubleExp) || 0) + 12 * 60 * 60 * 1000;
+      return "🌾 Colheita Mágica I ativa! Todas as plantas do Jardim produzem Berry em dobro por 12 horas.";
+    }
+  },
+  {
+    id: "magic_harvest_2",
+    badge: "JARDIM",
+    badgeBg: "#15803d",
+    borderColor: "#16a34a",
+    icon: "🌾✨",
+    title: "Colheita Mágica II",
+    desc: "Durante <b>36 horas</b>, todas as plantas do Jardim produzem <b>Berry em dobro</b>. Comprar novamente acumula o tempo restante.",
+    tickets: 20,
+    grant: () => {
+      const now = Date.now();
+      S.gardenDoubleExp = Math.max(now, Number(S.gardenDoubleExp) || 0) + 36 * 60 * 60 * 1000;
+      return "🌾✨ Colheita Mágica II ativa! Todas as plantas do Jardim produzem Berry em dobro por 36 horas.";
+    }
+  },
+  {
     id: "exploder_1",
     badge: "OVOS",
     badgeBg: "#a855f7",

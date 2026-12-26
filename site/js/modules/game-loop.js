@@ -37,6 +37,7 @@ else{
 setInterval(()=>{
   const now=Date.now();
   if(S.eggExploderExp&&now>=S.eggExploderExp){S.eggExploderExp=0;toast("\ud83d\udca5 O efeito do Egg Exploder terminou.");save()}
+  if(S.gardenDoubleExp&&now>=S.gardenDoubleExp){S.gardenDoubleExp=0;toast("🌾 A Colheita Mágica terminou.");save()}
   else if(S.eggExploderExp>now){
     let hx=0;
     (S.party||[]).forEach((c,i)=>{if(c&&c.t==="egg"){S.party[i]=born(c);hx++}});
