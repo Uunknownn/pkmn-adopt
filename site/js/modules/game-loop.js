@@ -34,8 +34,23 @@ else{
     processPartyMinutes(offlineTicks,true);
   }
 }
+// v2.39: bloco de timers dos buffs ativos no topo
+function renderBuffTimers(){
+  const el=$("BUFF_TIMERS");if(!el)return;
+  const now=Date.now(),items=[];
+  if(Number(S.bu)>now)items.push(["✨","Boost de Raridade",S.bu]);
+  if(Number(S.gardenDoubleExp)>now)items.push(["🌾","Colheita Mágica",S.gardenDoubleExp]);
+  if(Number(S.eggExploderExp)>now)items.push(["💥","Egg Exploder",S.eggExploderExp]);
+  if(Number(S.enMaxExp)>now)items.push(["⚡",`Energia Máx. +${S.enMaxBonus||0}`,S.enMaxExp]);
+  if(Number(S.cpExp)>now)items.push(["🥤","Coke Pop",S.cpExp]);
+  if(Number(S.txpBoostExp)>now)items.push(["📈","XP Treinador 2×",S.txpBoostExp]);
+  if(!items.length){el.hidden=true;el.innerHTML="";return}
+  el.hidden=false;el.innerHTML=items.map(([ic,name,exp])=>`<span class="buff-chip">${ic} <b>${name}</b> <small>${fmt(exp-now)}</small></span>`).join("");
+}
+renderBuffTimers();
 setInterval(()=>{
   const now=Date.now();
+  renderBuffTimers();
   if(S.eggExploderExp&&now>=S.eggExploderExp){S.eggExploderExp=0;toast("\ud83d\udca5 O efeito do Egg Exploder terminou.");save()}
   if(S.gardenDoubleExp&&now>=S.gardenDoubleExp){S.gardenDoubleExp=0;toast("🌾 A Colheita Mágica terminou.");save()}
   else if(S.eggExploderExp>now){

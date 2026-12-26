@@ -49,7 +49,7 @@ function brPairFemaleOpts(sel,maleMon){
   return'<option value="">— Escolher Fêmea (♀) mesma espécie —</option>'+a.map(([v,c])=>`<option value="${v}"${v==sel?" selected":""}>${dexLabel(c)} ${v[0]=="p"?"Party":"Box"} · ${c.fey?"Galaxy ":""}${c.s?"✨ ":""}${N[c.d-1]} (♀) Nv ${c.lv}${brItemTxt(c)}${(isMega(c.d)||isSpecial(c.d))?` → Ovo: ${N[breedEggSpecies(c.d)-1]}`:""}</option>`).join("");
 }
 function rollBreedWaitMs(spId){
-  const ranges=[[60,120],[121,240],[241,480],[481,720],[721,1200],[1201,1800]];
+  const ranges=[[60,120],[121,240],[241,480],[481,720],[3600,5400],[5400,7200]]; // v2.39: Lendário (1h–1h30) e Mega (1h30–2h) demoram consideravelmente mais
   const rank=Math.max(0,Math.min(5,Number(rarityOf(spId))||0));
   const [minSec,maxSec]=ranges[rank];
   return 2*(minSec+Math.floor(Math.random()*(maxSec-minSec+1)))*1000;
@@ -216,7 +216,7 @@ function donateBreedingEggAt(i){
   // Seeds ordenadas da pior para a melhor Berry; melhores seeds são raras e ovos mais raros puxam a chance para cima.
   const seedIds=["bs1","bs2","bs3","bs4","bs5","bs6","bs7","bs8","bs9","bs10","bs11","bs12"].filter(id=>IT[id]?.[2]==="seed");
   if(!seedIds.length)return;
-  const eggRarity=Math.max(0,Math.min(5,Math.floor(Number(egg.r)||0))),decay=[.35,.36,.37,.55,.65,.70][eggRarity]; // v1.38: Épico, Lendário e Mega têm chance bem maior de seeds avançadas
+  const eggRarity=Math.max(0,Math.min(5,Math.floor(Number(egg.r)||0))),decay=[.35,.36,.37,.55,.85,.95][eggRarity]; // v2.39: doação de ovos Lendário/Mega tem chance muito maior de seeds avançadas
   const weights=seedIds.map((_,k)=>Math.pow(decay,k)),totalWeight=weights.reduce((a,b)=>a+b,0);
   const amount=1;
   const received=[];

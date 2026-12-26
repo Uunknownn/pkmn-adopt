@@ -141,7 +141,8 @@ function dungeonRollItemEvent(e,index,cfg){
         if(picked)id=picked;
       }
     }
-    if(IT[id]&&IT[id][2]==="c"&&Math.random()>=.10)return false;
+    {const ty=IT[id]?IT[id][2]:"";if((ty==="v"||ty==="b")&&Math.random()>=.3)return false} // v2.39: itens de revelação e de raridade de ovos do Laboratório caem bem menos
+        if(IT[id]&&IT[id][2]==="c"&&Math.random()>=.10)return false;
     if(IT[id]&&IT[id][2]==="en"&&Math.random()<.20)return false;
     return dungeonAddItem(e,id,1);
   }
