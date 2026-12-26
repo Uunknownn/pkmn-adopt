@@ -141,7 +141,7 @@ function renderLab(){
     if(e.a)return`<div class="card empty">Adotado</div>`;
     const rev=e.rv||allVis;
     let info="<small>Ovo Misterioso</small>";
-    if(rev)info=`<small style="color:${RC[e.r]}"><b>${N[e.d-1]}</b>${ownDot(ownedLab.has(isMega(e.d)?MEGA_BASE[e.d]:e.d))} · ${RN[e.r]}</small>${tyi(e.d)}`;
+    if(rev)info=`<small style="color:${RC[e.r]}"><b>${N[e.d-1]}</b>${ownDot(ownedLab.has(isMega(e.d)?MEGA_BASE[e.d]:e.d),isMega(e.d)?MEGA_BASE[e.d]:e.d)} · ${RN[e.r]}</small>${tyi(e.d)}`;
     else{
       const parts=[];
       if(showRa)parts.push(`<small style="color:${RC[e.r]}"><b>${RN[e.r]}</b></small>`);

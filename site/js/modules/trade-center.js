@@ -70,7 +70,20 @@ function ownedSpecies(excludeMon){
   allMonObjs().forEach(c=>{if(c&&c.t=="mon"&&c!==excludeMon)s.add(isMega(c.d)?MEGA_BASE[c.d]:c.d)});
   return s;
 }
-const ownDot=has=>`<span class="own-dot ${has?"yes":"no"}" title="${has?"Já registrado":"Novo na Pokédex"}"></span>`;
+// v2.36: bolinha vermelha apenas quando possui a espécie E todas as suas evoluções (incluindo Megas, se houver)
+function speciesFamilyComplete(d){
+  if(!d)return false;
+  const own=ownedSpeciesSet(),seen=new Set(),stack=[(typeof isMega==="function"&&isMega(d))?MEGA_BASE[d]:d];
+  while(stack.length){
+    const x=stack.pop();
+    if(seen.has(x))continue;seen.add(x);
+    if(!own.has(x))return false;
+    (evl(x)||[]).forEach(([t])=>stack.push(t));
+    (MEGA_BY_BASE[x]||[]).forEach(m=>stack.push(m));
+  }
+  return true;
+}
+const ownDot=(has,sp)=>{const ok=has&&(!sp||speciesFamilyComplete(sp));return `<span class="own-dot ${ok?"yes":"no"}" title="${ok?"Família completa na Pokédex":has?"Registrado — evoluções incompletas":"Novo na Pokédex"}"></span>`};
 
 function maxTradeSlots(){return 3+(S.trExtra||0)}
 function nextTradeSlotCost(){
