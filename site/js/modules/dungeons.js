@@ -195,16 +195,30 @@ function send(k){
 }
 
 
-// v2.37: card flutuante estruturado com as recompensas da expedição
-function dungeonRewardToast(rows){
+// v2.37 / v2.36: card flutuante estruturado com as recompensas da expedição
+function dungeonRewardToast(rows,title){
+  if(S&&S.thm&&S.thm.hideToasts)return;
   let box=document.getElementById("PK_TOAST_CONTAINER");
   if(!box){box=document.createElement("div");box.id="PK_TOAST_CONTAINER";document.body.appendChild(box)}
-  const el=document.createElement("div");el.className="pk-toast dg-reward-toast";
-  el.innerHTML=`<h4>🗺️ Expedição concluída</h4><ul>${rows.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join("")}</ul>`;
-  const dismiss=()=>box.replaceChildren();
-  el.addEventListener("click",dismiss);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")dismiss()});
-  el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-label","Recompensas da expedição; toque para dispensar");
+  // Remove toasts simples anteriores para não competir com a lista de recompensas
+  [...box.querySelectorAll(".pk-toast:not(.dg-reward-toast)")].forEach(n=>n.remove());
+  const el=document.createElement("div");
+  el.className="pk-toast dg-reward-toast";
+  const items=(rows||[]).filter(r=>r&&r[1]);
+  const list=items.length
+    ?`<ul class="dg-reward-list">${items.map(([icon,label])=>`<li><span class="dg-reward-icon" aria-hidden="true">${icon}</span><span class="dg-reward-label">${label}</span></li>`).join("")}</ul>`
+    :`<p class="dg-reward-empty">Nenhuma recompensa extra.</p>`;
+  el.innerHTML=`<h4>${title||"🗺️ Expedição concluída"}</h4>${list}<small class="dg-reward-hint">Toque para dispensar</small>`;
+  const dismiss=()=>{el.classList.remove("show");setTimeout(()=>el.remove(),220)};
+  el.addEventListener("click",dismiss);
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();dismiss()}});
+  el.setAttribute("role","button");el.setAttribute("tabindex","0");
+  el.setAttribute("aria-label","Recompensas da expedição; toque para dispensar");
   box.appendChild(el);
+  // .pk-toast começa com opacity:0 — precisa de .show (era o bug: lista invisível)
+  requestAnimationFrame(()=>el.classList.add("show"));
+  // Lista de recompensas fica mais tempo na tela que um toast comum
+  setTimeout(()=>{if(el.isConnected)dismiss()},12000);
 }
 function collect(i,keepUi=false,skipConfirm=false){
   const e=S.ex[i];if(!e||Date.now()<e.end)return;
@@ -215,7 +229,7 @@ function collect(i,keepUi=false,skipConfirm=false){
   if(lostEggs>0&&!skipConfirm&&!confirm(`⚠️ Party cheia! Ao confirmar a coleta com a Party cheia, ${lostEggs===1?"o ovo coletado será perdido":`${lostEggs} ovos coletados serão perdidos`}. Deseja coletar mesmo assim?`))return;
   const g=DGS[e.k]||DGS[0],df=g[2],m=e.du/60,teamSize=Math.max(1,Number(e.teamSize)||e.ms.length||1),xp=Math.round((25+m*45)*(1+df*.65)*(1+(1-teamSize/6)*.65)*DUNGEON_XP_MULT*Math.pow(1.65,m/2)),coins=Math.max(0,Math.floor(Number(e.coinsCredited)||0)),t=[],rw=[];
   S.co=(S.co||0)+coins;rw.push(["🪙",`${coins.toLocaleString("pt-BR")} moedas`]);
-  Object.keys(e.loot||{}).forEach(id=>{if(IT[id]){const qty=Math.max(0,Math.floor(Number(e.loot[id])||0));S.inv[id]=(S.inv[id]||0)+qty;rw.push(["🎒",`${IT[id][0]} ×${qty}`])}});
+  Object.keys(e.loot||{}).forEach(id=>{if(IT[id]){const qty=Math.max(0,Math.floor(Number(e.loot[id])||0));if(!qty)return;S.inv[id]=(S.inv[id]||0)+qty;rw.push(["🎒",`${IT[id][0]} ×${qty}`])}});
   (e.eggLoot||[]).forEach((x,j)=>{rw.push(j<freeParty?["🥚",`Ovo ${RN[x.r]} · ${N[x.d-1]}`]:["❌",`Ovo ${RN[x.r]} · ${N[x.d-1]} (perdido — Party cheia)`])});
   rw.push(["⚡",`+${xp.toLocaleString("pt-BR")} XP para o time`]);
   (e.eggLoot||[]).forEach((x,j)=>{if(j<freeParty){S.party.push({t:"egg",src:"dungeon",d:x.d,r:x.r,need:NEED[x.r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0});grantDuelCard(S.party[S.party.length-1])}});
@@ -224,7 +238,11 @@ function collect(i,keepUi=false,skipConfirm=false){
     const x=gain(c,monXp);if(x)rw.push(["⬆️",x]);if(!addToBox(c))toast(`📦 Box cheia; ${N[c.d-1]} não retornou da expedição.`,"err");
   });
   gainTrainerXp(Math.round((15+m*25)*df));S.st.dn++;S.st.dm+=(e.sec??e.du)/60;S.ex.splice(i,1);
-  dm("Expedição concluída!");dungeonRewardToast(rw);if(!keepUi){render();dgui()}saveNow();
+  // Só o card estruturado (sem toast texto genérico por cima)
+  if($("DM"))$("DM").textContent=`Expedição concluída: ${g[0]}`;
+  dungeonRewardToast(rw,`🗺️ ${g[0]} — concluída`);
+  if(!keepUi){render();dgui()}
+  saveNow();
 }
 
 function collectAll(){
