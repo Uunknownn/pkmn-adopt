@@ -59,7 +59,7 @@ function openEvolveModal(w,i){
   const items=rows.map(r=>{
     const owned=ownsPokemonSpecies(r.t,c),cls=owned?"dn-b":"ok-b";
     let dis,label;
-    if(r.mega){const req=megaRequiredItem(r.t),hasReq=(S.inv[req]||0)>0;dis=!hasReq;label=hasReq?"Evoluir (Usa Mega Stone)":"Requer Mega Stone"}
+    if(r.mega){const notFinal=megaBlockedByEvolution(c),req=megaRequiredItem(r.t),hasReq=(S.inv[req]||0)>0;dis=notFinal||!hasReq;label=notFinal?"Requer forma final":hasReq?`Evoluir ${megaItemIcon(req)} Mega Stone`:`Requer ${megaItemIcon(req)} Mega Stone`}
     else{dis=c.lv<r.l;label=c.lv>=r.l?"✨ Evoluir":"Requer nível "+r.l}
     return`<div class="ev-modal-item" style="margin-left:${(r.depth-1)*14}px;border-color:${owned?"#dc2626":"#16a34a"}">
       <img class="ev-modal-sprite" loading="lazy" src="${creatureSpriteUrl({d:r.t,s:c.s||0,fey:c.fey||0})}" alt="" onerror="fallbackCreatureSprite(this,${r.t},${c.s?1:0})">
