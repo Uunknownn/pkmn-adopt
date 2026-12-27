@@ -40,14 +40,22 @@ function mon(c,i,w){
 const BOX_COLLATOR=new Intl.Collator("pt-BR");
 const boxRarityValue=c=>c&&c.t==="mon"&&isMega(c.d)?5:Math.max(0,Math.floor(Number(c&&c.r)||0));
 
+// v2.49: Mega herda a posicao da forma base (aparece logo a direita dela)
+const boxDexKey=d=>!d?9999:isMega(d)?(MEGA_BASE[d]||9999):d;
+// v2.49: especies realmente possuidas (Party + Box)
+const boxOwnedDexIds=()=>{const s=new Set();[...(S.party||[]),...(S.box||[])].forEach(c=>{if(c&&c.t==="mon")s.add(c.d)});return s};
+// v2.49: proximas formas possiveis (evolucoes por nivel/especiais)
+const boxEvoTargets=d=>(EV[d]||[]).concat(EX[d]||[]).concat(SPECIAL_EVOLUTIONS[d]||[]).map(e=>Array.isArray(e)?e[0]:e);
 function sortBoxList(list,mode){
+  const lvKey=c=>!c||c.t==="egg"?9999:(c.lv||1);
   const mapped=list.map((c,i)=>({c,i}));
+  if(mode=="levelasc")return mapped.sort((a,b)=>lvKey(a.c)-lvKey(b.c)||(a.c.xp||0)-(b.c.xp||0)||boxDexKey(a.c.d)-boxDexKey(b.c.d)||a.i-b.i);
   if(mode=="level")return mapped.sort((a,b)=>(b.c.lv||1)-(a.c.lv||1)||(b.c.xp||0)-(a.c.xp||0)||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
   if(mode=="shiny")return mapped.sort((a,b)=>(b.c.s?1:0)-(a.c.s?1:0)||(a.c.d||9999)-(b.c.d||9999)||(b.c.lv||1)-(a.c.lv||1)||a.i-b.i);
   if(mode=="fey")return mapped.sort((a,b)=>(b.c.fey?1:0)-(a.c.fey?1:0)||(a.c.d||9999)-(b.c.d||9999)||(b.c.lv||1)-(a.c.lv||1)||a.i-b.i);
   if(mode=="alpha")return mapped.sort((a,b)=>BOX_COLLATOR.compare(N[a.c.d-1]||"",N[b.c.d-1]||"")||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
   if(mode=="rarity")return mapped.sort((a,b)=>boxRarityValue(b.c)-boxRarityValue(a.c)||(b.c.lv||1)-(a.c.lv||1)||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
-  return mapped.sort((a,b)=>(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
+  return mapped.sort((a,b)=>boxDexKey(a.c.d)-boxDexKey(b.c.d)||(isMega(a.c.d)?1:0)-(isMega(b.c.d)?1:0)||(a.c.d||9999)-(b.c.d||9999)||a.i-b.i);
 }
 
 function boxEgg(c,i){
@@ -79,11 +87,11 @@ function boxWatchMore(){
 }
 function renderBox(){
   if(!$("B").classList.contains("on"))return;
-  const q=($("BXQ")?.value||"").trim().toLowerCase(),f=$("BXF")?.value||"all",sMode=$("BXS")?.value||"dex",onlyDup=!!$("BX_DUP")?.checked,counts={};
+  const q=($("BXQ")?.value||"").trim().toLowerCase(),f=$("BXF")?.value||"all",sMode=$("BXS")?.value||"dex",onlyDup=!!$("BX_DUP")?.checked,counts={},evoOwn=f=="evo"?boxOwnedDexIds():null;
   if(onlyDup)[...S.party,...S.box].forEach(c=>{if(c&&c.t=="mon")counts[c.d]=(counts[c.d]||0)+1});
   const a=sortBoxList(S.box,sMode).filter(({c})=>{
     const name=(N[c.d-1]||"").toLowerCase(),num=String(c.d),rarity=boxRarityValue(c);
-    return(!q||name.includes(q)||num.includes(q.replace(/^#/,"")))&&(f=="all"||(f=="common"&&rarity==0)||(f=="uncommon"&&rarity==1)||(f=="rare"&&rarity==2)||(f=="epic"&&rarity==3)||(f=="legend"&&rarity==4)||(f=="mega"&&c.t==="mon"&&isMega(c.d))||(f=="shiny"&&c.s)||(f=="fey"&&c.fey))&&(!onlyDup||counts[c.d]>1)
+    return(!q||name.includes(q)||num.includes(q.replace(/^#/,"")))&&(f=="all"||(f=="common"&&rarity==0)||(f=="uncommon"&&rarity==1)||(f=="rare"&&rarity==2)||(f=="epic"&&rarity==3)||(f=="legend"&&rarity==4)||(f=="mega"&&c.t==="mon"&&isMega(c.d))||(f=="shiny"&&c.s)||(f=="fey"&&c.fey)||(f=="evo"&&c.t==="mon"&&boxEvoTargets(c.d).some(t=>!evoOwn.has(t))))&&(!onlyDup||counts[c.d]>1)
   });
   const boxKey=[q,f,sMode,onlyDup].join("|");if(boxKey!==BOX_KEY){BOX_KEY=boxKey;BOX_LIMIT=BOX_PAGE}
   const mi=S.box.findIndex(c=>c&&c.mn);
