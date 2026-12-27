@@ -42,10 +42,10 @@ const boxRarityValue=c=>c&&c.t==="mon"&&isMega(c.d)?5:Math.max(0,Math.floor(Numb
 
 // v2.49: Mega herda a posicao da forma base (aparece logo a direita dela)
 const boxDexKey=d=>!d?9999:isMega(d)?(MEGA_BASE[d]||9999):d;
-// v2.49: especies realmente possuidas (Party + Box)
-const boxOwnedDexIds=()=>{const s=new Set();[...(S.party||[]),...(S.box||[])].forEach(c=>{if(c&&c.t==="mon")s.add(c.d)});return s};
-// v2.49: proximas formas possiveis (evolucoes por nivel/especiais)
-const boxEvoTargets=d=>(EV[d]||[]).concat(EX[d]||[]).concat(SPECIAL_EVOLUTIONS[d]||[]).map(e=>Array.isArray(e)?e[0]:e);
+// v2.50: posse completa do treinador (Party, Box, expedicoes, trocas, criacao; Mega conta como forma base)
+const boxOwnedDexIds=()=>ownedSpecies();
+// v2.50: EV[d] e um par [forma, nivel] - o nivel NAO e uma especie; usa a mesma forma do evl()
+const boxEvoTargets=d=>[...(EV[d]?[EV[d]]:[]),...(EX[d]||[]),...(SPECIAL_EVOLUTIONS[d]||[])].map(e=>Array.isArray(e)?e[0]:e).filter(n=>Number.isInteger(n)&&n>0);
 function sortBoxList(list,mode){
   const lvKey=c=>!c||c.t==="egg"?9999:(c.lv||1);
   const mapped=list.map((c,i)=>({c,i}));
