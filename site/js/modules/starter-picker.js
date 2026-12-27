@@ -74,12 +74,7 @@ function processPartyXmSeconds(secs){
     const c=S.party[idx];
     if(!c||c.t!=="mon")continue;
     const itemType=c.it&&IT[c.it]?IT[c.it][2]:"",itemRate=itemType==="xm"?(IT[c.it][3]||0):itemType==="mk"?MARK_POKEMON_XPS:0;
-    let add=itemRate*secs;
-    if(c.mn){ // Main: +5 XP por minuto (1 XP a cada 12 s, contado em segundos inteiros)
-      const tot=(c.mxs||0)+secs;
-      add+=Math.floor(tot/12);
-      c.mxs=tot%12;
-    }
+    const add=itemRate*secs; // v2.54: apenas equipamentos (xm / Marca do Pokémon) concedem XP passivo; bônus do Main removido
     if(add>0){
       gain(c,add);
       changed=true;
@@ -141,14 +136,8 @@ function processPartyMinutes(ticks,silent=false){
       if(c.t=="egg"){
         // v1.19: ovos agora recebem 1 clique automático a cada 2s (processPartyEggTicks)
       }else{
-        if(catchup)continue; // v2.53: interação automática em catch-up não concede XP ao Pokémon/treinador nem consome Berries
-        let bx=0;
-        if(BERRY_SEL&&IT[BERRY_SEL]&&S.inv[BERRY_SEL]>0){bx=IT[BERRY_SEL][3];S.inv[BERRY_SEL]--;if(S.inv[BERRY_SEL]<=0)BERRY_SEL=""}
-        const txBonus=tb("tx")+trainerLevelBonus();
-        const autoXp=xb(c)+txBonus+bx;
-        gainTrainerXp(1);
-        const lvMsg=gain(c,autoXp);
-        if(lvMsg)leveled++;
+        if(catchup)continue; // v2.53: interação automática em catch-up não consome Berries
+        // v2.54: XP por minuto removido — Pokémon só ganham XP passivo com equipamento (xm/Marca) via processPartyXmSeconds
       }
     }
   }
