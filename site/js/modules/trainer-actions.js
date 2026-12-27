@@ -62,7 +62,7 @@ function openEvolveModal(w,i){
     if(r.mega){
       const notFinal=megaBlockedByEvolution(c),req=megaRequiredItem(r.t),hasReq=(S.inv[req]||0)>0,stoneName=IT[req]?IT[req][0]:"Mega Stone";
       dis=notFinal||!hasReq;
-      label=notFinal?"Requer forma final":hasReq?`Evoluir (${megaItemIcon(req)} ${stoneName})`:`Requer ${megaItemIcon(req)} ${stoneName}`;
+      label=!notFinal&&hasReq?`Evoluir (${megaItemIcon(req)} ${stoneName})`:`Requer ${megaItemIcon(req)} ${stoneName}`; // v2.47: sem "Requer forma final": mostra o item necessário (ícone à esquerda do nome)
     }else{
       // Só a próxima etapa (direta a partir da forma atual) pode ser evoluíida.
       // Etapas seguintes ficam bloqueadas até evoluir a anterior (ex.: Charmander → Charmeleon antes de Charizard).
