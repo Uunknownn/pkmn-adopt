@@ -68,6 +68,7 @@ function recoverEnergySeconds(secs){
 
 function processPartyXmSeconds(secs){
   if(secs<=0||!S.party||!S.party.length)return false;
+  if(secs>120)return false; // v2.53: correção — XP passivo (xm/Marca) não acumula em rajadas de catch-up offline/aba em segundo plano
   let changed=false;
   for(let idx=0;idx<S.party.length;idx++){
     const c=S.party[idx];
@@ -131,7 +132,7 @@ function processPartyEggTicks(ticks,silent=false){
 
 function processPartyMinutes(ticks,silent=false){
   if(ticks<=0||!S.party||!S.party.length)return;
-  const onPartyTab=$("P")&&$("P").classList.contains("on");
+  const onPartyTab=$("P")&&$("P").classList.contains("on"),catchup=!!silent; // v2.53
   let hatched=0,leveled=0;
   for(let t=0;t<ticks;t++){
     for(let idx=0;idx<S.party.length;idx++){
@@ -140,6 +141,7 @@ function processPartyMinutes(ticks,silent=false){
       if(c.t=="egg"){
         // v1.19: ovos agora recebem 1 clique automático a cada 2s (processPartyEggTicks)
       }else{
+        if(catchup)continue; // v2.53: interação automática em catch-up não concede XP ao Pokémon/treinador nem consome Berries
         let bx=0;
         if(BERRY_SEL&&IT[BERRY_SEL]&&S.inv[BERRY_SEL]>0){bx=IT[BERRY_SEL][3];S.inv[BERRY_SEL]--;if(S.inv[BERRY_SEL]<=0)BERRY_SEL=""}
         const txBonus=tb("tx")+trainerLevelBonus();
