@@ -69,7 +69,7 @@ function openEvolveModal(w,i){
       const isNextStep=r.from===c.d;
       if(!isNextStep){
         dis=true;
-        label=`Requer ${N[r.from-1]||"forma anterior"}`;
+        label=r.l>0?"Requer nível "+r.l:"Requer evolução anterior"; // v2.46: mostra o nível exigido em vez do nome da forma anterior
       }else if(c.lv<r.l){
         dis=true;
         label="Requer nível "+r.l;
