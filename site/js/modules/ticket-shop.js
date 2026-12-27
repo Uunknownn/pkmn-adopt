@@ -446,8 +446,8 @@ const TICKET_SHOP_CATALOG = [
     borderColor: "#f97316",
     icon: "⚔️",
     title: "Battle Booster I",
-    desc: "<b>Equipamento do Treinador</b>: enquanto equipado, seus Pokémon ganham <b>+50%</b> de XP e recompensas (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer batalhas na aba <b>Explorar</b>.",
-    tickets: 20,
+    desc: "<b>Equipamento do Treinador</b>: enquanto equipado, seus Pokémon ganham <b>+100%</b> de XP e recompensas (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer batalhas na aba <b>Explorar</b>.",
+    tickets: 30,
     owned: () => (S.inv.bb1 || 0) > 0 || (S.eq && S.eq[0] === "bb1"),
     grant: () => {
       S.inv.bb1 = (S.inv.bb1 || 0) + 1;
@@ -461,8 +461,8 @@ const TICKET_SHOP_CATALOG = [
     borderColor: "#ef4444",
     icon: "🔥",
     title: "Battle Booster II",
-    desc: "<b>Equipamento do Treinador</b>: enquanto equipado, seus Pokémon ganham <b>+100%</b> de XP e recompensas (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer batalhas na aba <b>Explorar</b>.",
-    tickets: 30,
+    desc: "<b>Equipamento do Treinador</b>: enquanto equipado, seus Pokémon ganham <b>+200%</b> de XP e recompensas (🪙 Moedas, Berries e 🧊 Cubos de Açúcar) ao vencer batalhas na aba <b>Explorar</b>.",
+    tickets: 50,
     owned: () => (S.inv.bb2 || 0) > 0 || (S.eq && S.eq[0] === "bb2"),
     grant: () => {
       S.inv.bb2 = (S.inv.bb2 || 0) + 1;

@@ -28,8 +28,8 @@ ITEM_CATALOG_DATA.descriptionTemplates.sg="Use para potencializar Sucos de Fruta
 ITEM_CATALOG_DATA.descriptionTemplates.fj="+# XP adicional ao treinar";
 
 // v1.34: Battle Booster I/II (Ticket Shop) — equipamentos do Treinador que aumentam XP e recompensas dos Pokémon nas batalhas do Explorar.
-if(!ITEM_CATALOG_DATA.items.bb1)ITEM_CATALOG_DATA.items.bb1={name:"Battle Booster I",price:0,type:"bb",value:50,storeFlag:1,sellPrice:1};
-if(!ITEM_CATALOG_DATA.items.bb2)ITEM_CATALOG_DATA.items.bb2={name:"Battle Booster II",price:0,type:"bb",value:100,storeFlag:1,sellPrice:1};
+if(!ITEM_CATALOG_DATA.items.bb1)ITEM_CATALOG_DATA.items.bb1={name:"Battle Booster I",price:0,type:"bb",value:100,storeFlag:1,sellPrice:1};
+if(!ITEM_CATALOG_DATA.items.bb2)ITEM_CATALOG_DATA.items.bb2={name:"Battle Booster II",price:0,type:"bb",value:200,storeFlag:1,sellPrice:1};
 ITEM_CATALOG_DATA.typeDescriptions.bb="equipamento do treinador: XP e recompensas de batalha no Explorar";
 // v1.64: Coke Pop (Ticket Shop) — item premium de energia: restaura tudo e define máximo 200 por 1 hora
 if(!ITEM_CATALOG_DATA.items.cp1)ITEM_CATALOG_DATA.items.cp1={name:"Coke Pop",price:0,type:"cp",value:100,storeFlag:1,sellPrice:1,sprite:"assets/items/coke-pop.png"};
