@@ -61,6 +61,7 @@ function playCoinflip(){
       apostarUi();
       return;
     }
+    if(typeof questGamePlayed==="function")questGamePlayed();
     const resultSide = Math.random() < 0.5 ? "cara" : "coroa";
     const won = (resultSide === CF_SIDE);
     if(won){
@@ -83,6 +84,7 @@ function startSequencer(){
   if(SEQ_ACTIVE)return;
   if((S.co||0)<100)return toast("Você precisa de 100 moedas para iniciar o Sequencer.");
   S.co-=100;
+  if(typeof questGamePlayed==="function")questGamePlayed();
   SEQ_ACTIVE=true;SEQ_PHASE="show";SEQ_PATTERN=[Math.floor(Math.random()*9)];SEQ_INPUT=[];
   SEQ_LEVEL=1;SEQ_PRIZE=5;SEQ_COMPLETED=0;SEQ_LIT=-1;
   SEQ_RUN_ID++;

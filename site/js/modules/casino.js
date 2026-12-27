@@ -113,6 +113,7 @@ function csSpin(){
   if((S.cc||0)<bet)return toast("Cassino Coins insuficientes. Compre mais para jogar!");
   const res=[csRoll(),csRoll(),csRoll()],mult=csMult(res),win=Math.round(bet*mult);
   S.cc-=bet;CS_PRE=S.cc;S.cc+=win;saveNow();
+  if(typeof questGamePlayed==="function")questGamePlayed();
   CS_BUSY=true;CS_LAST=null;apostarUi();
   const stopped=[false,false,false];
   const iv=setInterval(()=>{for(let i=0;i<3;i++)if(!stopped[i]){CS_REELS[i]=csRoll();const el=$("CS_R"+i);if(el)el.textContent=CS_REELS[i]}},70);

@@ -5,7 +5,7 @@ const QUEST_DEFS=[
   {id:"egg",icon:"🔥",label:"Aquecer Ovos",target:250,reward:10000,desc:"Aqueça ovos na Party 250 vezes."},
   {id:"water",icon:"💧",label:"Irrigar o Jardim",target:100,reward:4000,desc:"Irrigue jarros no Jardim 100 vezes."},
   {id:"explore",icon:"🧭",label:"Explorar Áreas",target:100,reward:5000,desc:"Inicie encontros na aba Explorar 100 vezes."},
-  {id:"casino",icon:"🎰",label:"Testar a Sorte",target:50,reward:2000,desc:"Gire o caça-níquel nos Games 50 vezes."},
+  {id:"casino",icon:"🎰",label:"Testar a Sorte",target:50,reward:2000,desc:"Jogue qualquer mini-game da aba Games 50 vezes."},
   {id:"special",icon:"🏆",label:"Missão Especial",special:true,desc:"Conclua todas as missões diárias de hoje."}
 ];
 const QUEST_SPECIAL_REWARD_TICKETS=10;
@@ -15,7 +15,7 @@ const QUEST_HOURLY_DEFS=[
   {id:"egg",icon:"🔥",label:"Aquecer Ovos",target:50,reward:1000,desc:"Aqueça ovos na Party 50 vezes."},
   {id:"water",icon:"💧",label:"Irrigar o Jardim",target:20,reward:400,desc:"Irrigue jarros no Jardim 20 vezes."},
   {id:"explore",icon:"🧭",label:"Explorar Áreas",target:20,reward:500,desc:"Inicie encontros na aba Explorar 20 vezes."},
-  {id:"casino",icon:"🎰",label:"Testar a Sorte",target:10,reward:200,desc:"Gire o caça-níquel nos Games 10 vezes."},
+  {id:"casino",icon:"🎰",label:"Testar a Sorte",target:10,reward:200,desc:"Jogue qualquer mini-game da aba Games 10 vezes."},
   {id:"special",icon:"⏳",label:"Missão de Hora",special:true,desc:"Conclua todas as missões desta hora."}
 ];
 const QUEST_HOURLY_SPECIAL_REWARD_TICKETS=1;
@@ -125,7 +125,8 @@ function questWrap(name,questId){
 }
 questWrap("gardenWater","water");
 questWrap("exploreAreaClick","explore");
-questWrap("csSpin","casino");
+// v2.52: "Testar a Sorte" conta qualquer mini-game da aba Games (caça-níquel, cara ou coroa e Sequencer); cada partida só conta quando realmente começa (veja questGamePlayed em casino.js/mini-games.js)
+const questGamePlayed=()=>{try{questEvent("casino")}catch(_){}};
 function questsEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function questCardHtml(def,prog,target,claimed,done,btn){
   const pct=Math.min(100,Math.round(prog/target*100));
