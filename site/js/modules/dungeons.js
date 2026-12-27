@@ -201,18 +201,33 @@ function closeDungeonRewardModal(){
   const m=document.getElementById("DG_REWARD_MODAL");
   if(m)m.remove();
 }
-function dungeonRewardToast(rows,title){
-  closeDungeonRewardModal();
+// v2.45: ao coletar várias expedições de uma vez (Coletar Tudo / Coletar & Reenviar Todos), as recompensas de TODAS as dungeons
+// são acumuladas aqui e exibidas em um único modal com rolagem, uma seção por dungeon.
+let DG_REWARD_BATCH=null;
+function dungeonRewardListHtml(rows){
   const items=(rows||[]).filter(r=>r&&r[1]);
-  const list=items.length
+  return items.length
     ?`<ul class="dg-reward-list">${items.map(([icon,label])=>`<li><span class="dg-reward-icon" aria-hidden="true">${icon}</span><span class="dg-reward-label">${label}</span></li>`).join("")}</ul>`
     :`<p class="dg-reward-empty">Nenhuma recompensa extra nesta expedição.</p>`;
+}
+function dungeonRewardToast(rows,title){
+  if(DG_REWARD_BATCH){DG_REWARD_BATCH.push({rows,title});return}
+  dungeonRewardModal([{rows,title}]);
+}
+function dungeonRewardModal(sections){
+  closeDungeonRewardModal();
+  sections=(sections||[]).filter(Boolean);if(!sections.length)return;
+  const multi=sections.length>1;
+  const list=multi
+    ?`<div class="dg-reward-scroll">${sections.map(s=>`<section class="dg-reward-section"><h3>${s.title||"🗺️ Expedição concluída"}</h3>${dungeonRewardListHtml(s.rows)}</section>`).join("")}</div>`
+    :dungeonRewardListHtml(sections[0].rows);
+  const title=multi?`🗺️ ${sections.length} expedições concluídas`:(sections[0].title||"🗺️ Expedição concluída");
   const ov=document.createElement("div");
   ov.id="DG_REWARD_MODAL";
   ov.className="dg-reward-overlay";
   ov.setAttribute("role","presentation");
-  ov.innerHTML=`<div class="dg-reward-modal" role="dialog" aria-modal="true" aria-labelledby="DG_REWARD_TITLE">
-    <h2 id="DG_REWARD_TITLE">${title||"🗺️ Expedição concluída"}</h2>
+  ov.innerHTML=`<div class="dg-reward-modal${multi?" is-multi":""}" role="dialog" aria-modal="true" aria-labelledby="DG_REWARD_TITLE">
+    <h2 id="DG_REWARD_TITLE">${title}</h2>
     <p class="dg-reward-sub">Recompensas coletadas</p>
     ${list}
     <button type="button" class="b ok-b dg-reward-close" id="DG_REWARD_OK">OK</button>
@@ -257,7 +272,9 @@ function collectAll(){
   done.forEach(i=>processDungeonLoot(S.ex[i],S.ex[i].end));
   const eggs=done.reduce((a,i)=>a+((S.ex[i].eggLoot||[]).length),0),freeParty=Math.max(0,6-(S.party||[]).length);
   if(eggs>freeParty&&!confirm(`⚠️ Party cheia! Ao confirmar a coleta com a Party cheia, ${eggs-freeParty===1?"o ovo coletado será perdido":`${eggs-freeParty} ovos coletados serão perdidos`}. Deseja coletar mesmo assim?`))return;
-  done.sort((a,b)=>b-a).forEach(i=>collect(i,true,true));
+  DG_REWARD_BATCH=[];
+  try{done.sort((a,b)=>b-a).forEach(i=>collect(i,true,true))}
+  finally{const batch=DG_REWARD_BATCH;DG_REWARD_BATCH=null;dungeonRewardModal(batch.reverse())}
   render();dgui();
 }
 
@@ -265,7 +282,9 @@ function collectAndSendAll(){
   const done=[];S.ex.forEach((e,i)=>{if(e&&Date.now()>=e.end)done.push(e)});
   if(!done.length)return dm("Nenhuma expedição finalizada para coletar.");
   done.forEach(e=>processDungeonLoot(e,e.end));
-  done.forEach(e=>{const i=S.ex.indexOf(e);if(i>=0)collectAndSend(i)});
+  DG_REWARD_BATCH=[];
+  try{done.forEach(e=>{const i=S.ex.indexOf(e);if(i>=0)collectAndSend(i)})}
+  finally{const batch=DG_REWARD_BATCH;DG_REWARD_BATCH=null;dungeonRewardModal(batch)}
   render();dgui();
 }
 
