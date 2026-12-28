@@ -138,7 +138,7 @@ function gainTrainerXp(amt){
 // v1.90: o rodapé reflete o estado REAL do save: só mostra "salvo" depois de gravar e conferir no localStorage;
 // falhas (espaço cheio/armazenamento bloqueado) e conflito entre abas/janelas agora são avisados em vez de silenciados.
 const SAVE_KEY="pkchoc-beta",SAVE_TOKEN_KEY="pkchoc-beta-writer",SAVE_TAB_ID=Math.random().toString(36).slice(2)+Date.now().toString(36);
-let _saveT=0;
+let _saveT=0,_dirty=0;
 let RESETTING=false,_saveBytes=0;
 let _saveN=0,_saveState="ok",_saveErr="",_lastOk=(S&&Number(S.ls))||0,_knownLs=(S&&Number(S.ls))||0;
 const fmtBRT=ts=>{const d=new Date(ts-3*3600000),p=n=>String(n).padStart(2,"0");return`${p(d.getUTCDate())}/${p(d.getUTCMonth()+1)}/${d.getUTCFullYear()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}`};
@@ -192,7 +192,7 @@ function writeSave(){
   try{
     S.ls=Date.now();const str=JSON.stringify(S);
     const full=_saveState!=="ok"||(_saveN++%10===0);saveWriteStorage(str,full);
-    _knownLs=_lastOk=S.ls;_saveState="ok";_saveErr="";
+    _knownLs=_lastOk=S.ls;_saveState="ok";_saveErr="";_dirty=0;
     try{localStorage.setItem(SAVE_TOKEN_KEY,JSON.stringify({tab:SAVE_TAB_ID,ls:S.ls}))}catch(_){}
     updateSaveInfo(full?str:undefined);
   }catch(e){
@@ -202,13 +202,14 @@ function writeSave(){
 function saveReloadFromOther(){RESETTING=true;if(_saveT){clearTimeout(_saveT);_saveT=0}location.reload()}
 function saveForceOverwrite(){const k=saveReadToken();_knownLs=Math.max(_knownLs,k?Number(k.ls)||0:0);_saveState="ok";saveNow()}
 window.addEventListener("storage",e=>{if(e.key===SAVE_TOKEN_KEY&&_saveState!=="conflict"&&saveForeignWrite()){_saveState="conflict";updateSaveInfo()}});
-function save(){if(RESETTING||_saveT)return;_saveT=setTimeout(()=>{_saveT=0;writeSave()},300)}
+function save(){if(RESETTING)return;_dirty=1;if(_saveT)return;_saveT=setTimeout(()=>{_saveT=0;writeSave()},300)}
 setInterval(()=>updateSaveInfo(),1000);
 function saveNow(){if(RESETTING)return;if(_saveT){clearTimeout(_saveT);_saveT=0}writeSave()}
 if(RARITY_MIGRATED||VARIANT_MIGRATED)saveNow();
 setInterval(()=>{if(S&&Array.isArray(S.party))saveNow()},3000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveNow();else updateSaveInfo()});
-window.addEventListener("pagehide",saveNow);
+window.addEventListener("pagehide",saveNow);document.addEventListener("freeze",saveNow);// Page Lifecycle: disparado quando o SO suspende/descarta a aba (mobile)
+setInterval(()=>{if(_dirty&&_saveT)saveNow()},1000);// v2.28: flush de seguranca a cada 1s - limita a perda maxima a ~1s mesmo se o app for fechado sem disparar eventos
 window.addEventListener("beforeunload",()=>{if(RESETTING)return;if(_saveT){clearTimeout(_saveT);_saveT=0}writeSave()});
 
 function applyTheme(){
