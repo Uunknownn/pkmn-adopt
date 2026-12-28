@@ -1,0 +1,173 @@
+/* Tema FastBootstrap (Atlassian Design) — https://fastbootstrap.com/
+   Duas variantes: data-skin="fastbootstrap" (claro) e "fastbootstrap-dark" (escuro).
+   Valores extraídos dos design tokens oficiais (--ds-*) do pacote fastbootstrap 2.2.0. */
+:root[data-skin="fastbootstrap"],:root[data-skin="fastbootstrap-dark"]{
+  --fb-font:-apple-system,BlinkMacSystemFont,"Segoe UI","Roboto","Oxygen","Ubuntu","Fira Sans","Droid Sans","Helvetica Neue",sans-serif;
+  --fb-radius:4px;--fb-radius-lg:8px;
+  --fx-bg:none;--glow:transparent;
+}
+:root[data-skin="fastbootstrap"]{
+  color-scheme:light;
+  --bg:#f7f8f9;--bg2:#f1f2f4;--card:#ffffff;--tx:#172b4d;--mut:#626f86;--bd:rgba(9,30,66,.14);
+  --ac:#0c66e4;--ac2:#388bff;--ok:#1f845a;
+  --r0:#626f86;--r1:#1f845a;--r2:#0c66e4;--r3:#6e5dc6;--r4:#d9730d;--r5:#cd519d;
+  --sh:0 1px 1px rgba(9,30,66,.25),0 0 1px rgba(9,30,66,.31);
+  --fb-raise:0 8px 12px rgba(9,30,66,.15),0 0 1px rgba(9,30,66,.31);
+  --fb-brand:#0c66e4;--fb-brand-h:#0055cc;--fb-brand-tx:#ffffff;
+  --fb-neutral:rgba(9,30,66,.06);--fb-neutral-h:rgba(9,30,66,.14);--fb-neutral-tx:#172b4d;
+  --fb-sel:#e9f2ff;--fb-sel-tx:#0c66e4;
+  --fb-danger:#ca3521;--fb-danger-h:#ae2a19;--fb-danger-tx:#ffffff;
+  --fb-success:#1f845a;--fb-success-h:#216e4e;--fb-success-tx:#ffffff;
+  --fb-input:#ffffff;--fb-focus:#388bff;--fb-off-bg:rgba(9,30,66,.04);--fb-off-tx:rgba(9,30,66,.31);
+  --fb-info-bg:#e9f2ff;--fb-info-tx:#0055cc;--fb-warn-bg:#fff7d6;--fb-warn-tx:#974f0c;
+}
+:root[data-skin="fastbootstrap-dark"]{
+  color-scheme:dark;
+  --bg:#1d2125;--bg2:#161a1d;--card:#22272b;--tx:#b6c2cf;--mut:#8c9bab;--bd:rgba(166,197,226,.16);
+  --ac:#579dff;--ac2:#85b8ff;--ok:#4bce97;
+  --r0:#8c9bab;--r1:#4bce97;--r2:#579dff;--r3:#9f8fef;--r4:#f5a05f;--r5:#e774bb;
+  --sh:0 1px 1px rgba(3,4,4,.5),0 0 1px rgba(3,4,4,.5);
+  --fb-raise:0 8px 12px rgba(3,4,4,.36),0 0 1px rgba(3,4,4,.5);
+  --fb-brand:#579dff;--fb-brand-h:#85b8ff;--fb-brand-tx:#1d2125;
+  --fb-neutral:rgba(161,189,217,.08);--fb-neutral-h:rgba(166,197,226,.16);--fb-neutral-tx:#b6c2cf;
+  --fb-sel:#092957;--fb-sel-tx:#579dff;
+  --fb-danger:#f87462;--fb-danger-h:#ff9c8f;--fb-danger-tx:#1d2125;
+  --fb-success:#4bce97;--fb-success-h:#7ee2b8;--fb-success-tx:#1d2125;
+  --fb-input:#22272b;--fb-focus:#85b8ff;--fb-off-bg:rgba(161,189,217,.03);--fb-off-tx:rgba(166,197,226,.36);
+  --fb-info-bg:#092957;--fb-info-tx:#85b8ff;--fb-warn-bg:#3d2e00;--fb-warn-tx:#f5cd47;
+}
+
+/* ---------- Base ---------- */
+:root[data-skin^="fastbootstrap"] body{background:var(--bg);font-family:var(--fb-font);letter-spacing:0}
+:root[data-skin^="fastbootstrap"] body::before,:root[data-skin^="fastbootstrap"] body::after{display:none}
+:root[data-skin^="fastbootstrap"] button,:root[data-skin^="fastbootstrap"] input,:root[data-skin^="fastbootstrap"] select,:root[data-skin^="fastbootstrap"] textarea{font-family:var(--fb-font)}
+:root[data-skin^="fastbootstrap"] a{color:var(--ac)}
+:root[data-skin^="fastbootstrap"] ::selection{background:var(--fb-sel);color:var(--fb-sel-tx)}
+:root[data-skin^="fastbootstrap"] :focus-visible{outline:2px solid var(--fb-focus);outline-offset:2px}
+:root[data-skin^="fastbootstrap"] h3{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mut)}
+:root[data-skin^="fastbootstrap"] h3::after{background:var(--bd)}
+:root[data-skin^="fastbootstrap"] .disc{border-top-color:var(--bd)}
+
+/* ---------- Botões (FastBootstrap .btn) ---------- */
+:root[data-skin^="fastbootstrap"] button.b,:root[data-skin^="fastbootstrap"] button.b:not(.sec-b):not(.ok-b):not(.dn-b):not(.main-on){
+  background:var(--fb-brand);color:var(--fb-brand-tx);border:0;border-bottom:0;box-shadow:none;font-weight:500;font-size:14px;min-height:36px;padding:7px 14px;text-shadow:none;filter:none}
+:root[data-skin^="fastbootstrap"] button.b:hover:not(:disabled){background:var(--fb-brand-h);filter:none;box-shadow:none}
+:root[data-skin^="fastbootstrap"] button.b:active:not(:disabled){transform:none;filter:brightness(.94)}
+:root[data-skin^="fastbootstrap"] button.b.sec-b{background:var(--fb-neutral);color:var(--fb-neutral-tx)}
+:root[data-skin^="fastbootstrap"] button.b.sec-b:hover:not(:disabled){background:var(--fb-neutral-h)}
+:root[data-skin^="fastbootstrap"] button.b.ok-b{background:var(--fb-success);color:var(--fb-success-tx)}
+:root[data-skin^="fastbootstrap"] button.b.ok-b:hover:not(:disabled){background:var(--fb-success-h)}
+:root[data-skin^="fastbootstrap"] button.b.dn-b{background:var(--fb-danger);color:var(--fb-danger-tx)}
+:root[data-skin^="fastbootstrap"] button.b.dn-b:hover:not(:disabled){background:var(--fb-danger-h)}
+:root[data-skin^="fastbootstrap"] button.b.main-on{background:var(--fb-sel);color:var(--fb-sel-tx);box-shadow:inset 0 0 0 1px var(--ac)}
+:root[data-skin^="fastbootstrap"] button.b:disabled{background:var(--fb-off-bg)!important;color:var(--fb-off-tx)!important;opacity:1;cursor:not-allowed}
+
+/* ---------- Abas (nav) ---------- */
+:root[data-skin^="fastbootstrap"] nav button{background:var(--card);color:var(--fb-neutral-tx);border:1px solid var(--bd);border-bottom-width:1px;font-weight:500;font-size:14px;box-shadow:none}
+:root[data-skin^="fastbootstrap"] nav button:hover{background:var(--fb-neutral);border-color:var(--bd)}
+:root[data-skin^="fastbootstrap"] nav button.on{background:var(--fb-sel);color:var(--fb-sel-tx);border-color:var(--ac);box-shadow:inset 0 -2px 0 var(--ac);font-weight:600}
+
+/* ---------- HUD / pills ---------- */
+:root[data-skin^="fastbootstrap"] .hud{background:var(--card);border:1px solid var(--bd);border-bottom-width:1px;box-shadow:var(--sh)}
+:root[data-skin^="fastbootstrap"] .pill{background:var(--fb-neutral);border:1px solid transparent;font-size:15px;font-weight:600;color:var(--tx)}
+:root[data-skin^="fastbootstrap"] .pill.energy{background:var(--fb-info-bg);color:var(--fb-info-tx);border-color:transparent}
+:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="MO"],:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="TR"]{background:var(--fb-brand);color:var(--fb-brand-tx)!important;border:0;box-shadow:none}
+:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="MO"]:hover,:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="TR"]:hover{background:var(--fb-brand-h)}
+
+/* ---------- Cards, modais e barras ---------- */
+:root[data-skin^="fastbootstrap"] .card:not(.is-fey):not(.is-shiny):not(.is-main):not(.empty){background:var(--card);border:1px solid var(--bd);border-bottom-width:1px;box-shadow:var(--sh)}
+:root[data-skin^="fastbootstrap"] .card:not(.empty):hover{box-shadow:var(--fb-raise);transform:none}
+:root[data-skin^="fastbootstrap"] .card.empty{background:transparent;border:1px dashed var(--bd);box-shadow:none}
+:root[data-skin^="fastbootstrap"] .box{background:var(--card);border:0;border-bottom-width:0;box-shadow:var(--fb-raise)}
+:root[data-skin^="fastbootstrap"] #NM:not(.edit) .box{background:var(--card)}
+:root[data-skin^="fastbootstrap"] .bar{background:var(--fb-neutral-h)}
+:root[data-skin^="fastbootstrap"] .bar i{background:var(--ac);box-shadow:none}
+:root[data-skin^="fastbootstrap"] .hint{background:var(--fb-info-bg);color:var(--fb-info-tx);border:0;border-left:3px solid var(--ac)}
+
+/* ---------- Formulários ---------- */
+:root[data-skin^="fastbootstrap"] input,:root[data-skin^="fastbootstrap"] select,:root[data-skin^="fastbootstrap"] textarea{background-color:var(--fb-input);color:var(--tx);border:1px solid var(--bd);box-shadow:none;min-height:36px;font-size:14px}
+:root[data-skin^="fastbootstrap"] input:hover,:root[data-skin^="fastbootstrap"] select:hover,:root[data-skin^="fastbootstrap"] textarea:hover{background-color:var(--fb-input);border-color:var(--mut)}
+:root[data-skin^="fastbootstrap"] input:focus,:root[data-skin^="fastbootstrap"] select:focus,:root[data-skin^="fastbootstrap"] textarea:focus{outline:2px solid var(--fb-focus);outline-offset:-1px;border-color:var(--fb-focus)}
+:root[data-skin^="fastbootstrap"] input[type=checkbox],:root[data-skin^="fastbootstrap"] input[type=radio]{accent-color:var(--ac)}
+:root[data-skin^="fastbootstrap"] select option{background:var(--card);color:var(--tx)}
+
+/* ---------- Etiquetas (lozenges) ---------- */
+:root[data-skin^="fastbootstrap"] .dex-tag,:root[data-skin^="fastbootstrap"] .rar-tag,:root[data-skin^="fastbootstrap"] .mn-tag{font-weight:700}
+:root[data-skin^="fastbootstrap"] .pk-toast{background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:var(--fb-raise)}
+
+/* ---------- Raios: 4px (componentes) e 8px (cards/painéis) ---------- */
+:root[data-skin^="fastbootstrap"]:not([data-radius="square"]) *:not(.dot):not(.dot-in):not(.dot-in img):not(.fey-sprite-wrap):not(.duel-wheel-value):not(.duel-wheel-pw):not(.cauldron-gem):not(.cauldron-target){border-radius:var(--fb-radius)!important}
+:root[data-skin^="fastbootstrap"]:not([data-radius="square"]) *:not(.dot):not(.dot-in):not(.dot-in img):not(.fey-sprite-wrap):not(.duel-wheel-value):not(.duel-wheel-pw):not(.cauldron-gem):not(.cauldron-target):is(.card,.hud,.box,.sm-box,.pk-picker-box,.release-confirm-dialog,.lab-chance-legend,.duel-opponent,.pk-toast){border-radius:var(--fb-radius-lg)!important}
+
+/* ---------- Ajustes finos ---------- */
+:root[data-skin^="fastbootstrap"] .hud-stats>*{box-shadow:none}
+:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="TR"] small,:root[data-skin^="fastbootstrap"] .hud-stats>button[data-t="TR"] .mut{color:inherit;opacity:.8}
+
+/* ---------- Blocos de alerta: padding 0.32rem ---------- */
+:root[data-skin^="fastbootstrap"] .m-alert,:root[data-skin^="fastbootstrap"] .explore-alert,:root[data-skin^="fastbootstrap"] .rarity-boost-alert,:root[data-skin^="fastbootstrap"] .tg-target-alert{padding:.32rem!important}
+
+/* v1.69: badges de tipo das cartas de Duelos em blocos CSS puro, full width mesmo lado a lado */
+.duel-card.duel-card .duel-type-tags.duel-type-tags{display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:stretch!important;gap:0!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;width:100%!important;max-width:none!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;background:transparent!important;border:0!important;border-radius:0!important}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block{display:flex;flex:1 1 0;align-items:center;justify-content:center;min-width:0;width:auto;margin:0;padding:.24rem;box-sizing:border-box;border:0;border-radius:0;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35);font-size:clamp(8px,2.2vw,13px);font-weight:800;line-height:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duel-board-cell .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block,.duel-hand-button .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block,.duel-opponent-hand .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block{font-size:clamp(5px,1.5vw,9px)}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-n{background:#A8A77A;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-f{background:#EE8130;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-w{background:#6390F0;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-g{background:#7AC74C;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-e{background:#F7D02C;color:#1f2937;text-shadow:none;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-i{background:#96D9D6;color:#1f2937;text-shadow:none;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-c{background:#C22E28;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-p{background:#A33EA1;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-d{background:#E2BF65;color:#1f2937;text-shadow:none;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-y{background:#A98FF3;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-s{background:#F95587;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-b{background:#A6B91A;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-r{background:#B6A136;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-h{background:#735797;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-a{background:#6F35FC;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-k{background:#705746;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-t{background:#B7B7CE;color:#1f2937;text-shadow:none;}
+.duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block.duel-type-z{background:#D685AD;}
+
+/* v1.70: todas as cartas de Duelos com o estilo da raridade Comum; a raridade passa a ser indicada pelo degradê escuro atrás do Pokémon */
+.duel-card.duel-card.duel-rarity-0:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-0 .duel-card-art{background:linear-gradient(180deg,#2d3542 0%,#12161f 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r0,#64748b) 42%,#05070d) 0%,color-mix(in srgb,var(--r0,#64748b) 14%,#05070d) 100%)!important}
+.duel-card.duel-card.duel-rarity-1:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-1 .duel-card-art{background:linear-gradient(180deg,#2d490d 0%,#121d0d 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r1,#65a30d) 42%,#05070d) 0%,color-mix(in srgb,var(--r1,#65a30d) 14%,#05070d) 100%)!important}
+.duel-card.duel-card.duel-rarity-2:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-2 .duel-card-art{background:linear-gradient(180deg,#122e6a 0%,#09142c 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r2,#2563eb) 42%,#05070d) 0%,color-mix(in srgb,var(--r2,#2563eb) 14%,#05070d) 100%)!important}
+.duel-card.duel-card.duel-rarity-3:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-3 .duel-card-art{background:linear-gradient(180deg,#41196a 0%,#190d2c 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r3,#9333ea) 42%,#05070d) 0%,color-mix(in srgb,var(--r3,#9333ea) 14%,#05070d) 100%)!important}
+.duel-card.duel-card.duel-rarity-4:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-4 .duel-card-art{background:linear-gradient(180deg,#5e360a 0%,#23170c 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r4,#d97706) 42%,#05070d) 0%,color-mix(in srgb,var(--r4,#d97706) 14%,#05070d) 100%)!important}
+.duel-card.duel-card.duel-rarity-5:not(.on-board){border-color:var(--bd,#2d3748)!important;background:linear-gradient(180deg,var(--card,#1c2330),var(--bg,#0f131a))!important;box-shadow:var(--sh,0 4px 12px rgba(15,23,42,.07))!important}
+.duel-card.duel-card.duel-rarity-5 .duel-card-art{background:linear-gradient(180deg,#5f143a 0%,#230b1c 100%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--r5,#db2777) 42%,#05070d) 0%,color-mix(in srgb,var(--r5,#db2777) 14%,#05070d) 100%)!important}
+
+/* v1.71: sem espaço vazio abaixo do bloco da imagem (acima dos tipos) e valores de atributo sem bloco/borda/sombra */
+/* v1.72: Coleção e Deck — padding Y dos blocos de tipo reduzido; altura da faixa de tipos e fim do bloco da imagem derivam das mesmas variáveis (sem espaço vazio) */
+.duel-collection-preview{--tg-fs:clamp(10px,2.6vw,16px);--tg-py:.16rem;--tg-h:calc(var(--tg-fs) + 2 * var(--tg-py))}
+.duel-collection-preview .duel-card.duel-card .duel-type-tags.duel-type-tags{height:var(--tg-h)!important;min-height:0!important}
+.duel-collection-preview .duel-card.duel-card .duel-type-tags.duel-type-tags .duel-type-block{font-size:var(--tg-fs);line-height:1;padding:var(--tg-py) .24rem}
+.duel-collection-preview .duel-card.duel-card .duel-card-art{bottom:var(--tg-h)!important}
+.duel-collection-preview .duel-card.duel-card .duel-attribute-wheel .duel-south{bottom:calc(var(--tg-h) + 5px)!important}
+.duel-card.duel-card .duel-attribute-wheel .duel-value,.duel-card.duel-card .duel-attribute-wheel .duel-value b{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}
+
+/* v1.74: Dificuldade (Normal/Difícil) em Duelos; no Difícil as cartas da mão do adversário ficam borradas */
+.duel-difficulty-control{margin-top:-6px}
+.duel-difficulty-toggle{display:flex;flex:0 0 auto;gap:6px}
+.duel-difficulty-toggle .b{min-width:84px}
+.duel-card.duel-card.duel-card-hidden{filter:blur(7px);pointer-events:none;user-select:none;-webkit-user-select:none}
+@media(max-width:520px){.duel-difficulty-toggle{width:100%}.duel-difficulty-toggle .b{flex:1 1 0}}
+
+/* v1.75: botão Fertilizar do Jardim */
+.garden-boost-button{background:#7c3aed!important;border-color:#c4b5fd!important;color:#fff!important}
+.garden-boost-button:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed;box-shadow:none}
+
+/* v2.11: abas do menu — texto colado no ícone. O <br> entre o ícone e o título virava um item flex com altura de linha (e mais um gap), e o line-height herdado esticava a linha do texto. */
+nav button br{display:none!important}
+nav button{gap:0!important;line-height:1.05!important;padding-top:5px!important;padding-bottom:5px!important;align-items:center;justify-content:center}
+nav button .tab-icon{display:block;margin:0 auto!important;flex:0 0 auto}
+nav button small,nav button span{line-height:1}
+
+/* v2.12: badges de tipo das abas Party e Box 15% maiores (19.3px → 22.2px) */
+#P .ty .type-badge,#B .ty .type-badge{height:22.2px}

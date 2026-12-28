@@ -49,7 +49,7 @@ function openOptionPickerModal(sel, btnEl){
 
   const options = Array.from(sel.options || []);
   const isGardenBerryPicker = /^GARDEN_(?:REPLANT_)?SEED_/.test(sel.id || "");
-  const showFilter = options.length > 12 && !isGardenBerryPicker;
+  const showFilter = options.length > 20 && !isGardenBerryPicker;
   if(isDungeonPicker){
     if(dupEl)dupEl.checked=!!window._dgPickerOnlyDuplicates;
     if(partyEl)partyEl.checked=!!window._dgPickerPartyOnly;
