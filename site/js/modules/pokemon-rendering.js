@@ -87,11 +87,11 @@ function boxWatchMore(){
 }
 function renderBox(){
   if(!$("B").classList.contains("on"))return;
-  const q=($("BXQ")?.value||"").trim().toLowerCase(),f=$("BXF")?.value||"all",sMode=$("BXS")?.value||"dex",onlyDup=!!$("BX_DUP")?.checked,counts={},evoOwn=f=="evo"?boxOwnedDexIds():null;
+  const q=($("BXQ")?.value||"").trim().toLowerCase(),f=$("BXF")?.value||"all",sMode=$("BXS")?.value||"dex",onlyDup=!!$("BX_DUP")?.checked,counts={},evoOwn=f=="evo"?boxOwnedDexIds():null,megaOwn=f=="evo"?new Set(allMonObjs().filter(m=>m&&m.t==="mon").map(m=>m.d)):null;
   if(onlyDup)[...S.party,...S.box].forEach(c=>{if(c&&c.t=="mon")counts[c.d]=(counts[c.d]||0)+1});
   const a=sortBoxList(S.box,sMode).filter(({c})=>{
     const name=(N[c.d-1]||"").toLowerCase(),num=String(c.d),rarity=boxRarityValue(c);
-    return(!q||name.includes(q)||num.includes(q.replace(/^#/,"")))&&(f=="all"||(f=="common"&&rarity==0)||(f=="uncommon"&&rarity==1)||(f=="rare"&&rarity==2)||(f=="epic"&&rarity==3)||(f=="legend"&&rarity==4)||(f=="mega"&&c.t==="mon"&&isMega(c.d))||(f=="shiny"&&c.s)||(f=="fey"&&c.fey)||(f=="evo"&&c.t==="mon"&&boxEvoTargets(c.d).some(t=>!evoOwn.has(t))))&&(!onlyDup||counts[c.d]>1)
+    return(!q||name.includes(q)||num.includes(q.replace(/^#/,"")))&&(f=="all"||(f=="common"&&rarity==0)||(f=="uncommon"&&rarity==1)||(f=="rare"&&rarity==2)||(f=="epic"&&rarity==3)||(f=="legend"&&rarity==4)||(f=="mega"&&c.t==="mon"&&isMega(c.d))||(f=="shiny"&&c.s)||(f=="fey"&&c.fey)||(f=="evo"&&c.t==="mon"&&(boxEvoTargets(c.d).some(t=>!evoOwn.has(t))||(MEGA_BY_BASE[c.d]||[]).some(t=>!megaOwn.has(t)))))&&(!onlyDup||counts[c.d]>1)
   });
   const boxKey=[q,f,sMode,onlyDup].join("|");if(boxKey!==BOX_KEY){BOX_KEY=boxKey;BOX_LIMIT=BOX_PAGE}
   const mi=S.box.findIndex(c=>c&&c.mn);
