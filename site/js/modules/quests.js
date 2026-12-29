@@ -1,10 +1,11 @@
 // @part Missões Diárias e de Hora: progresso, recompensas em moedas/tickets e reivindicação
+// v2.59: metas diárias reduzidas (Treinar 500→200, Aquecer Ovos 250→100, Explorar 100→50); recompensas mantidas
 // v1.67: Metas e recompensas diárias ×10 (Missão Especial: 10 Tickets) + novas Missões de Hora (metas/recompensas reduzidas, +1 Ticket ao concluir todas)
 const QUEST_DEFS=[
-  {id:"train",icon:"💪",label:"Treinar Pokémon",target:500,reward:5000,desc:"Treine Pokémon na Party 500 vezes."},
-  {id:"egg",icon:"🔥",label:"Aquecer Ovos",target:250,reward:10000,desc:"Aqueça ovos na Party 250 vezes."},
+  {id:"train",icon:"💪",label:"Treinar Pokémon",target:200,reward:5000,desc:"Treine Pokémon na Party 200 vezes."},
+  {id:"egg",icon:"🔥",label:"Aquecer Ovos",target:100,reward:10000,desc:"Aqueça ovos na Party 100 vezes."},
   {id:"water",icon:"💧",label:"Irrigar o Jardim",target:100,reward:4000,desc:"Irrigue jarros no Jardim 100 vezes."},
-  {id:"explore",icon:"🧭",label:"Explorar Áreas",target:100,reward:5000,desc:"Inicie encontros na aba Explorar 100 vezes."},
+  {id:"explore",icon:"🧭",label:"Explorar Áreas",target:50,reward:5000,desc:"Inicie encontros na aba Explorar 50 vezes."},
   {id:"casino",icon:"🎰",label:"Testar a Sorte",target:50,reward:2000,desc:"Jogue qualquer mini-game da aba Games 50 vezes."},
   {id:"special",icon:"🏆",label:"Missão Especial",special:true,desc:"Conclua todas as missões diárias de hoje."}
 ];
