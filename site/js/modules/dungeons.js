@@ -1,4 +1,7 @@
 // @part Dungeons: enviar, coletar, recompensas
+// v2.60: drops de ITENS das Dungeons reduzidos em 60% (cada evento de item só é mantido com 40% de chance); ovos, XP e moedas não mudam.
+// Expedições já iniciadas antes desta versão mantêm o comportamento antigo (e.dropMult só é gravado quando a expedição é inicializada).
+const DUNGEON_ITEM_DROP_MULT=.4;
 const DUNGEON_XP_MULT=1.2;// v2.01: XP por duracao: base (25+m*45) com fator exponencial 1.65^(m/2) — m = minutos da expedição
 
 // --- DUNGEONS ---
@@ -92,7 +95,7 @@ function dungeonRunInit(e){
   // Não congelar bônus nem prender o item ao registro da expedição.
   delete e.equipmentId;delete e.coinBonus;delete e.dropBonus;
   e.teamSize=Math.max(1,Math.min(6,Number(e.teamSize)||e.ms?.length||1));
-  e.lootTotal=dungeonLootConfig(e).totalEvents;e.lootInitialized=1;return true;
+  e.lootTotal=dungeonLootConfig(e).totalEvents;e.dropMult=DUNGEON_ITEM_DROP_MULT;e.lootInitialized=1;return true;
 }
 function dungeonAddItem(e,id,qty=1){
   if(!id||!IT[id]||qty<=0)return false;
@@ -104,6 +107,8 @@ function dungeonOwnsTrainerEquip(id){
 }
 function dungeonRollItemEvent(e,index,cfg){
   const {df,m,quantityMultiplier,totalDrops,extraBerryRolls,teamFactor,scarcity}=cfg;
+  const keep=Math.min(1,Math.max(0,Number(e.dropMult)||1));
+  if(index<totalDrops+extraBerryRolls&&Math.random()>=keep)return false;
   if(index<totalDrops){
     const durFactor=m>=10?1.35:m>=2?1.15:1;
     const maxRecipeTier=Math.max(1,Math.min(5,Math.ceil(df/2)));
@@ -154,8 +159,8 @@ function dungeonRollItemEvent(e,index,cfg){
     return berryGot||sugarGot;
   }
   if(index===totalDrops+extraBerryRolls){// v2.32: Rubi/Safira/Esmeralda so caem em Dungeons Nv 150+ e sao bastante raros
-if(dgMinLv(e.k)>=150){const gf=(m>=10?1.5:m>=2?1.25:1),gemChance=Math.min(.05,.012*gf*(1+scarcity*.4));if(Math.random()<gemChance){const gems=["rubi","safira","esmeralda"].filter(id=>IT[id]);if(gems.length)return dungeonAddItem(e,gems[Math.floor(Math.random()*gems.length)],1)}}const chance=Math.min(.02,.01+((Math.max(1,Math.min(10,df))-1)/9)*.01);return Math.random()<chance?dungeonAddItem(e,"mg1",1):false}
-  if(index===totalDrops+extraBerryRolls+1){const chance=Math.min(.9,(.16+df*.07+(m>=10?.20:m>=2?.08:0))*(1+scarcity*.35));return Math.random()<chance?dungeonAddItem(e,rollValuable(df,e.du),1):false}
+if(dgMinLv(e.k)>=150){const gf=(m>=10?1.5:m>=2?1.25:1),gemChance=Math.min(.05,.012*gf*(1+scarcity*.4))*keep;if(Math.random()<gemChance){const gems=["rubi","safira","esmeralda"].filter(id=>IT[id]);if(gems.length)return dungeonAddItem(e,gems[Math.floor(Math.random()*gems.length)],1)}}const chance=Math.min(.02,.01+((Math.max(1,Math.min(10,df))-1)/9)*.01)*keep;return Math.random()<chance?dungeonAddItem(e,"mg1",1):false}
+  if(index===totalDrops+extraBerryRolls+1){const chance=Math.min(.9,(.16+df*.07+(m>=10?.20:m>=2?.08:0))*(1+scarcity*.35))*keep;return Math.random()<chance?dungeonAddItem(e,rollValuable(df,e.du),1):false}
   const g=cfg.g;if(!g[4])return false;
   const factor=(e.du>=600?1.5:e.du>=120?1.2:1)*(1+scarcity*.2);
   for(const [r,p] of g[4])if(Math.random()<p*factor){const pool=POOL[r],owned=ownedSpecies(),unowned=pool.filter(x=>!owned.has(x));const egg={d:unowned.length&&Math.random()<.7?unowned[Math.random()*unowned.length|0]:pool[Math.random()*pool.length|0],r};e.eggLoot.push(egg);return true}
