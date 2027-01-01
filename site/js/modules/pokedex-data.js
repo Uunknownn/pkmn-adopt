@@ -20,6 +20,8 @@ const SPECIAL_POKEMON_DATA=[
 const SPECIAL_FIRST=MEGA_FIRST+MEGAS.length,SPECIAL_BASE={},SPECIAL_API={},SPECIAL_PREFIX={},SPECIAL_EVOLUTIONS={},SPECIAL_EGG_SPECIES={};
 SPECIAL_POKEMON_DATA.forEach((p,i)=>{const d=SPECIAL_FIRST+i;N.push(p.name);TYP.push(p.types);SPECIAL_BASE[d]=p.base;SPECIAL_API[d]=p.sprite;SPECIAL_PREFIX[d]=p.prefix||"E";SPECIAL_EGG_SPECIES[d]=p.eggSpecies??p.base;if(p.evolution)SPECIAL_EVOLUTIONS[d]=p.evolution});
 const SPECIAL_PIKACHU_ID=SPECIAL_FIRST,POKEDEX_TOTAL=MAX_DEX+SPECIAL_POKEMON_DATA.length;
+// v2.62: especies de selecao inicial - ovos Starter (raridade 6)
+const STARTER_POOL=[1,4,7,SPECIAL_PIKACHU_ID,152,155,158,179,252,255,258,280,387,390,393,403,495,498,501,607,650,653,656,679];
 // v2.31: Megas adicionadas depois (Pokémon Legends Z-A / Mega Dimension, espécies até #721): [espécie base, nome, tipos, ID do sprite na PokeAPI, atributos HP/Atk/Def/SpA/SpD/Spe].
 // Ficam DEPOIS dos E-Pokémon de propósito: assim os IDs já salvos (Megas 722-769 e E-Pikachu 770) não mudam. Novos E-Pokémon só podem ser adicionados se MEGA2_FIRST continuar igual (771).
 const MEGAS2=[[26,"Mega Raichu X","e",10304,[60,135,95,90,95,110]],
@@ -339,7 +341,7 @@ function renderDuels(){
 
 // v1.58: insígnias de tipo da PokeAPI (Gen IX - Champions), servidas de assets/types/<id>.png
 const TYPE_API_ID={n:1,c:2,y:3,p:4,d:5,r:6,b:7,h:8,t:9,f:10,w:11,g:12,e:13,s:14,i:15,a:16,k:17,z:18};
-function typeBadge(k,cls){const id=TYPE_API_ID[k],name=TNm[k]||String(k||"");return id?`<img class="type-badge${cls?" "+cls:""}" src="assets/types/${id}.png?v=beta-v2.61" alt="${name}" title="${name}" width="96" height="32" decoding="async">`:""}
+function typeBadge(k,cls){const id=TYPE_API_ID[k],name=TNm[k]||String(k||"");return id?`<img class="type-badge${cls?" "+cls:""}" src="assets/types/${id}.png?v=beta-v2.62" alt="${name}" title="${name}" width="96" height="32" decoding="async">`:""}
 const tyCache={};
 const tyi=d=>tyCache[d]||(tyCache[d]=`<span class="ty">${TYP[d-1].split("").map(k=>typeBadge(k)).join("")}</span>`);
 

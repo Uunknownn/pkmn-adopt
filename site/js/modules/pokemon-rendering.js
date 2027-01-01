@@ -1,6 +1,7 @@
 // @part Ovos, laboratório, renderização de Lab/Party/Box
 
 function egg(){
+  if(Math.random()<0.03){const d=STARTER_POOL[Math.random()*STARTER_POOL.length|0];return{t:"egg",src:"starter",d,r:6,need:NEED[6],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0}}// v2.62: 3% de chance de ovo Starter
   const b=tb("r")+(S.bu>Date.now()?20:0),x=Math.random()*100,r=x<1+b*.05?4:x<6+b*.12?3:x<16+b*.5?2:x<46+b?1:0,p=POOL[r];
   return{t:"egg",src:"lab",d:p[Math.random()*p.length|0],r,need:NEED[r],p:0,h:Math.random()*360|0,f:Math.random()*SHP.length|0}
 }

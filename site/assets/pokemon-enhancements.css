@@ -241,3 +241,6 @@ nav{gap:5px;margin-bottom:12px}
 .dg-reward-modal .dg-reward-section h3{margin:0 0 7px;font-size:14px;font-weight:900;color:var(--tx);line-height:1.3;padding-bottom:5px;border-bottom:1.5px solid var(--bd)}
 .dg-reward-modal.is-multi .dg-reward-list,.dg-reward-modal.is-multi .dg-reward-empty{margin-bottom:0}
 .dg-reward-modal.is-multi .dg-reward-close{flex:0 0 auto}
+
+/* v2.62: cor da raridade Starter */
+:root{--r6:#0ea5e9}

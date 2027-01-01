@@ -1,15 +1,16 @@
 // @part Estado global S, migração do save, XP do treinador, save(), tema
 
-const RN=["Comum","Incomum","Raro","Épico","Lendário","Mega"],RC=["var(--r0)","var(--r1)","var(--r2)","var(--r3)","var(--r4)","var(--r5)"],NEED=[12,32,48,64,128,128];
+const RN=["Comum","Incomum","Raro","Épico","Lendário","Mega","Starter"],RC=["var(--r0)","var(--r1)","var(--r2)","var(--r3)","var(--r4)","var(--r5)","var(--r6)"],NEED=[12,32,48,64,128,128,64];
 let S;try{S=JSON.parse(localStorage.getItem("pkchoc-beta"))}catch(e){try{const raw=localStorage.getItem("pkchoc-beta");if(raw)localStorage.setItem("pkchoc-beta-unreadable-backup",raw)}catch(_){}}
 const IS_NEW_SAVE=(!S||!Array.isArray(S.party));
 if(IS_NEW_SAVE)S={party:[],box:[],lab:[],lt:0,co:500,starterPending:1,
-  ci:{gift_start:["Presente",0,"gift",1,1,1]},gifts:{gift_start:{co:0,items:[{id:"ba1",qty:500},{id:"bs9",qty:5}]}},inv:{gift_start:1}};
+  ci:{gift_start:["Presente",0,"gift",1,1,1]},gifts:{gift_start:{co:5000,items:[{id:"ba1",qty:500},{id:"bs9",qty:5}]}},inv:{gift_start:1}};
 /* Atualiza o presente padrão apenas quando ele ainda está intacto/não aberto. */
 if(!IS_NEW_SAVE&&S.inv&&S.inv.gift_start>0&&S.gifts&&S.gifts.gift_start&&Array.isArray(S.gifts.gift_start.items)){
   const starterBerry=S.gifts.gift_start.items.find(x=>x&&x.id==="ba1");
   if(starterBerry&&Number(starterBerry.qty)===100)starterBerry.qty=500;
   if(starterBerry&&!S.gifts.gift_start.items.some(x=>x&&x.id==="bs9"))S.gifts.gift_start.items.push({id:"bs9",qty:5});
+  S.gifts.gift_start.co=Math.max(Number(S.gifts.gift_start.co)||0,5000);// v2.62: +5000 moedas no Presente inicial intacto
 }
 (function migrateLegacyAshCap(){
   const seen=new Set();
@@ -53,7 +54,7 @@ let RARITY_MIGRATED=false;
   if(!S.rarityV3){
     const starters=new Set([1,4,7,25,152,155,158,172,175,179,252,255,258,280,387,390,393,403,495,498,501,607,650,653,656,679,SPECIAL_PIKACHU_ID]);
     const fixRarity=c=>{if(!c)return;const base=rarityBase(c.d);
-      if(isMega(c.d))c.r=5;else if(isSpecial(c.d))c.r=R(c.d);else if(LGf(base))c.r=4;else if(c.d===132)c.r=3;else if(FORCE_COMMON_BASES.has(base))c.r=0;else if(FORCE_RARE_BASES.has(base))c.r=2;else if(c.mn&&starters.has(c.d))c.r=R(c.d);
+      if(isMega(c.d))c.r=5;else if(isSpecial(c.d))c.r=R(c.d);else if(LGf(base))c.r=4;else if(c.d===132)c.r=3;else if(FORCE_COMMON_BASES.has(base))c.r=0;else if(FORCE_RARE_BASES.has(base))c.r=2;else if(c.mn&&starters.has(c.d))c.r=6;// v2.62: ovos starter mantem raridade Starter
       if(c.t==="egg"&&NEED[c.r]!=null)c.need=NEED[c.r];
     };
     [...(S.lab||[]),...S.party,...(S.box||[]),...((S.br&&S.br.eggs)||[])].forEach(fixRarity);
