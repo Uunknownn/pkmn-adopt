@@ -252,7 +252,7 @@ function tallGrassEligible(d){return Number.isInteger(d)&&!isSpecial(d)&&d>=1&&d
 function tallGrassSpeciesList(){return N.slice(0,MAX_DEX).map((name,i)=>({name,d:i+1})).filter(x=>tallGrassEligible(x.d))}
 const TG_COIN_RATES=[.10,.12,.14,.18,.22],TG_BERRY_RATES=[.10,.11,.12,.15,.18];
 // v2.62: busca por Pokemon liberada por Upgrade (uma raridade por upgrade) e custo por busca; especies Starter custam como Epico
-const TG_SEARCH_COST=[500,1000,1500,2000,3000],TG_RANK_NAMES=["Comum","Incomum","Raro","Épico","Lendário"];
+const TG_SEARCH_COST=[200,400,600,800,1000],TG_RANK_NAMES=["Comum","Incomum","Raro","Épico","Lendário"];
 const tallGrassSearchRank=d=>STARTER_POOL.includes(d)?3:Math.min(4,R(d));
 const tallGrassRankUnlocked=r=>(S.tgUnlocked||0)>r;
 const tallGrassUpgradeCost=()=>5000*((S.tgUnlocked||0)+1);
@@ -292,7 +292,7 @@ function renderTallGrass(){
   const root=$("TG");if(!root)return;
   const run=S.tgRun||null,rem=tallGrassCooldownMs(),priorSpecies=Math.max(1,Math.min(MAX_DEX,Math.floor(S.tgSelectedSpecies||1))),savedSpecies=run?run.d:(tallGrassEligible(priorSpecies)?priorSpecies:root(priorSpecies));
   let body=`<h2>🌿 Tall Grass</h2>
-    <p class="hint tg-hint">Explore a grama alta uma vez a cada 10 minutos. Escolha uma espécie na forma-base da Pokédex (sem evoluções). O tamanho da área depende da raridade; recompensas aumentam com a raridade do alvo. A busca por Pokémon é liberada por Upgrade (uma raridade por upgrade, Comum → Lendário) e cada busca paga um custo em moedas: Comum 500 · Incomum 1.000 · Raro 1.500 · Épico 2.000 · Lendário 3.000. O Pokémon pode fugir, mas deixa um ovo da própria espécie. Algumas áreas também escondem moedas ou berries simples.</p>
+    <p class="hint tg-hint">Explore a Tall Grass (Grama Alta) para encontrar novas espécies e surpresas maravilhosas!</p>
     <div class="ap" style="justify-content:space-between"><b id="TG_COOLDOWN">${rem>0?`Próxima tentativa em ${fmt(rem)}`:"Pronto para explorar!"}</b>${run?`<span class="mut">Último alvo: ${N[run.d-1]} · ${run.cols}×${run.cols}</span>`:""}</div>
     <div class="tg-controls"><select id="TG_SPECIES" aria-label="Escolha um Pokémon" onchange="setTallGrassSpecies(this.value)">${tallGrassSpeciesList().filter(({d})=>tallGrassRankUnlocked(tallGrassSearchRank(d))).map(({name,d})=>`<option value="${d}"${d===savedSpecies?" selected":""}>#${String(d).padStart(3,"0")} · ${name} · ${RN[R(d)]}</option>`).join("")}</select><button class="b ok-b" id="TG_START" onclick="startTallGrass()"${rem>0?" disabled":""}>🔎 Procurar na grama</button></div>
     <div class="tg-actions"><button class="b sec-b" id="TG_RUSH" onclick="rushTallGrass()"${rem<=0||Number(S.co||0)<tallGrassRushCost()?" disabled":""}>⏩ Apressar (-80%) · ${tallGrassRushCost().toLocaleString("pt-BR")} moedas</button>${tgUpgradeBtn()}</div>`;
