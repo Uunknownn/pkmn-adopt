@@ -102,7 +102,7 @@ function boxHasRoom(n=1){return (S.box||[]).length+n<=(S.boxCap||100)}
 function addToBox(c){if(!boxHasRoom())return false;S.box.push(c);return true}
 function deliverToPartyOrBox(c){cleanParty();if(S.party.length<6){S.party.push(c);grantDuelCard(c);return true}if(addToBox(c)){grantDuelCard(c);return true}toast(`📦 Box cheia (${S.box.length}/${S.boxCap}). Libere espaço ou aumente a capacidade; Pokémon não foi descartado.`,`err`);return false}
 function upgradeBoxCapacity(){const i=BOX_CAP_TIERS.findIndex((x,n)=>n>0&&x>(S.boxCap||100));if(i<0)return toast("A Box já está na capacidade máxima!");const cost=BOX_CAP_COSTS[i];if(S.co<cost)return toast("Moedas insuficientes para ampliar a Box.");S.co-=cost;S.st.sp=(S.st.sp||0)+cost;S.boxCap=BOX_CAP_TIERS[i];toast(`📦 Capacidade da Box aumentada para ${S.boxCap}!`);render();saveNow()}
-function adopt(i){cleanParty();if(S.party.length>=6||!S.lab[i]||S.lab[i].a)return;S.party.push(S.lab[i]);S.st.egAdopted=(S.st.egAdopted||0)+1;S.lab[i]={a:1};toast("🥚 Ovo enviado para a Party!");render();saveNow()}
+function adopt(i){cleanParty();if(S.party.length>=6||!S.lab[i]||S.lab[i].a)return;const e=S.lab[i],axp=eggRarityXp(e);gainTrainerXp(axp);S.party.push(e);S.st.egAdopted=(S.st.egAdopted||0)+1;S.lab[i]={a:1};toast(`🥚 Ovo enviado para a Party! +${axp} XP`);render();saveNow()}
 function store(i,choice){
   cleanParty();const c=S.party[i];if(!c||c.t==="egg")return;
   if(c.mn)return toast("⭐ O Pokémon Main não pode ser guardado na Box.");

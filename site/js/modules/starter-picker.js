@@ -116,7 +116,7 @@ function processPartyEggTicks(ticks,silent=false){
     const req=c.need||NEED[c.r]||4;
     c.p=Math.min(req,(c.p||0)+ticks);
     if(c.p>=req){
-      const n=born(c),hXp=10+Math.floor(Math.random()*11);gain(n,hXp);gainTrainerXp(hXp);S.party[idx]=n;S.co+=10;hatched++;
+      const n=born(c),hXp=eggRarityXp(c);gain(n,hXp);gainTrainerXp(hXp);S.party[idx]=n;S.co+=10;hatched++;
       const m=`🎉 Nasceu ${n.fey?"Galaxy ":""}${n.s?"✨ ":""}${N[n.d-1]} (${RN[n.r]})! +${hXp} XP`;msgs.push(m);
       if(cur===idx&&$("MS"))$("MS").textContent=m;
     }
